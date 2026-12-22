@@ -1,0 +1,25 @@
+{
+ "split": "val",
+ "rejected": {
+  "metal_nut": {
+   "unchanged, good": "0/15",
+   "unchanged, defective": "5/20",
+   "heavy blur (sigma 6)": "35/35",
+   "very dark (15% light)": "35/35",
+   "overexposed (3x light)": "35/35",
+   "too small (128 px)": "35/35",
+   "other part": "45/45",
+   "unrelated object (VisA cashew)": "20/20"
+  },
+  "screw": {
+   "unchanged, good": "0/20",
+   "unchanged, defective": "1/25",
+   "heavy blur (sigma 6)": "45/45",
+   "very dark (15% light)": "45/45",
+   "overexposed (3x light)": "45/45",
+   "too small (128 px)": "45/45",
+   "other part": "35/35",
+   "unrelated object (VisA cashew)": "20/20"
+  }
+ }
+}
