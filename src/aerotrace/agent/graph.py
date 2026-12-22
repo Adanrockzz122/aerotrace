@@ -283,10 +283,12 @@ class Investigator:
 def _with_required(
     chosen: list[dict[str, str]], finding: dict[str, Any]
 ) -> tuple[list[dict[str, str]], list[str]]:
-    """The part's rules decide the action, so code makes sure they are always collected."""
+    """The safety rules read this evidence, so code collects it even if the model forgets."""
     required = ["get_part_info"]
     if finding["route"] == "needs_investigation":
         required.append("compare_regions")
+        if (finding.get("defect_type") or {}).get("label", "unknown") != "unknown":
+            required.append("find_similar_cases")
     added = [tool for tool in required if all(r["tool"] != tool for r in chosen)]
     first = [{"tool": tool, "query": ""} for tool in added]
     return (first + chosen)[:MAX_TOOL_CALLS], added

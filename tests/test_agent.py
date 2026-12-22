@@ -144,7 +144,7 @@ def test_an_interrupted_run_continues_from_the_last_saved_step() -> None:
 def test_code_adds_the_evidence_a_decision_needs_when_the_model_forgets_it() -> None:
     tools = FakeTools()
     state = run(FakeLlm(plan("search_standards"), draft(possible_causes=[])), tools)
-    assert {"get_part_info", "compare_regions"} <= set(tools.calls)
+    assert {"get_part_info", "compare_regions", "find_similar_cases"} <= set(tools.calls)
     assert [r["tool"] for r in state["plan"]["chosen"]] == ["search_standards"]
 
 
