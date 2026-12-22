@@ -35,7 +35,7 @@ model only chooses what to add.
 darker passed it. I added a second test on sharpness, brightness and contrast.
 
 **5. Defect types needed other features.** The features that find an unusual patch well were poor at
-naming the defect: 44% correct on validation screws when a type had to be named. Features from the last
+naming the defect: 48% correct on validation screws when a type had to be named. Features from the last
 network layer gave 80%.
 On the final test the suggestion was right for about half of the flagged screws, so the person still
 checks it.
