@@ -57,7 +57,10 @@ marked. Large defects cannot hide small ones. `vision/metrics.py`.
 cases with known answers. `tests/test_vision_core.py`.
 
 **11. How did you choose the settings?** On validation photos only. The test split has a ledger that
-records its use. `training/splits.py`, `reports/vision_tuning.json`.
+records its use. `training/splits.py`, `reports/vision_tuning.json`. **Be open about the result:** nuts were fine, screws dropped
+from 0.974 on validation to 0.823 on the test, below the anomalib library (0.962). Validation had 20 good
+screws from one folder, so it was too easy. I did not tune afterwards, because then the test would no
+longer be a test. `docs/LIMITS.md`.
 
 **12. Why ONNX, and is it the same model?** The server does not need PyTorch, so the image is smaller. The
 export step compares both outputs and fails above a tolerance. `training/export.py`.
@@ -78,7 +81,9 @@ part scores higher than nearly all of them, that is rare for a good part. The p-
 the false-alarm rate is at most the target, averaged over calibration sets. Nothing is promised about
 missed defects.
 
-**17. When does it break?** When the photos change: other light, another camera, another part. So there is a
+**17. When does it break?** When the photos change: other light, another camera, another part. It
+broke in my own test: 20% false alarms on screws with a 5% target, mostly on photos from a folder that
+calibration never saw. So there is a
 photo check on each image and a drift test on groups. `vision/quality.py`, `uncertainty/drift.py`.
 
 **18. Is the p-value the probability of a defect?** No. That would need the share of defective parts. The

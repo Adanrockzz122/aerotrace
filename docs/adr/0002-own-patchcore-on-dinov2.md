@@ -10,4 +10,6 @@
 
 **Alternatives.** The anomalib PatchCore with a WideResNet-50 is kept as a comparison. Training a detector on defect labels was rejected because it needs many labelled defects.
 
+**Result on the final test.** Metal nuts: as good as anomalib. Screws: clearly worse (image AUROC 0.823 against 0.962), although validation gave 0.974. Validation had only 20 good screws, all from the training folder, so it was too easy. The next version needs validation photos from more than one source, and a new test set to measure it on.
+
 **Consequences.** No training loop, and each score can be traced to a patch. Memory grows with the bank. Each part type needs its own good photos.

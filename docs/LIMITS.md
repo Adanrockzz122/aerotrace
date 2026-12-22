@@ -12,6 +12,8 @@ AeroTrace is a portfolio project. It is **not** a certified inspection or airwor
 
 ## Vision
 
+- **Screws are weak, and validation did not show it.** Image AUROC was 0.974 on validation and 0.823 on the final test. The anomalib comparison reached 0.962 on the same test photos. At the 5% target, 16 of 81 good screws (20%) were flagged and 17 of 59 defective ones passed, 10 of them with a changed tip ("manipulated front").
+- **Why the target failed for screws.** Validation and calibration used good photos from the dataset's training folder only. Of the good test photos from that folder, 4 of 40 were flagged. Of those from the dataset's own test folder, 12 of 41 were. The second group seems to look a little different, which is the case the guarantee does not cover. The settings were left as they were, because changing them now would mean tuning on the test photos.
 - **Upside-down nuts are treated as unusable photos.** They look too different from the reference photos, so the photo check sends them to a person without marking a defect. That is safe, but the rule for flipped nuts is never reached.
 - **Area is not size.** There is no physical scale, so regions are measured in pixels and percent of the photo. Marked regions are also somewhat larger than the defect.
 - **The type suggestion is often wrong or "unknown".** It has seven examples per type. A wrong type can pick a wrong rule, so the reviewer must check it against the photo.

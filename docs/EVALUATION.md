@@ -24,6 +24,10 @@ on the test photos.
 <!-- table:conformal -->
 <!-- /table:conformal -->
 
+**Screws miss the target.** Most of their false alarms are good photos from the dataset's own test
+folder, a source that calibration never saw. [LIMITS.md](LIMITS.md) has the details. The settings were
+not changed afterwards.
+
 The guarantee is about the average over many calibration sets, and only holds for photos from the same
 source. With so few good test photos the intervals are wide.
 
