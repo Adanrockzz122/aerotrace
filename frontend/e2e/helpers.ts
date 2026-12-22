@@ -14,7 +14,7 @@ export async function signIn(page: Page, role: "inspector" | "manager" | "engine
 
 export async function inspectSample(page: Page, label: string) {
   await page.goto("/");
-  await page.getByRole("button", { name: label }).click();
+  await page.getByRole("button", { name: label }).first().click();
   await page.getByRole("button", { name: "Start inspection" }).click();
   await page.waitForURL(/\/cases\//);
 }
