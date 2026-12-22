@@ -1,0 +1,365 @@
+{
+ "split": "val + support",
+ "rows": [
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9142,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9458,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9608,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.91,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9383,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9608,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9183,
+   "aupro": 0.9494
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9367,
+   "aupro": 0.9494
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9492,
+   "aupro": 0.9494
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9117,
+   "aupro": 0.9591
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9267,
+   "aupro": 0.9591
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.93,
+   "aupro": 0.9591
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9158,
+   "aupro": 0.9568
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9358,
+   "aupro": 0.9568
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9433,
+   "aupro": 0.9568
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.92,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.94,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9575,
+   "aupro": 0.9636
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9167,
+   "aupro": 0.9449
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.925,
+   "aupro": 0.9449
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9283,
+   "aupro": 0.9449
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.93,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9342,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "late",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9375,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.935,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9367,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9117,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9325,
+   "aupro": 0.9087
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9283,
+   "aupro": 0.9087
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": false,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9042,
+   "aupro": 0.9087
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9433,
+   "aupro": 0.8925
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.94,
+   "aupro": 0.8925
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 20000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9292,
+   "aupro": 0.8925
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.935,
+   "aupro": 0.9194
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9333,
+   "aupro": 0.9194
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "rotated": true,
+   "bank": 40000,
+   "top_fraction": 0.03,
+   "image_auroc": 0.9117,
+   "aupro": 0.9194
+  }
+ ]
+}
