@@ -1,0 +1,18 @@
+[project]
+name = "anomalib-benchmark"
+version = "0.1.0"
+description = "Reference PatchCore scores. Kept apart because anomalib pins many extra libraries."
+requires-python = ">=3.12,<3.13"
+dependencies = ["anomalib==2.9.1", "torch", "torchvision"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu132", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true

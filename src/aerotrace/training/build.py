@@ -16,26 +16,18 @@ from aerotrace.training.export import export_backbone, make_int8
 from aerotrace.training.splits import Item, load_manifest
 from aerotrace.uncertainty.conformal import threshold
 from aerotrace.vision import defect_type, quality
-from aerotrace.vision.backbone import OnnxBackbone, prepare
+from aerotrace.vision.backbone import Features, OnnxBackbone
 from aerotrace.vision.detector import CategoryConfig, folder_version
 from aerotrace.vision.metrics import best_f1_threshold
 from aerotrace.vision.patchcore import score_patches, upsample
-from aerotrace.vision.preprocess import load_rgb, to_model_input
+from aerotrace.vision.preprocess import load_rgb
 from aerotrace.vision.types import CATEGORIES, PATCH, FloatArray
 
 CONFIG = ROOT / "evals" / "configs" / "vision.json"
 
 
-def embed(
-    backbone: OnnxBackbone, items: list[Item], size: int
-) -> tuple[list[FloatArray], FloatArray]:
-    patches, cls = [], []
-    for item in items:
-        raw = backbone(to_model_input(load_rgb(item.file), size)[None])
-        p, c = prepare(raw[0][0], raw[1][0], size)
-        patches.append(p)
-        cls.append(c)
-    return patches, np.stack(cls)
+def embed(backbone: OnnxBackbone, items: list[Item], size: int) -> list[Features]:
+    return [backbone.features(load_rgb(item.file), size) for item in items]
 
 
 def choose_type_threshold(
@@ -98,29 +90,32 @@ def build(variant: str | None = None) -> dict[str, Any]:
         folder.mkdir()
 
         fit = load_manifest(category, "fit")
-        fit_patches, reference = embed(backbone, fit, size)
-        flat = np.concatenate(fit_patches).astype(np.float16)
+        found = embed(backbone, fit, size)
+        reference = np.stack([f.whole for f in found])
+        flat = np.concatenate([f.patches.astype(np.float16) for f in found])
         order = greedy_coreset(torch.from_numpy(flat), options["bank"], DEVICE).numpy()
         bank = flat[order].astype(np.float32)
-        del flat, fit_patches
+        del flat, found
 
         def score(items: list[Item], bank: FloatArray = bank, top: float = options["top_fraction"]):  # type: ignore[no-untyped-def]
-            patches, cls = embed(backbone, items, size)
-            return patches, cls, [score_patches(p, bank, grid, top) for p in patches]
+            features = embed(backbone, items, size)
+            return features, [score_patches(f.patches, bank, grid, top) for f in features]
 
         calib = load_manifest(category, "calib")
-        _, calib_cls, calib_scores = score(calib)
+        calib_features, calib_scores = score(calib)
         calibration = np.array([s.image_score for s in calib_scores], dtype=np.float32)
 
         val = load_manifest(category, "val")
         support = load_manifest(category, "support")
         tuning = val + support
-        patches, _, scored = score(tuning)
+        features, scored = score(tuning)
         heat = [upsample(s.patch_map, 512, 512, sigma=3.0) for s in scored]
         pixel_threshold = best_f1_threshold(heat, load_masks(tuning, 512))
 
         bad = [i for i, item in enumerate(tuning) if item.defect_type != "good"]
-        vectors = {i: defect_type.region_embedding(patches[i], scored[i].patch_map) for i in bad}
+        vectors = {
+            i: defect_type.region_embedding(features[i].semantic, scored[i].patch_map) for i in bad
+        }
         support_ids = [i for i in bad if i >= len(val)]
         val_ids = [i for i in bad if i < len(val)]
         support_vectors = np.stack([vectors[i] for i in support_ids])
@@ -155,7 +150,7 @@ def build(variant: str | None = None) -> dict[str, Any]:
             bank=bank.astype(np.float16),
             reference=reference,
             calibration_scores=calibration,
-            calibration_embeddings=calib_cls,
+            calibration_embeddings=np.stack([f.whole for f in calib_features]),
             prototypes=prototypes,
             type_centre=centre,
         )

@@ -13,9 +13,10 @@ from pydantic import BaseModel
 from aerotrace.uncertainty.conformal import p_value, threshold
 from aerotrace.uncertainty.routing import Route, choose_route
 from aerotrace.vision import defect_type, quality
-from aerotrace.vision.backbone import OnnxBackbone, prepare
+from aerotrace.vision.backbone import Features, OnnxBackbone
+from aerotrace.vision.defect_type import TypeSuggestion
 from aerotrace.vision.patchcore import score_patches, upsample
-from aerotrace.vision.preprocess import to_model_input
+from aerotrace.vision.quality import QualityLimits, QualityReport
 from aerotrace.vision.regions import Region, find_regions, make_mask
 from aerotrace.vision.types import PATCH, BoolArray, ByteArray, FloatArray
 
@@ -30,20 +31,20 @@ class CategoryConfig(BaseModel):
     pixel_threshold: float
     min_type_similarity: float
     type_names: list[str]
-    quality: quality.QualityLimits
+    quality: QualityLimits
 
 
 class Finding(BaseModel):
     category: str
     route: Route
-    quality: quality.QualityReport
+    quality: QualityReport
     score: float | None = None
     threshold: float | None = None
     p_value: float | None = None
     alpha: float
     calibration_size: int
     regions: list[Region] = []
-    defect_type: defect_type.TypeSuggestion | None = None
+    defect_type: TypeSuggestion | None = None
     model_version: str
     timings_ms: dict[str, float] = {}
 
@@ -83,7 +84,8 @@ class Detector:
             name: CategoryModel.load(models_dir / name) for name in release["categories"]
         }
 
-    def inspect(self, image: ByteArray, category: str) -> Result:
+    def inspect(self, image: ByteArray, category: str, features: Features | None = None) -> Result:
+        """`features` lets the evaluation reuse vectors it has already computed."""
         model = self.categories[category]
         config = model.config
         base: dict[str, Any] = {
@@ -98,20 +100,21 @@ class Detector:
             return Result(finding, None, None, None)
 
         started = time.perf_counter()
-        raw_patches, raw_cls = self.backbone(to_model_input(image, config.size)[None])
-        patches, cls = prepare(raw_patches[0], raw_cls[0], config.size)
+        if features is None:
+            features = self.backbone.features(image, config.size)
         embedded = time.perf_counter()
         report = quality.assess(
-            image, quality.subject_distance(cls, model.reference), config.quality
+            image, quality.subject_distance(features.whole, model.reference), config.quality
         )
         timings = {"backbone": round((embedded - started) * 1000, 1)}
         if not report.usable:
             finding = Finding(
                 route=Route.UNUSABLE_IMAGE, quality=report, timings_ms=timings, **base
             )
-            return Result(finding, None, None, cls)
+            return Result(finding, None, None, features.whole)
 
-        scores = score_patches(patches, model.bank, config.size // PATCH, config.top_fraction)
+        grid = config.size // PATCH
+        scores = score_patches(features.patches, model.bank, grid, config.top_fraction)
         p = p_value(scores.image_score, model.calibration_scores)
         heatmap = upsample(scores.patch_map, *image.shape[:2])
         mask = make_mask(heatmap, config.pixel_threshold)
@@ -120,7 +123,7 @@ class Detector:
         suggestion = None
         if route is Route.NEEDS_INVESTIGATION:
             suggestion = defect_type.classify(
-                defect_type.region_embedding(patches, scores.patch_map),
+                defect_type.region_embedding(features.semantic, scores.patch_map),
                 model.prototypes,
                 config.type_names,
                 model.type_centre,
@@ -138,7 +141,7 @@ class Detector:
             timings_ms=timings,
             **base,
         )
-        return Result(finding, heatmap, mask, cls)
+        return Result(finding, heatmap, mask, features.whole)
 
 
 def folder_version(files: list[Path]) -> str:

@@ -1,0 +1,13 @@
+# ADR 2: Own PatchCore on a small DINOv2 network
+
+**Status:** accepted
+
+**Context.** Defect-free photos are easy to collect, defects are rare and varied. A detector trained on known defects would miss new kinds. The model must run on a CPU after deployment.
+
+**Decision.** Write PatchCore (Roth et al., 2022) ourselves: remember patch features of good parts, keep a small covering subset, and score a new patch by its distance to the nearest remembered one. Features come from DINOv2 ViT-S/14, averaged over layers 6, 8, 10 and 12, at 672 px. The image score is the mean of the most unusual patches.
+
+**How the settings were chosen.** On validation photos only (`reports/vision_tuning.json` and `reports/vision_tuning_rotation.json`). 448 px was clearly worse on screws. 896 px gave a small gain that is within noise for so few photos, and costs about twice the time. Rotated copies in the memory bank made screws worse, although screws lie at any angle.
+
+**Alternatives.** The anomalib PatchCore with a WideResNet-50 is kept as a comparison. Training a detector on defect labels was rejected because it needs many labelled defects.
+
+**Consequences.** No training loop, and each score can be traced to a patch. Memory grows with the bank. Each part type needs its own good photos.

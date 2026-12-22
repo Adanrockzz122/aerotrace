@@ -158,7 +158,7 @@ def chunk_document(document_id: str) -> list[CorpusChunk]:
 
 
 def build_corpus() -> int:
-    """Parse, embed and store the passages in one file that `aerotrace seed` loads."""
+    """Parse, embed and store the passages in one file that `aerotrace setup` loads."""
     import numpy as np
 
     from aerotrace.retrieval.text_models import Embedder
@@ -166,12 +166,18 @@ def build_corpus() -> int:
     target = get_settings().models_dir / "corpus"
     target.mkdir(parents=True, exist_ok=True)
     chunks = [c for name in DOCUMENTS for c in chunk_document(name)]
-    vectors = Embedder(get_settings().models_dir).passages(
-        [f"{c.section}\n{c.text}" for c in chunks]
-    )
+    texts = [f"{c.section}\n{c.text}" for c in chunks]
+    order = np.argsort([len(t) for t in texts])  # similar lengths together: less padding
+    vectors = np.empty((len(texts), 384), dtype=np.float32)
+    vectors[order] = Embedder(get_settings().models_dir).passages([texts[i] for i in order])
     with (target / "chunks.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
         for chunk in chunks:
             handle.write(json.dumps(asdict(chunk), ensure_ascii=False) + "\n")
+    documents = [
+        {"id": name, **{k: info[k] for k in ("title", "edition", "url")}}
+        for name, info in DOCUMENTS.items()
+    ]
+    (target / "documents.json").write_text(json.dumps(documents, indent=1) + "\n")
     np.save(target / "embeddings.npy", vectors.astype(np.float16))
     print(f"{len(chunks)} passages from {len(DOCUMENTS)} documents")
     return len(chunks)

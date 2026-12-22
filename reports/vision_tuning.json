@@ -1,0 +1,1085 @@
+{
+ "split": "val + support",
+ "rows": [
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9498
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9498
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9498
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9532
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9532
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9532
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9493
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9493
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9493
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9539
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9539
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9539
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.956
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.956
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.956
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9585
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9585
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9585
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9511
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9511
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9511
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9538
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9538
+  },
+  {
+   "category": "metal_nut",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9538
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9557
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9557
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9557
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9583
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9583
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9583
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9986,
+   "aupro": 0.9566
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9566
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9566
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9958,
+   "aupro": 0.959
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.959
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.959
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9595
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9595
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9595
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9627
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9627
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9627
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9563
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9563
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9563
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 1.0,
+   "aupro": 0.9577
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 1.0,
+   "aupro": 0.9577
+  },
+  {
+   "category": "metal_nut",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 1.0,
+   "aupro": 0.9577
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9125,
+   "aupro": 0.8169
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9167,
+   "aupro": 0.8169
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.925,
+   "aupro": 0.8169
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9108,
+   "aupro": 0.8712
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9133,
+   "aupro": 0.8712
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9142,
+   "aupro": 0.8712
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8792,
+   "aupro": 0.8439
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8792,
+   "aupro": 0.8439
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9017,
+   "aupro": 0.8439
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8858,
+   "aupro": 0.8855
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8858,
+   "aupro": 0.8855
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.8958,
+   "aupro": 0.8855
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.835,
+   "aupro": 0.8549
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.84,
+   "aupro": 0.8549
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.8725,
+   "aupro": 0.8549
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8525,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8683,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.91,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8883,
+   "aupro": 0.8422
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8842,
+   "aupro": 0.8422
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.8933,
+   "aupro": 0.8422
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.875,
+   "aupro": 0.8986
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8808,
+   "aupro": 0.8986
+  },
+  {
+   "category": "screw",
+   "size": 448,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.8975,
+   "aupro": 0.8986
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.915,
+   "aupro": 0.8373
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9208,
+   "aupro": 0.8373
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9217,
+   "aupro": 0.8373
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9217,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.935,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9367,
+   "aupro": 0.8931
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9,
+   "aupro": 0.9236
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9175,
+   "aupro": 0.9236
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9367,
+   "aupro": 0.9236
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9108,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9175,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.935,
+   "aupro": 0.9589
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8967,
+   "aupro": 0.9078
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9108,
+   "aupro": 0.9078
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9333,
+   "aupro": 0.9078
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9083,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9142,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9458,
+   "aupro": 0.9595
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8717,
+   "aupro": 0.89
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8858,
+   "aupro": 0.89
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.93,
+   "aupro": 0.89
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8767,
+   "aupro": 0.9556
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8892,
+   "aupro": 0.9556
+  },
+  {
+   "category": "screw",
+   "size": 672,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9325,
+   "aupro": 0.9556
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8958,
+   "aupro": 0.8898
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.915,
+   "aupro": 0.8898
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9533,
+   "aupro": 0.8898
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.9025,
+   "aupro": 0.9462
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9283,
+   "aupro": 0.9462
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9692,
+   "aupro": 0.9462
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8892,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9167,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.94,
+   "aupro": 0.9167
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8908,
+   "aupro": 0.9571
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9125,
+   "aupro": 0.9571
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9492,
+   "aupro": 0.9571
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8992,
+   "aupro": 0.9121
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9108,
+   "aupro": 0.9121
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.94,
+   "aupro": 0.9121
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.855,
+   "aupro": 0.9577
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9025,
+   "aupro": 0.9577
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "mid+last",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9533,
+   "aupro": 0.9577
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8883,
+   "aupro": 0.9136
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.9067,
+   "aupro": 0.9136
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 5000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9325,
+   "aupro": 0.9136
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.0,
+   "image_auroc": 0.8692,
+   "aupro": 0.9572
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.002,
+   "image_auroc": 0.8992,
+   "aupro": 0.9572
+  },
+  {
+   "category": "screw",
+   "size": 896,
+   "layers": "two-thirds",
+   "bank": 20000,
+   "top_fraction": 0.01,
+   "image_auroc": 0.9442,
+   "aupro": 0.9572
+  }
+ ]
+}

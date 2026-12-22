@@ -1,0 +1,10 @@
+{
+  "size": 672,
+  "layers": [5, 7, 9, 11],
+  "precision": "fp32",
+  "alpha": 0.05,
+  "categories": {
+    "metal_nut": { "bank": 20000, "top_fraction": 0.01 },
+    "screw": { "bank": 40000, "top_fraction": 0.03 }
+  }
+}

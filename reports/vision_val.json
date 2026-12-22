@@ -1,0 +1,735 @@
+{
+ "split": "val",
+ "model_version": "b97552dd0685",
+ "generated_at": "2026-12-22T19:09:26+00:00",
+ "categories": {
+  "metal_nut": {
+   "methods": {
+    "mean image difference": {
+     "good_images": 15,
+     "defective_images": 20,
+     "image_auroc": 0.59,
+     "image_auroc_ci95": [
+      0.3965,
+      0.7667
+     ],
+     "recall_at_5pct_false_alarms": 0.3,
+     "recall_ci95": [
+      0.1,
+      0.5
+     ],
+     "pixel_auroc": 0.6851,
+     "aupro_30": 0.229
+    },
+    "whole-image nearest neighbour": {
+     "good_images": 15,
+     "defective_images": 20,
+     "image_auroc": 0.9467,
+     "image_auroc_ci95": [
+      0.85,
+      1.0
+     ],
+     "recall_at_5pct_false_alarms": 0.85,
+     "recall_ci95": [
+      0.65,
+      1.0
+     ]
+    },
+    "AeroTrace PatchCore (DINOv2-S)": {
+     "good_images": 15,
+     "defective_images": 20,
+     "image_auroc": 1.0,
+     "image_auroc_ci95": [
+      1.0,
+      1.0
+     ],
+     "recall_at_5pct_false_alarms": 1.0,
+     "recall_ci95": [
+      1.0,
+      1.0
+     ],
+     "pixel_auroc": 0.9879,
+     "aupro_30": 0.9727
+    }
+   },
+   "image_auroc_by_defect": {
+    "bent": 1.0,
+    "color": 1.0,
+    "flip": 1.0,
+    "scratch": 1.0
+   },
+   "conformal": [
+    {
+     "target_false_alarm_rate": 0.02,
+     "measured_false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.2039
+     ],
+     "false_alarms": "0/15",
+     "false_alarms_held_back_good": "0/15",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.0,
+     "missed_ci95": [
+      0.0,
+      0.1611
+     ],
+     "missed_defects": "0/20"
+    },
+    {
+     "target_false_alarm_rate": 0.05,
+     "measured_false_alarm_rate": 0.1333,
+     "false_alarm_ci95": [
+      0.0374,
+      0.3788
+     ],
+     "false_alarms": "2/15",
+     "false_alarms_held_back_good": "2/15",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.0,
+     "missed_ci95": [
+      0.0,
+      0.1611
+     ],
+     "missed_defects": "0/20"
+    },
+    {
+     "target_false_alarm_rate": 0.1,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0705,
+      0.4519
+     ],
+     "false_alarms": "3/15",
+     "false_alarms_held_back_good": "3/15",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.0,
+     "missed_ci95": [
+      0.0,
+      0.1611
+     ],
+     "missed_defects": "0/20"
+    },
+    {
+     "target_false_alarm_rate": 0.15,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0705,
+      0.4519
+     ],
+     "false_alarms": "3/15",
+     "false_alarms_held_back_good": "3/15",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.0,
+     "missed_ci95": [
+      0.0,
+      0.1611
+     ],
+     "missed_defects": "0/20"
+    },
+    {
+     "target_false_alarm_rate": 0.2,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0705,
+      0.4519
+     ],
+     "false_alarms": "3/15",
+     "false_alarms_held_back_good": "3/15",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.0,
+     "missed_ci95": [
+      0.0,
+      0.1611
+     ],
+     "missed_defects": "0/20"
+    }
+   ],
+   "calibration_images": 60,
+   "smallest_supported_alpha": 0.0164,
+   "risk_coverage": [
+    {
+     "coverage": 0.0286,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.0571,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.0857,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1143,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1429,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1714,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2286,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2571,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2857,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3143,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3429,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3714,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.4,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.4286,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.4571,
+     "risk": 0.0625
+    },
+    {
+     "coverage": 0.4857,
+     "risk": 0.1176
+    },
+    {
+     "coverage": 0.5143,
+     "risk": 0.1667
+    },
+    {
+     "coverage": 0.5429,
+     "risk": 0.2105
+    },
+    {
+     "coverage": 0.5714,
+     "risk": 0.25
+    },
+    {
+     "coverage": 0.6,
+     "risk": 0.2857
+    },
+    {
+     "coverage": 0.6286,
+     "risk": 0.3182
+    },
+    {
+     "coverage": 0.6571,
+     "risk": 0.3478
+    },
+    {
+     "coverage": 0.6857,
+     "risk": 0.375
+    },
+    {
+     "coverage": 0.7143,
+     "risk": 0.4
+    },
+    {
+     "coverage": 0.7429,
+     "risk": 0.4231
+    },
+    {
+     "coverage": 0.7714,
+     "risk": 0.4444
+    },
+    {
+     "coverage": 0.8,
+     "risk": 0.4643
+    },
+    {
+     "coverage": 0.8286,
+     "risk": 0.4828
+    },
+    {
+     "coverage": 0.8571,
+     "risk": 0.5
+    },
+    {
+     "coverage": 0.8857,
+     "risk": 0.5161
+    },
+    {
+     "coverage": 0.9143,
+     "risk": 0.5312
+    },
+    {
+     "coverage": 0.9429,
+     "risk": 0.5455
+    },
+    {
+     "coverage": 0.9714,
+     "risk": 0.5588
+    },
+    {
+     "coverage": 1.0,
+     "risk": 0.5714
+    }
+   ],
+   "routes": {
+    "good": {
+     "clear_pass": 13,
+     "needs_investigation": 2,
+     "unusable_image": 0
+    },
+    "defective": {
+     "clear_pass": 0,
+     "needs_investigation": 15,
+     "unusable_image": 5
+    }
+   },
+   "rejected_as_unusable": "5/35",
+   "defect_type": {
+    "flagged_defects": 15,
+    "correct": 0.6,
+    "correct_ci95": [
+     0.3575,
+     0.8018
+    ],
+    "said_unknown": 0.4,
+    "wrong": 0.0,
+    "chance_level": 0.25,
+    "confusion": {
+     "bent": {
+      "bent": 5
+     },
+     "color": {
+      "unknown": 4,
+      "color": 1
+     },
+     "flip": {},
+     "scratch": {
+      "scratch": 3,
+      "unknown": 2
+     }
+    }
+   },
+   "missed": []
+  },
+  "screw": {
+   "methods": {
+    "mean image difference": {
+     "good_images": 20,
+     "defective_images": 25,
+     "image_auroc": 0.362,
+     "image_auroc_ci95": [
+      0.19,
+      0.5461
+     ],
+     "recall_at_5pct_false_alarms": 0.2,
+     "recall_ci95": [
+      0.04,
+      0.36
+     ],
+     "pixel_auroc": 0.7597,
+     "aupro_30": 0.5137
+    },
+    "whole-image nearest neighbour": {
+     "good_images": 20,
+     "defective_images": 25,
+     "image_auroc": 0.964,
+     "image_auroc_ci95": [
+      0.91,
+      0.996
+     ],
+     "recall_at_5pct_false_alarms": 0.8,
+     "recall_ci95": [
+      0.64,
+      1.0
+     ]
+    },
+    "AeroTrace PatchCore (DINOv2-S)": {
+     "good_images": 20,
+     "defective_images": 25,
+     "image_auroc": 0.974,
+     "image_auroc_ci95": [
+      0.928,
+      1.0
+     ],
+     "recall_at_5pct_false_alarms": 0.92,
+     "recall_ci95": [
+      0.68,
+      1.0
+     ],
+     "pixel_auroc": 0.9942,
+     "aupro_30": 0.9774
+    }
+   },
+   "image_auroc_by_defect": {
+    "manipulated_front": 0.94,
+    "scratch_head": 0.99,
+    "scratch_neck": 1.0,
+    "thread_side": 0.94,
+    "thread_top": 1.0
+   },
+   "conformal": [
+    {
+     "target_false_alarm_rate": 0.02,
+     "measured_false_alarm_rate": 0.0,
+     "false_alarm_ci95": [
+      0.0,
+      0.1611
+     ],
+     "false_alarms": "0/20",
+     "false_alarms_held_back_good": "0/20",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.6,
+     "missed_ci95": [
+      0.4074,
+      0.766
+     ],
+     "missed_defects": "15/25"
+    },
+    {
+     "target_false_alarm_rate": 0.05,
+     "measured_false_alarm_rate": 0.05,
+     "false_alarm_ci95": [
+      0.0089,
+      0.2361
+     ],
+     "false_alarms": "1/20",
+     "false_alarms_held_back_good": "1/20",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.2,
+     "missed_ci95": [
+      0.0886,
+      0.3913
+     ],
+     "missed_defects": "5/25"
+    },
+    {
+     "target_false_alarm_rate": 0.1,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0807,
+      0.416
+     ],
+     "false_alarms": "4/20",
+     "false_alarms_held_back_good": "4/20",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.08,
+     "missed_ci95": [
+      0.0222,
+      0.2497
+     ],
+     "missed_defects": "2/25"
+    },
+    {
+     "target_false_alarm_rate": 0.15,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0807,
+      0.416
+     ],
+     "false_alarms": "4/20",
+     "false_alarms_held_back_good": "4/20",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.04,
+     "missed_ci95": [
+      0.0071,
+      0.1954
+     ],
+     "missed_defects": "1/25"
+    },
+    {
+     "target_false_alarm_rate": 0.2,
+     "measured_false_alarm_rate": 0.2,
+     "false_alarm_ci95": [
+      0.0807,
+      0.416
+     ],
+     "false_alarms": "4/20",
+     "false_alarms_held_back_good": "4/20",
+     "false_alarms_official_test_good": "0/0",
+     "missed_defect_rate": 0.04,
+     "missed_ci95": [
+      0.0071,
+      0.1954
+     ],
+     "missed_defects": "1/25"
+    }
+   ],
+   "calibration_images": 80,
+   "smallest_supported_alpha": 0.0123,
+   "risk_coverage": [
+    {
+     "coverage": 0.0222,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.0444,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.0667,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.0889,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1111,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1333,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1556,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.1778,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2222,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2444,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2667,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.2889,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3111,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3333,
+     "risk": 0.0
+    },
+    {
+     "coverage": 0.3556,
+     "risk": 0.0625
+    },
+    {
+     "coverage": 0.3778,
+     "risk": 0.0588
+    },
+    {
+     "coverage": 0.4,
+     "risk": 0.1111
+    },
+    {
+     "coverage": 0.4222,
+     "risk": 0.1053
+    },
+    {
+     "coverage": 0.4444,
+     "risk": 0.1
+    },
+    {
+     "coverage": 0.4667,
+     "risk": 0.0952
+    },
+    {
+     "coverage": 0.4889,
+     "risk": 0.1364
+    },
+    {
+     "coverage": 0.5111,
+     "risk": 0.1739
+    },
+    {
+     "coverage": 0.5333,
+     "risk": 0.2083
+    },
+    {
+     "coverage": 0.5556,
+     "risk": 0.2
+    },
+    {
+     "coverage": 0.5778,
+     "risk": 0.2308
+    },
+    {
+     "coverage": 0.6,
+     "risk": 0.2593
+    },
+    {
+     "coverage": 0.6222,
+     "risk": 0.2857
+    },
+    {
+     "coverage": 0.6444,
+     "risk": 0.3103
+    },
+    {
+     "coverage": 0.6667,
+     "risk": 0.3333
+    },
+    {
+     "coverage": 0.6889,
+     "risk": 0.3548
+    },
+    {
+     "coverage": 0.7111,
+     "risk": 0.375
+    },
+    {
+     "coverage": 0.7333,
+     "risk": 0.3939
+    },
+    {
+     "coverage": 0.7556,
+     "risk": 0.4118
+    },
+    {
+     "coverage": 0.7778,
+     "risk": 0.4286
+    },
+    {
+     "coverage": 0.8,
+     "risk": 0.4444
+    },
+    {
+     "coverage": 0.8222,
+     "risk": 0.4595
+    },
+    {
+     "coverage": 0.8444,
+     "risk": 0.4737
+    },
+    {
+     "coverage": 0.8667,
+     "risk": 0.4872
+    },
+    {
+     "coverage": 0.8889,
+     "risk": 0.5
+    },
+    {
+     "coverage": 0.9111,
+     "risk": 0.5122
+    },
+    {
+     "coverage": 0.9333,
+     "risk": 0.5238
+    },
+    {
+     "coverage": 0.9556,
+     "risk": 0.5349
+    },
+    {
+     "coverage": 0.9778,
+     "risk": 0.5455
+    },
+    {
+     "coverage": 1.0,
+     "risk": 0.5556
+    }
+   ],
+   "routes": {
+    "good": {
+     "clear_pass": 19,
+     "needs_investigation": 1,
+     "unusable_image": 0
+    },
+    "defective": {
+     "clear_pass": 5,
+     "needs_investigation": 19,
+     "unusable_image": 1
+    }
+   },
+   "rejected_as_unusable": "1/45",
+   "defect_type": {
+    "flagged_defects": 19,
+    "correct": 0.5789,
+    "correct_ci95": [
+     0.3628,
+     0.7686
+    ],
+    "said_unknown": 0.3158,
+    "wrong": 0.1053,
+    "chance_level": 0.2,
+    "confusion": {
+     "manipulated_front": {
+      "manipulated_front": 1,
+      "unknown": 1
+     },
+     "scratch_head": {
+      "unknown": 3,
+      "scratch_head": 1
+     },
+     "scratch_neck": {
+      "scratch_neck": 5
+     },
+     "thread_side": {
+      "thread_side": 1,
+      "unknown": 1,
+      "thread_top": 1,
+      "manipulated_front": 1
+     },
+     "thread_top": {
+      "thread_top": 3,
+      "unknown": 1
+     }
+    }
+   },
+   "missed": [
+    {
+     "path": "screw/test/manipulated_front/002.png",
+     "defect": "manipulated_front",
+     "p_value": 0.1111
+    },
+    {
+     "path": "screw/test/manipulated_front/010.png",
+     "defect": "manipulated_front",
+     "p_value": 0.0741
+    },
+    {
+     "path": "screw/test/manipulated_front/019.png",
+     "defect": "manipulated_front",
+     "p_value": 0.0741
+    },
+    {
+     "path": "screw/test/scratch_head/020.png",
+     "defect": "scratch_head",
+     "p_value": 0.0741
+    },
+    {
+     "path": "screw/test/thread_side/021.png",
+     "defect": "thread_side",
+     "p_value": 0.2222
+    }
+   ]
+  }
+ }
+}

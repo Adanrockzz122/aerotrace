@@ -55,6 +55,80 @@ def load_masks(items: list, size: int | None = None) -> list[BoolArray]:  # type
     return masks
 
 
+def run_types() -> None:
+    """Which layers and how many patches describe a defect type best? Needs a built release."""
+    from aerotrace.training.build import choose_type_threshold
+    from aerotrace.vision.defect_type import region_embedding
+    from aerotrace.vision.patchcore import nearest_distances
+
+    models, rows = get_settings().models_dir, []
+    for category in SIZES:
+        with np.load(models / category / "arrays.npz") as stored:
+            bank = stored["bank"].astype(np.float32)
+        items = [i for i in load_manifest(category, "support", "val") if i.defect_type != "good"]
+        labels = [i.defect_type for i in items]
+        support = np.array([i.split == "support" for i in items])
+        found = {
+            name: extract(PatchFeatures(672, layers), items, 672)[0].float().numpy()
+            for name, layers in {"mid+last": (5, 7, 9, 11), "last": (11,)}.items()
+        }
+        maps = [nearest_distances(p, bank) for p in found["mid+last"]]
+        for name, share in itertools.product(found, (0.005, 0.01, 0.02, 0.05)):
+            vectors = np.stack(
+                [region_embedding(p, m, share) for p, m in zip(found[name], maps, strict=True)]
+            )
+            _, result = choose_type_threshold(
+                vectors[support],
+                [label for label, s in zip(labels, support, strict=True) if s],
+                vectors[~support],
+                [label for label, s in zip(labels, support, strict=True) if not s],
+            )
+            rows.append({"category": category, "layers": name, "share": share, **result})
+            print(rows[-1])
+    out = get_settings().reports_dir / "type_tuning.json"
+    out.write_text(json.dumps({"split": "support, scored on val", "rows": rows}, indent=1) + "\n")
+
+
+def run_rotation() -> None:
+    """Second round, screws only: do rotated copies of the good photos in the bank help?"""
+    category, rows = "screw", []
+    fit, val = load_manifest(category, "fit"), load_manifest(category, "val", "support")
+    is_bad = np.array([i.defect_type != "good" for i in val])
+    masks = load_masks(val, EVAL_SIZE)
+    layer_sets = {"mid+last": (5, 7, 9, 11), "late": (8, 9, 10, 11), "last": (11,)}
+    for size, (layer_name, layers) in itertools.product((672,), layer_sets.items()):
+        model = PatchFeatures(size, layers)
+        val_patches, _ = extract(model, val, size)
+        turned = [extract(model, fit, size, turns=t)[0].flatten(0, 1) for t in range(4)]
+        for rotated, flat in ((False, turned[0]), (True, torch.cat(turned))):
+            if len(flat) > 800_000:  # keep the distance table inside 6 GB of GPU memory
+                flat = flat[torch.randperm(len(flat), generator=torch.Generator().manual_seed(0))]
+                flat = flat[:800_000]
+            order = greedy_coreset(flat, 40_000, DEVICE)
+            for bank_size in (20_000, 40_000):
+                maps = distance_maps(val_patches, flat[order[:bank_size]], size // PATCH)
+                pro = aupro([upsample(m, EVAL_SIZE, EVAL_SIZE, sigma=2.0) for m in maps], masks)
+                for top in (0.002, 0.01, 0.03):
+                    scores = image_scores(maps, top)
+                    rows.append(
+                        {
+                            "category": category,
+                            "size": size,
+                            "layers": layer_name,
+                            "rotated": rotated,
+                            "bank": bank_size,
+                            "top_fraction": top,
+                            "image_auroc": round(auroc(scores[~is_bad], scores[is_bad]), 4),
+                            "aupro": round(pro, 4),
+                        }
+                    )
+                    print(list(rows[-1].values())[1:])
+        del turned, flat, model
+        torch.cuda.empty_cache()
+    out = get_settings().reports_dir / "vision_tuning_rotation.json"
+    out.write_text(json.dumps({"split": "val + support", "rows": rows}, indent=1) + "\n")
+
+
 def run() -> None:
     rows = []
     for category, sizes in SIZES.items():

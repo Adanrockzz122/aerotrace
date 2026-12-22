@@ -1,0 +1,149 @@
+{
+ "split": "support, scored on val",
+ "rows": [
+  {
+   "category": "metal_nut",
+   "layers": "mid+last",
+   "share": 0.005,
+   "accuracy_without_unknown": 0.75,
+   "known_types_correct": 0.6,
+   "unseen_types_refused": 0.95,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "mid+last",
+   "share": 0.01,
+   "accuracy_without_unknown": 0.8,
+   "known_types_correct": 0.6,
+   "unseen_types_refused": 1.0,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "mid+last",
+   "share": 0.02,
+   "accuracy_without_unknown": 0.75,
+   "known_types_correct": 0.55,
+   "unseen_types_refused": 1.0,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "mid+last",
+   "share": 0.05,
+   "accuracy_without_unknown": 0.7,
+   "known_types_correct": 0.55,
+   "unseen_types_refused": 0.95,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "last",
+   "share": 0.005,
+   "accuracy_without_unknown": 0.85,
+   "known_types_correct": 0.7,
+   "unseen_types_refused": 0.95,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "last",
+   "share": 0.01,
+   "accuracy_without_unknown": 0.85,
+   "known_types_correct": 0.7,
+   "unseen_types_refused": 0.95,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "last",
+   "share": 0.02,
+   "accuracy_without_unknown": 0.8,
+   "known_types_correct": 0.8,
+   "unseen_types_refused": 0.85,
+   "val_images": 20
+  },
+  {
+   "category": "metal_nut",
+   "layers": "last",
+   "share": 0.05,
+   "accuracy_without_unknown": 0.8,
+   "known_types_correct": 0.8,
+   "unseen_types_refused": 0.95,
+   "val_images": 20
+  },
+  {
+   "category": "screw",
+   "layers": "mid+last",
+   "share": 0.005,
+   "accuracy_without_unknown": 0.56,
+   "known_types_correct": 0.24,
+   "unseen_types_refused": 0.92,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "mid+last",
+   "share": 0.01,
+   "accuracy_without_unknown": 0.48,
+   "known_types_correct": 0.28,
+   "unseen_types_refused": 0.92,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "mid+last",
+   "share": 0.02,
+   "accuracy_without_unknown": 0.4,
+   "known_types_correct": 0.24,
+   "unseen_types_refused": 0.96,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "mid+last",
+   "share": 0.05,
+   "accuracy_without_unknown": 0.48,
+   "known_types_correct": 0.12,
+   "unseen_types_refused": 1.0,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "last",
+   "share": 0.005,
+   "accuracy_without_unknown": 0.88,
+   "known_types_correct": 0.76,
+   "unseen_types_refused": 0.68,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "last",
+   "share": 0.01,
+   "accuracy_without_unknown": 0.8,
+   "known_types_correct": 0.64,
+   "unseen_types_refused": 0.88,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "last",
+   "share": 0.02,
+   "accuracy_without_unknown": 0.76,
+   "known_types_correct": 0.48,
+   "unseen_types_refused": 0.92,
+   "val_images": 25
+  },
+  {
+   "category": "screw",
+   "layers": "last",
+   "share": 0.05,
+   "accuracy_without_unknown": 0.6,
+   "known_types_correct": 0.24,
+   "unseen_types_refused": 0.96,
+   "val_images": 25
+  }
+ ]
+}

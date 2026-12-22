@@ -22,7 +22,7 @@ def export_backbone(size: int, layers: list[int], target: Path) -> dict[str, flo
         (torch.from_numpy(batch[:2]),),
         str(target),
         input_names=["image"],
-        output_names=["patches", "cls"],
+        output_names=["patches", "semantic", "whole"],
         dynamic_shapes={"image": {0: torch.export.Dim("batch", min=1, max=32)}},
         dynamo=True,
         external_data=False,

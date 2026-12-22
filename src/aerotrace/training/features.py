@@ -17,19 +17,19 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 class PatchFeatures(nn.Module):
-    """Average of the chosen transformer layers for the patches, plus the whole-image vector."""
+    """Patches averaged over the chosen layers, last-layer patches, and the whole-image vector."""
 
     def __init__(self, size: int, layers: Sequence[int]) -> None:
         super().__init__()
         self.net = timm.create_model(BACKBONE, pretrained=True, img_size=size, num_classes=0)
         self.layers = list(layers)
 
-    def forward(self, image: Tensor) -> tuple[Tensor, Tensor]:
+    def forward(self, image: Tensor) -> tuple[Tensor, Tensor, Tensor]:
         outputs = self.net.get_intermediate_layers(
             image, n=self.layers, return_prefix_tokens=True, norm=True
         )
         patches = torch.stack([o[0] for o in outputs]).mean(0)
-        return patches, outputs[-1][1][:, 0]
+        return patches, outputs[-1][0], outputs[-1][1][:, 0]
 
 
 def smooth(patches: Tensor, grid: int) -> Tensor:
@@ -56,7 +56,7 @@ def extract(
         images = torch.from_numpy(load_batch(items[start : start + batch], size)).to(DEVICE)
         images = torch.rot90(images, turns, (2, 3))
         with torch.autocast(DEVICE, enabled=DEVICE == "cuda"):
-            patches, cls = model(images)
+            patches, _, cls = model(images)
         all_patches.append(smooth(patches.float(), size // PATCH).half().cpu())
         all_cls.append(nn.functional.normalize(cls.float(), dim=-1).cpu())
     return torch.cat(all_patches), torch.cat(all_cls)

@@ -1,0 +1,35 @@
+{
+ "onnx_parity": {
+  "images": 4,
+  "max_absolute_difference": 0.0016841888427734375,
+  "min_cosine_similarity": 0.9999997615814209,
+  "tolerance": 0.01
+ },
+ "categories": {
+  "metal_nut": {
+   "fit_images": 120,
+   "bank_vectors": 20000,
+   "calibration_images": 60,
+   "threshold": 0.4072,
+   "defect_type_validation": {
+    "accuracy_without_unknown": 0.85,
+    "known_types_correct": 0.7,
+    "unseen_types_refused": 0.95,
+    "val_images": 20
+   }
+  },
+  "screw": {
+   "fit_images": 180,
+   "bank_vectors": 40000,
+   "calibration_images": 80,
+   "threshold": 0.3145,
+   "defect_type_validation": {
+    "accuracy_without_unknown": 0.8,
+    "known_types_correct": 0.64,
+    "unseen_types_refused": 0.88,
+    "val_images": 25
+   }
+  }
+ },
+ "model_version": "b97552dd0685"
+}

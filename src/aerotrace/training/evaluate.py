@@ -28,7 +28,7 @@ from aerotrace.vision.metrics import (
     wilson_interval,
 )
 from aerotrace.vision.patchcore import nearest_distances, score_patches, upsample
-from aerotrace.vision.preprocess import load_rgb, to_model_input
+from aerotrace.vision.preprocess import load_rgb
 from aerotrace.vision.types import CATEGORIES, PATCH, BoolArray, FloatArray
 
 LEDGER = ROOT / "reports" / "test_ledger.json"
@@ -177,18 +177,16 @@ def evaluate(split: str) -> dict[str, Any]:
         masks = load_masks(items, MAP_SIZE)
 
         started = time.time()
-        results = [detector.inspect(load_rgb(i.file), category) for i in items]
-        # Detection metrics cover every image, including any the quality gate turned away.
-        scores, maps, whole = [], [], []
-        from aerotrace.vision.backbone import prepare
-
+        results, scores, maps, whole = [], [], [], []
         for item in items:
-            raw = detector.backbone(to_model_input(load_rgb(item.file), size)[None])
-            patches, cls = prepare(raw[0][0], raw[1][0], size)
-            scored = score_patches(patches, model.bank, grid, model.config.top_fraction)
+            image = load_rgb(item.file)
+            features = detector.backbone.features(image, size)
+            results.append(detector.inspect(image, category, features))
+            # Detection metrics cover every photo, including any the quality check turned away.
+            scored = score_patches(features.patches, model.bank, grid, model.config.top_fraction)
             scores.append(scored.image_score)
             maps.append(upsample(scored.patch_map, MAP_SIZE, MAP_SIZE, sigma=3.0))
-            whole.append(float(nearest_distances(cls[None], model.reference)[0]))
+            whole.append(float(nearest_distances(features.whole[None], model.reference)[0]))
         score_array = np.array(scores)
 
         baseline = MeanImageBaseline(load_manifest(category, "fit"))

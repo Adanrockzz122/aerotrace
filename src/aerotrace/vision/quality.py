@@ -64,7 +64,7 @@ def learn_limits(measurements: list[dict[str, float]], distances: list[float]) -
         min_brightness=float(brightness.min() * 0.6),
         max_brightness=float(brightness.max() + 0.5 * (255 - brightness.max())),
         min_contrast=float(column("contrast").min() * 0.5),
-        max_clipped=float(np.float64(min(0.95, column("clipped").max() + 0.15))),
+        max_clipped=min(0.95, float(column("clipped").max()) + 0.15),
         max_subject_distance=float(np.array(distances).max()) * 1.6,
     )
 

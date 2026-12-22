@@ -20,7 +20,7 @@ class TypeSuggestion(BaseModel):
     margin: float
 
 
-def region_embedding(patches: FloatArray, patch_map: FloatArray, share: float = 0.02) -> FloatArray:
+def region_embedding(patches: FloatArray, patch_map: FloatArray, share: float = 0.01) -> FloatArray:
     """Average the most anomalous patches, weighted by how anomalous they are."""
     weights = patch_map.ravel()
     count = max(3, round(share * len(weights)))
