@@ -9,11 +9,11 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from aerotrace.agent.schemas import Draft, PartLimit
 from aerotrace.db import AgentRun, Inspection, Part, PastCase, now, session
-from aerotrace.retrieval.search import get_embedder, search
+from aerotrace.retrieval.search import search
 
 server = MCPServer(
     "aerotrace",
@@ -56,14 +56,15 @@ def search_standards(query: str, limit: int = 4) -> list[dict[str, Any]]:
 
 
 @server.tool()
-def find_similar_cases(category: str, defect_type: str, limit: int = 3) -> list[dict[str, Any]]:
-    """Past inspection cases for the same kind of part and defect. All records are synthetic."""
+def find_similar_cases(
+    category: str, defect_type: str, area_percent: float = 0.0, limit: int = 3
+) -> list[dict[str, Any]]:
+    """Past cases for the same kind of part and defect, closest marked area first. Synthetic."""
     with session() as db:
-        wanted = get_embedder().query(f"{category} {defect_type}".replace("_", " ")).tolist()
         rows = db.scalars(
             select(PastCase)
             .where(PastCase.category == category, PastCase.defect_type == defect_type)
-            .order_by(PastCase.embedding.cosine_distance(wanted), PastCase.case_number)
+            .order_by(func.abs(PastCase.area_percent - area_percent), PastCase.case_number)
             .limit(max(1, min(limit, 5)))
         )
         return [

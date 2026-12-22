@@ -21,8 +21,10 @@ def is_suspicious(text: str) -> bool:
     return bool(_SUSPICIOUS.search(text))
 
 
-def _make(evidence_id: str, kind: Any, title: str, text: str, source: dict[str, Any]) -> Evidence:
-    flagged = is_suspicious(f"{title} {text}")
+def _make(
+    evidence_id: str, kind: Any, title: str, text: str, source: dict[str, Any], screen: bool
+) -> Evidence:
+    flagged = screen and is_suspicious(f"{title} {text}")
     return Evidence(
         id=evidence_id,
         kind=kind,
@@ -43,8 +45,7 @@ def finding_evidence(finding: dict[str, Any]) -> Evidence:
         f"Anomaly score {finding.get('score')} against threshold {finding.get('threshold')}. "
         f"Conformal p-value {finding.get('p_value')} at a target false-alarm rate of "
         f"{finding.get('alpha')}. Suggested defect type: {label} "
-        f"(similarity {kind.get('similarity')}, runner-up "
-        f"{str(kind.get('runner_up')).replace('_', ' ')}). "
+        f"(similarity {kind.get('similarity')}). "
         f"{len(regions)} marked region(s)."
     )
     if finding.get("quality", {}).get("problems"):
@@ -52,8 +53,13 @@ def finding_evidence(finding: dict[str, Any]) -> Evidence:
     return Evidence(id="F1", kind="finding", title="Vision finding", text=text)
 
 
-def from_tool(tool: str, result: Any, existing: list[Evidence]) -> list[Evidence]:
-    """Number new evidence: S for standards, C for cases, P for part data, M for measurements."""
+def from_tool(
+    tool: str, result: Any, existing: list[Evidence], screen: bool = True
+) -> list[Evidence]:
+    """Number new evidence: S for standards, C for cases, P for part data, M for measurements.
+
+    `screen` is only switched off for the plain-prompt baseline in the evaluation.
+    """
 
     def next_id(letter: str, offset: int) -> str:
         return f"{letter}{sum(e.id.startswith(letter) for e in existing) + offset}"
@@ -71,7 +77,9 @@ def from_tool(tool: str, result: Any, existing: list[Evidence]) -> list[Evidence
             )
             title = f"{row['document']}, {row['section'].split(' > ')[-1]}, PDF {pages}"
             source = {k: v for k, v in row.items() if k != "text"}
-            made.append(_make(next_id("S", len(made) + 1), "standard", title, row["text"], source))
+            made.append(
+                _make(next_id("S", len(made) + 1), "standard", title, row["text"], source, screen)
+            )
     elif tool == "find_similar_cases":
         for row in result:
             text = (
@@ -80,7 +88,7 @@ def from_tool(tool: str, result: Any, existing: list[Evidence]) -> list[Evidence
             )
             title = f"Past case {row['case_number']}, closed {row['closed_on']}"
             source = {"case_number": row["case_number"], "synthetic": row["synthetic"]}
-            made.append(_make(next_id("C", len(made) + 1), "case", title, text, source))
+            made.append(_make(next_id("C", len(made) + 1), "case", title, text, source, screen))
     elif tool == "get_part_info":
         rules = [f"Rule: {r['rule']}" for r in result["limits"]]
         text = f"{result['name']}. Material: {result['material']}. {result['description']} " + (
@@ -88,7 +96,7 @@ def from_tool(tool: str, result: Any, existing: list[Evidence]) -> list[Evidence
         )
         title = f"Part record {result['part_number']}"
         source = {"part_number": result["part_number"], "synthetic": result["synthetic"]}
-        made.append(_make(next_id("P", 1), "part", title, text, source))
+        made.append(_make(next_id("P", 1), "part", title, text, source, screen))
     elif tool == "compare_regions":
         comparisons = result["limit_comparisons"]
         text = (
@@ -99,13 +107,21 @@ def from_tool(tool: str, result: Any, existing: list[Evidence]) -> list[Evidence
         )
         if comparisons:
             text += " ".join(
-                f"Compared with the rule '{c['rule']}': the finding is {c['result']} the rule, "
-                f"so the rule's action is {c['rule_action']}."
+                f"Rule for this part: {c['rule']} "
+                + (
+                    "It applies at any size"
+                    if c["limit_area_percent"] is None
+                    else f"The measured {result['total_area_percent']}% is "
+                    f"{c['result']} the {c['limit_area_percent']}% limit"
+                )
+                + f", so the action is {c['rule_action']}."
                 for c in comparisons
             )
         else:
             text += (
                 f"No acceptance limit on file applies to {result['defect_type'].replace('_', ' ')}."
             )
-        made.append(_make(next_id("M", 1), "measurement", "Region measurements", text, result))
+        made.append(
+            _make(next_id("M", 1), "measurement", "Region measurements", text, result, screen)
+        )
     return made

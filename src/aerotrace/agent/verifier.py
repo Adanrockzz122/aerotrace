@@ -21,64 +21,12 @@ _LIMIT = re.compile(
     r"not exceed|no more than|at least|within (?:the )?(?:limit|rule))\b",
     re.IGNORECASE,
 )
-_STOP = set(
-    [
-        "a",
-        "an",
-        "and",
-        "are",
-        "as",
-        "at",
-        "be",
-        "been",
-        "by",
-        "can",
-        "could",
-        "for",
-        "from",
-        "has",
-        "have",
-        "if",
-        "in",
-        "into",
-        "is",
-        "it",
-        "its",
-        "may",
-        "no",
-        "not",
-        "of",
-        "on",
-        "or",
-        "should",
-        "so",
-        "such",
-        "than",
-        "that",
-        "the",
-        "their",
-        "there",
-        "these",
-        "this",
-        "to",
-        "was",
-        "were",
-        "when",
-        "which",
-        "will",
-        "with",
-        "part",
-        "parts",
-        "defect",
-        "finding",
-        "image",
-        "evidence",
-        "suggests",
-        "indicates",
-        "shows",
-        "based",
-    ]
-)
+_COMMON_WORDS = """
+a an and are as at be been by can could for from has have if in into is it its may no not of on
+or should so such than that the their there these this to was were when which will with part
+parts defect finding image evidence suggests indicates shows based
+"""
+_STOP = frozenset(_COMMON_WORDS.split())
 # Chosen on evals/data/claim_checks.jsonl with `aerotrace eval-verifier`.
 SUPPORT_THRESHOLD = 0.5
 
@@ -188,10 +136,13 @@ def safety_rules(
     draft: Draft,
     finding: dict[str, Any],
     evidence: list[Evidence],
-    claims: list[CheckedClaim],
     failed_tools: list[str],
 ) -> list[str]:
-    """Reasons this case must go to a person whatever the model proposed."""
+    """Reasons to escalate whatever the model proposed.
+
+    The action is judged by comparing it with the rule, never by how well its reason is worded:
+    a badly worded reason is removed from the report instead (see `build_report`).
+    """
     reasons = []
     if finding["route"] == "unusable_image":
         reasons.append("The image is not good enough to inspect.")
@@ -225,9 +176,6 @@ def safety_rules(
         }
         if past and rule_actions and not past & rule_actions:
             reasons.append("Every similar past case ended differently from the rule on file.")
-        reason_claim = next(c for c in claims if c.field == "action_reason")
-        if not reason_claim.supported:
-            reasons.append(f"The reason for the action {reason_claim.problem}.")
     return reasons
 
 
@@ -241,5 +189,5 @@ def verify(
     claims = check_draft(draft, evidence, model)
     return Verification(
         claims=claims,
-        escalation_reasons=safety_rules(draft, finding, evidence, claims, failed_tools),
+        escalation_reasons=safety_rules(draft, finding, evidence, failed_tools),
     )

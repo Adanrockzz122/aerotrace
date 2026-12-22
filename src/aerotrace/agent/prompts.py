@@ -24,12 +24,15 @@ PLAN = """Decide which evidence to collect for this finding.
 {finding}
 
 Tools:
-- get_part_info: the part's material and any acceptance limits on file.
-- compare_regions: measures the marked regions and compares them with the part's limits.
-- find_similar_cases: past cases for the same part category and defect type. Useless if the defect type is unknown.
-- search_standards: searches FAA and NASA documents. Give a query of 4 to 10 words about the kind of damage and the kind of fastener, for example "nicks and scratches in bolt threads".
+- get_part_info: the part's material and any acceptance rules on file.
+- compare_regions: measures the marked regions and compares them with the part's rules.
+- find_similar_cases: past cases for the same part category and defect type.
+- search_standards: searches FAA and NASA documents. Needs a query of 4 to 10 words about the kind of damage and the kind of fastener, for example "nicks and scratches in bolt threads".
 
-If the image is unusable, request only get_part_info. Otherwise request what an inspector would need, with one or two different search_standards queries. Do not request the same thing twice."""
+Choose like this:
+- Image unusable: only get_part_info.
+- Defect type unknown: get_part_info, compare_regions, and one or two search_standards queries.
+- Any other defect type: get_part_info, compare_regions, find_similar_cases, and one or two search_standards queries that differ."""
 
 DRAFT = """Write the draft report.
 
@@ -38,9 +41,9 @@ DRAFT = """Write the draft report.
 Fill in:
 - finding: what was found and where it stands against the threshold.
 - evidence: up to 4 claims that matter for the decision.
-- possible_causes: up to 2 causes that the evidence itself mentions. Leave empty if it mentions none.
+- possible_causes: up to 2 causes that the past cases (C) or handbook passages (S) mention, in their words. Leave empty if they mention none.
 - recommended_action: accept, rework, reject or escalate, following the rules.
-- action_reason: one or two sentences on why, citing the rule or the missing rule.
+- action_reason: one short sentence that repeats the rule and the comparison from the region measurements (M), or says that no rule applies. Add nothing else.
 - unknowns: what is still not known and matters."""
 
 REVISE = """A checker found problems in your draft:

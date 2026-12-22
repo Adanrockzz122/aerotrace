@@ -120,11 +120,12 @@ class Investigator:
             plan, usage = self._ask({**state, **update}, prompts.plan_messages(first), Plan)
         except (LlmUnavailable, ValidationError) as error:
             return {**update, **self._stop(state, _llm_problem(error))}
-        requests = self._clean_requests(plan)
-        self.emit("plan", plan.reasoning, {"requests": requests})
+        chosen = self._clean_requests(plan)
+        requests, added = _with_required(chosen, finding)
+        self.emit("plan", plan.reasoning, {"requests": requests, "added_by_policy": added})
         return {
             **update,
-            "plan": {"reasoning": plan.reasoning, "requests": requests},
+            "plan": {"reasoning": plan.reasoning, "requests": requests, "chosen": chosen},
             "usage": usage,
         }
 
@@ -145,6 +146,9 @@ class Investigator:
                 "find_similar_cases": {
                     "category": finding["category"],
                     "defect_type": (finding.get("defect_type") or {}).get("label", "unknown"),
+                    "area_percent": round(
+                        sum(r["area_percent"] for r in finding.get("regions", [])), 3
+                    ),
                 },
                 "get_part_info": {"part_number": state["part_number"]},
                 "compare_regions": {"inspection_id": state["inspection_id"]},
@@ -276,6 +280,18 @@ class Investigator:
         return kept[:MAX_TOOL_CALLS]
 
 
+def _with_required(
+    chosen: list[dict[str, str]], finding: dict[str, Any]
+) -> tuple[list[dict[str, str]], list[str]]:
+    """The part's rules decide the action, so code makes sure they are always collected."""
+    required = ["get_part_info"]
+    if finding["route"] == "needs_investigation":
+        required.append("compare_regions")
+    added = [tool for tool in required if all(r["tool"] != tool for r in chosen)]
+    first = [{"tool": tool, "query": ""} for tool in added]
+    return (first + chosen)[:MAX_TOOL_CALLS], added
+
+
 def _llm_problem(error: Exception) -> str:
     if isinstance(error, ValidationError):
         return "The language model did not return a valid answer."
@@ -303,6 +319,17 @@ def confidence_of(finding: dict[str, Any]) -> dict[str, Any]:
         "type_similarity": kind.get("similarity"),
         "type_runner_up": kind.get("runner_up"),
     }
+
+
+def _reason_from_rule(evidence: list[Evidence], action: str) -> Claim:
+    """Replace an unsupported reason with the comparison made by code, if there is one."""
+    removed = "The drafted reason was not supported by the evidence, so it was removed."
+    for item in evidence:
+        for found in item.source.get("limit_comparisons", []):
+            if found["rule_action"] == action:
+                text = f"{removed} The rule check says: {found['rule']}"
+                return Claim(text=text, citations=[item.id])
+    return Claim(text=removed, citations=[])
 
 
 def build_report(state: AgentState) -> Report:
@@ -347,10 +374,7 @@ def build_report(state: AgentState) -> Report:
         finding_claim = Claim(text=evidence[0].text, citations=["F1"])
     reason_claim = cleaned("action_reason", draft.action_reason)
     if claims and not claims["action_reason"].supported:
-        reason_claim = Claim(
-            text="The drafted reason was not supported by the evidence, so it was removed.",
-            citations=[],
-        )
+        reason_claim = _reason_from_rule(evidence, draft.recommended_action)
     return Report(
         finding=finding_claim,
         suggested_defect_type=kind,

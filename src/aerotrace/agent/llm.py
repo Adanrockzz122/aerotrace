@@ -7,7 +7,6 @@ saved replies and fails if the request changed, so a prompt edit cannot reuse st
 import hashlib
 import json
 import time
-from pathlib import Path
 from typing import Any, Protocol
 
 import httpx
@@ -84,17 +83,23 @@ class OllamaClient:
 
 
 class RecordingClient:
-    def __init__(self, inner: LlmClient) -> None:
+    """Saves every reply. A request that was already answered is not sent again."""
+
+    def __init__(self, inner: LlmClient, replies: dict[str, dict[str, Any]] | None = None) -> None:
         self.inner = inner
         self.model = inner.model
-        self.replies: dict[str, dict[str, Any]] = {}
+        self.replies = replies if replies is not None else {}
+        self.waited_ms = 0.0  # time spent on requests that were really sent
 
     def complete(
         self, messages: Messages, schema: dict[str, Any], timeout: float, seed: int = 0
     ) -> LlmReply:
-        reply = self.inner.complete(messages, schema, timeout, seed)
-        self.replies[request_key(self.model, messages, schema, seed)] = reply.model_dump()
-        return reply
+        key = request_key(self.model, messages, schema, seed)
+        if key not in self.replies:
+            reply = self.inner.complete(messages, schema, timeout, seed)
+            self.replies[key] = reply.model_dump()
+            self.waited_ms += reply.ms
+        return LlmReply(**self.replies[key])
 
 
 class RecordingMissing(Exception):
@@ -105,11 +110,6 @@ class ReplayClient:
     def __init__(self, model: str, replies: dict[str, dict[str, Any]]) -> None:
         self.model = model
         self.replies = replies
-
-    @classmethod
-    def load(cls, path: Path) -> "ReplayClient":
-        stored = json.loads(path.read_text(encoding="utf-8"))
-        return cls(stored["model"], stored["replies"])
 
     def complete(
         self, messages: Messages, schema: dict[str, Any], timeout: float, seed: int = 0

@@ -1,0 +1,80 @@
+{
+ "pairs": 60,
+ "held_out_pairs": 30,
+ "human_reviewed": 0,
+ "threshold_in_use": 0.5,
+ "checkers": {
+  "word overlap": {
+   "best_threshold_on_tune": 0.8,
+   "threshold": 0.8,
+   "tune": {
+    "accuracy": 0.8667,
+    "cohen_kappa": 0.7333,
+    "supported_claims_kept": 0.8,
+    "unsupported_claims_caught": 0.9333
+   },
+   "held_out": {
+    "accuracy": 0.6667,
+    "cohen_kappa": 0.3478,
+    "supported_claims_kept": 0.5,
+    "unsupported_claims_caught": 0.8571
+   },
+   "held_out_errors": [
+    "v15",
+    "v18",
+    "v23",
+    "v32",
+    "v33",
+    "v41",
+    "v42",
+    "v57",
+    "v59",
+    "v60"
+   ]
+  },
+  "entailment": {
+   "best_threshold_on_tune": 0.85,
+   "threshold": 0.85,
+   "tune": {
+    "accuracy": 0.9,
+    "cohen_kappa": 0.8,
+    "supported_claims_kept": 0.8,
+    "unsupported_claims_caught": 1.0
+   },
+   "held_out": {
+    "accuracy": 0.8333,
+    "cohen_kappa": 0.6696,
+    "supported_claims_kept": 0.75,
+    "unsupported_claims_caught": 0.9286
+   },
+   "held_out_errors": [
+    "v10",
+    "v15",
+    "v18",
+    "v23",
+    "v59"
+   ]
+  },
+  "combined (in use)": {
+   "best_threshold_on_tune": 0.5,
+   "threshold": 0.5,
+   "tune": {
+    "accuracy": 0.9333,
+    "cohen_kappa": 0.8667,
+    "supported_claims_kept": 0.8667,
+    "unsupported_claims_caught": 1.0
+   },
+   "held_out": {
+    "accuracy": 0.9,
+    "cohen_kappa": 0.8,
+    "supported_claims_kept": 0.875,
+    "unsupported_claims_caught": 0.9286
+   },
+   "held_out_errors": [
+    "v15",
+    "v18",
+    "v59"
+   ]
+  }
+ }
+}
