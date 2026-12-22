@@ -151,8 +151,8 @@ function VisionTab({ r }: { r: Reports }) {
                 name,
                 m.image_auroc.toFixed(3),
                 m.image_auroc_ci95.map((v) => v.toFixed(3)).join(" to "),
-                m.pixel_auroc?.toFixed(3) ?? "None",
-                m.aupro_30?.toFixed(3) ?? "None",
+                m.pixel_auroc?.toFixed(3) ?? "n/a",
+                m.aupro_30?.toFixed(3) ?? "n/a",
                 rate(m.recall_at_5pct_false_alarms),
               ])}
             />
@@ -270,15 +270,11 @@ function UncertaintyTab({ r }: { r: Reports }) {
       <LiveDrift />
       {r.drift && (
         <Panel title="Does the drift alarm work?">
-          {Object.entries(r.drift.categories).map(([category, rows]) => (
-            <div key={category} className="mb-4 last:mb-0">
-              <DataTable
-                open
-                head={[sentence(category), "Alarm rate"]}
-                rows={Object.entries(rows).map(([name, v]) => [sentence(name), rate(v.alarm_rate, 0)])}
-              />
-            </div>
-          ))}
+          <DataTable
+            open
+            head={["Change to the photos", ...Object.keys(r.drift.categories).map((c) => `Alarm rate, ${words(c)}`)]}
+            rows={driftRows(r.drift.categories)}
+          />
           <Note>
             {r.drift.trials} random windows of {r.drift.window} photos for each row. The first row should stay near 0%.
           </Note>
@@ -300,6 +296,19 @@ function UncertaintyTab({ r }: { r: Reports }) {
       )}
     </>
   );
+}
+
+/** One row per change. "Other part" names a different part for each category, so those rows are joined. */
+function driftRows(categories: Record<string, Record<string, { alarm_rate: number }>>) {
+  const plain = (name: string) => (name.startsWith("other part") ? "other part type" : name);
+  const names = [...new Set(Object.values(categories).flatMap((c) => Object.keys(c).map(plain)))];
+  return names.map((name) => [
+    sentence(name),
+    ...Object.values(categories).map((c) => {
+      const found = Object.entries(c).find(([key]) => plain(key) === name);
+      return found ? rate(found[1].alarm_rate, 0) : "n/a";
+    }),
+  ]);
 }
 
 type PhotoDrift = { drifted: boolean; content: { p_value: number }; capture: { p_value: number } };
@@ -488,7 +497,7 @@ function OperationsTab({ r }: { r: Reports }) {
         {!!traces.data?.steps.length && (
           <DataTable
             open
-            head={["Step", "Count", "Median, ms", "95th percentile, ms", "Errors"]}
+            head={["Step", "Count", "Median, ms", "95%, ms", "Errors"]}
             rows={traces.data.steps.map((s) => [s.name, s.count, s.p50_ms.toFixed(0), s.p95_ms.toFixed(0), s.errors])}
           />
         )}
@@ -518,7 +527,7 @@ function OperationsTab({ r }: { r: Reports }) {
           <Panel title="Load test">
             <DataTable
               open
-              head={["People at once", "Requests per second", "Median, ms", "95th percentile, ms", "Errors"]}
+              head={["People at once", "Requests per second", "Median, ms", "95%, ms", "Errors"]}
               rows={r.load.steps.map((s) => [s.users, s.requests_per_second, s.p50_ms, s.p95_ms, s.errors])}
             />
             <Note>

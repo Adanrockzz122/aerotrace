@@ -1,8 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDeferredValue, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { type Action, api, sentence, type Summary, when, words } from "../api";
-import { ActionTag, Empty, Loading, PageHead, Problem, RouteTag, statusText, Synthetic } from "../ui";
+import { type Action, api, sentence, type Summary, when } from "../api";
+import { ActionTag, Empty, Loading, PageHead, Problem, RouteTag, statusText, Synthetic, Scroll } from "../ui";
 
 interface PastCase {
   case_number: string;
@@ -120,7 +120,7 @@ function Inspections({ q, params, setPage }: { q: string; params: URLSearchParam
   const pages = Math.ceil(total / size);
   return (
     <>
-      <div className="sheet overflow-x-auto">
+      <Scroll label="Cases" sheet>
         <table className="grid-table">
           <thead>
             <tr>
@@ -153,7 +153,7 @@ function Inspections({ q, params, setPage }: { q: string; params: URLSearchParam
             ))}
           </tbody>
         </table>
-      </div>
+      </Scroll>
       <div className="mt-3 flex items-center justify-between">
         <span className="text-ink-2">
           {total} {total === 1 ? "case" : "cases"}
@@ -189,7 +189,7 @@ function History({ q, params }: { q: string; params: URLSearchParams }) {
       <p className="mb-3 text-ink-2">
         <Synthetic /> Every record here was generated for this demo. Real inspection history is not public.
       </p>
-      <div className="sheet overflow-x-auto">
+      <Scroll label="Past cases" sheet>
         {query.data.length === 0 ? (
           <Empty>No past cases match.</Empty>
         ) : (
@@ -210,7 +210,7 @@ function History({ q, params }: { q: string; params: URLSearchParams }) {
                 <tr key={c.case_number}>
                   <td className="num whitespace-nowrap">{c.case_number}</td>
                   <td className="whitespace-nowrap">{sentence(c.category)}</td>
-                  <td className="whitespace-nowrap">{words(c.defect_type)}</td>
+                  <td className="whitespace-nowrap">{sentence(c.defect_type)}</td>
                   <td className="min-w-72">
                     {c.summary} <span className="text-ink-2">Cause: {c.cause}</span>
                   </td>
@@ -224,7 +224,7 @@ function History({ q, params }: { q: string; params: URLSearchParams }) {
             </tbody>
           </table>
         )}
-      </div>
+      </Scroll>
     </>
   );
 }

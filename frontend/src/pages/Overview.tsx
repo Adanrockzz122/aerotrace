@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
-import { api, sentence, type Summary, when, words } from "../api";
+import { api, sentence, type Summary, when } from "../api";
 import { Bars, DataTable, Legend } from "../charts";
-import { Empty, Loading, PageHead, Panel, Problem, RouteTag } from "../ui";
+import { Empty, Loading, PageHead, Panel, Problem, RouteTag, Scroll } from "../ui";
 
 interface SummaryData {
   trend: { day: string; route: string; count: number }[];
@@ -75,7 +75,7 @@ export function Overview() {
             <Empty>No part has been flagged yet.</Empty>
           )}
         </Panel>
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Panel
             title="Waiting for review"
             side={
@@ -89,7 +89,7 @@ export function Overview() {
             {open.isError && <Problem error={open.error} />}
             {open.data?.total === 0 && <Empty>Nothing is waiting.</Empty>}
             {!!open.data?.total && (
-              <div className="overflow-x-auto">
+              <Scroll label="Cases waiting for review">
                 <table className="grid-table">
                   <thead>
                     <tr>
@@ -111,14 +111,14 @@ export function Overview() {
                         <td>
                           <RouteTag route={item.route} />
                         </td>
-                        <td>{item.defect_type ? words(item.defect_type) : "None"}</td>
+                        <td>{item.defect_type ? sentence(item.defect_type) : "None"}</td>
                         <td>{item.created_by}</td>
                         <td className="whitespace-nowrap">{when(item.created_at)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </Scroll>
             )}
           </Panel>
         </div>

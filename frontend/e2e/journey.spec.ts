@@ -26,7 +26,7 @@ test("inspector takes a photo from upload to a recorded override", async ({ page
   await page.getByRole("radio", { name: /reject/i }).check();
   const reason = page.getByLabel(/reason/i);
   await reason.fill("Scratch crosses the sealing face.");
-  await page.getByRole("button", { name: /record|override/i }).click();
+  await page.getByRole("button", { name: /^Record decision/ }).click();
   await expect(page.getByRole("heading", { name: "Human decision" })).toBeVisible();
   await expect(page.getByText("Scratch crosses the sealing face.")).toBeVisible();
 });

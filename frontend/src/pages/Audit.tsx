@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api, when, words } from "../api";
-import { Empty, Loading, PageHead, Problem, Tag } from "../ui";
+import { Empty, Loading, PageHead, Problem, Tag, Scroll } from "../ui";
 
 interface Entry {
   seq: number;
@@ -55,7 +55,7 @@ export function Audit() {
       {log.isPending && <Loading what="the audit log" />}
       {log.isError && <Problem error={log.error} retry={() => log.refetch()} />}
       {log.data && (
-        <div className="sheet overflow-x-auto">
+        <Scroll label="Audit entries" sheet>
           {log.data.pages[0].total === 0 ? (
             <Empty>Nothing has been recorded yet.</Empty>
           ) : (
@@ -98,7 +98,7 @@ export function Audit() {
               </tbody>
             </table>
           )}
-        </div>
+        </Scroll>
       )}
       {log.hasNextPage && (
         <button className="btn mt-3" onClick={() => log.fetchNextPage()} disabled={log.isFetchingNextPage}>

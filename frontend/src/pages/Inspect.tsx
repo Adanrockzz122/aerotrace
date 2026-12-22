@@ -126,7 +126,7 @@ export function Inspect() {
                     setPart(s.part_number);
                     start.reset();
                   }}
-                  className="h-full w-full border bg-sheet p-2 text-left hover:border-rule-strong aria-pressed:border-accent aria-pressed:outline-1 aria-pressed:outline-accent"
+                  className="flex h-full w-full flex-col border bg-sheet p-2 text-left hover:border-rule-strong aria-pressed:border-accent aria-pressed:outline-1 aria-pressed:outline-accent"
                 >
                   <img
                     src={`/api/samples/${s.file}`}

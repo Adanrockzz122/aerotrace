@@ -13,7 +13,7 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <section className="sheet">
+    <section className="sheet min-w-0">
       <header className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b px-4 py-2">
         <h2>{title}</h2>
         {side}
@@ -23,12 +23,21 @@ export function Panel({
   );
 }
 
+/** A wide table that scrolls sideways on small screens, with the arrow keys as well. */
+export function Scroll({ label, sheet = false, children }: { label: string; sheet?: boolean; children: ReactNode }) {
+  return (
+    <div role="region" aria-label={label} tabIndex={0} className={`overflow-x-auto ${sheet ? "sheet" : ""}`}>
+      {children}
+    </div>
+  );
+}
+
 /** Cells like the title block of an engineering drawing: a small name above its value. */
 export function TitleBlock({ cells }: { cells: [string, ReactNode][] }) {
   return (
-    <dl className="sheet grid grid-cols-2 gap-px bg-rule! sm:grid-cols-3 lg:flex lg:flex-wrap">
+    <dl className="sheet flex flex-wrap gap-px bg-rule!">
       {cells.map(([name, value]) => (
-        <div key={name} className="min-w-0 bg-sheet px-3 py-2 lg:flex-1">
+        <div key={name} className="min-w-0 grow basis-2/5 bg-sheet px-3 py-2 sm:basis-1/4 lg:basis-0">
           <dt className="text-xs whitespace-nowrap text-ink-2">{name}</dt>
           <dd className="font-medium break-words">{value}</dd>
         </div>

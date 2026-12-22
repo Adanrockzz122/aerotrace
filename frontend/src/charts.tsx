@@ -1,3 +1,4 @@
+import { Scroll } from "./ui";
 import { type ReactNode, useState } from "react";
 
 export interface Series {
@@ -97,7 +98,7 @@ export function LineChart({
                 strokeWidth="1.5"
                 strokeDasharray="5 4"
               />
-              <text x={px(Math.min(xMax, yMax)) - 6} y={py(Math.min(xMax, yMax)) + 24} textAnchor="end" fontSize="12" fill="var(--ink-2)">
+              <text x={px(Math.min(xMax, yMax) * 0.72)} y={py(Math.min(xMax, yMax) * 0.4)} textAnchor="start" fontSize="12" fill="var(--ink-2)">
                 {diagonal}
               </text>
             </>
@@ -187,7 +188,7 @@ export function Bars({
 /** The same numbers as a table, for screen readers and for checking exact values. */
 export function DataTable({ head, rows, open = false }: { head: string[]; rows: ReactNode[][]; open?: boolean }) {
   const table = (
-    <div className="overflow-x-auto">
+    <Scroll label="Table of results">
       <table className="grid-table">
         <thead>
           <tr>
@@ -210,7 +211,7 @@ export function DataTable({ head, rows, open = false }: { head: string[]; rows: 
           ))}
         </tbody>
       </table>
-    </div>
+    </Scroll>
   );
   return open ? (
     table

@@ -16,7 +16,7 @@ import {
   when,
   words,
 } from "../api";
-import { ActionTag, Loading, Panel, Problem, RouteTag, statusText, Synthetic, Tag, TitleBlock } from "../ui";
+import { ActionTag, Loading, Panel, Problem, RouteTag, statusText, Synthetic, Tag, TitleBlock, Scroll } from "../ui";
 
 const BUSY = ["queued", "processing", "investigating"];
 
@@ -54,11 +54,11 @@ export function CasePage({ user }: { user: User }) {
         ]}
       />
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="space-y-4 lg:sticky lg:top-4">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-4">
           <Viewer item={item} />
           {finding && <Measurements item={item} />}
         </div>
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {item.error && <Problem error={new Error(item.error)} />}
           {finding && !finding.quality.usable && <Unusable problems={finding.quality.problems} />}
           {item.route === "clear_pass" && (
@@ -158,7 +158,7 @@ function Measurements({ item }: { item: Inspection }) {
   return (
     <Panel title="Measurements" side={<span className="text-[13px] text-ink-2">Pixels only, no physical scale</span>} flush>
       {finding.regions.length > 0 ? (
-        <div className="overflow-x-auto">
+        <Scroll label="Region measurements">
           <table className="grid-table">
             <thead>
               <tr>
@@ -181,7 +181,7 @@ function Measurements({ item }: { item: Inspection }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </Scroll>
       ) : (
         <p className="p-4 text-ink-2">No region passed the marking threshold.</p>
       )}
