@@ -23,7 +23,9 @@ _PROBE = """
 import json, sys, time
 from pathlib import Path
 import numpy as np, psutil
+from aerotrace.cli import full_speed
 from aerotrace.vision.backbone import OnnxBackbone
+full_speed()
 process = psutil.Process()
 before = process.memory_info().rss
 model = OnnxBackbone(Path(sys.argv[1]))

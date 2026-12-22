@@ -155,7 +155,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], None], str]] = {
 }
 
 
-def _full_speed() -> None:
+def full_speed() -> None:
     """Windows slows down programs without a window to save power, by half or more here."""
     if sys.platform == "win32":
         import ctypes
@@ -176,7 +176,7 @@ def _full_speed() -> None:
 
 
 def main() -> None:
-    _full_speed()
+    full_speed()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a legacy code page
     parser = argparse.ArgumentParser(prog="aerotrace")
