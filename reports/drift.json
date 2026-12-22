@@ -1,0 +1,92 @@
+{
+ "window": 20,
+ "trials": 20,
+ "alpha": 0.01,
+ "method": "Each trial draws a random window of images and tests it against the calibration set.",
+ "categories": {
+  "metal_nut": {
+   "none (new good images)": {
+    "alarm_rate": 0.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 0.0
+   },
+   "slight blur (sigma 1)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.05,
+    "capture_alarm_rate": 1.0
+   },
+   "blur (sigma 3)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 1.0,
+    "capture_alarm_rate": 1.0
+   },
+   "10% darker": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "40% darker": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.05,
+    "capture_alarm_rate": 1.0
+   },
+   "30% brighter": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "other part (screw)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 1.0,
+    "capture_alarm_rate": 1.0
+   },
+   "unrelated domain (VisA cashew)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 1.0,
+    "capture_alarm_rate": 1.0
+   }
+  },
+  "screw": {
+   "none (new good images)": {
+    "alarm_rate": 0.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 0.0
+   },
+   "slight blur (sigma 1)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "blur (sigma 3)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.2,
+    "capture_alarm_rate": 1.0
+   },
+   "10% darker": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "40% darker": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "30% brighter": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 0.0,
+    "capture_alarm_rate": 1.0
+   },
+   "other part (metal nut)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 1.0,
+    "capture_alarm_rate": 1.0
+   },
+   "unrelated domain (VisA cashew)": {
+    "alarm_rate": 1.0,
+    "content_alarm_rate": 1.0,
+    "capture_alarm_rate": 1.0
+   }
+  }
+ }
+}
