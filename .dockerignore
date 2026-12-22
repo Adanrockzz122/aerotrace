@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!frontend
+!docker
+frontend/node_modules
+frontend/dist
+frontend/test-results
+**/__pycache__
