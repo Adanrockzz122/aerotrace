@@ -1,6 +1,6 @@
 """Find passages in the engineering documents.
 
-Four modes, so they can be compared: keyword, vector, hybrid, hybrid_rerank.
+Several modes, so they can be compared: keyword, vector, both combined, and with reranking.
 """
 
 import re
@@ -15,8 +15,9 @@ from aerotrace.config import get_settings
 from aerotrace.db import Chunk, Document
 from aerotrace.retrieval.text_models import Embedder, Reranker
 
-Mode = Literal["keyword", "vector", "hybrid", "hybrid_rerank"]
-CANDIDATES = 30
+Mode = Literal["keyword", "vector", "hybrid", "vector_rerank", "hybrid_rerank"]
+CANDIDATES = 30  # taken from each search before combining
+RERANKED = 12  # reranking costs about the same for every passage, so only the best ones are read
 RRF_K = 60  # standard constant for reciprocal rank fusion
 
 
@@ -80,6 +81,8 @@ def search(
         ranked = _keyword(db, question, limit)
     elif mode == "vector":
         ranked = _vector(db, question, limit)
+    elif mode == "vector_rerank":
+        ranked = _vector(db, question, RERANKED)
     else:
         ranked = fuse(
             [
@@ -87,14 +90,14 @@ def search(
                 [i for i, _ in _vector(db, question, CANDIDATES)],
             ]
         )
-        ranked = ranked[: CANDIDATES if mode == "hybrid_rerank" else limit]
+        ranked = ranked[: RERANKED if mode == "hybrid_rerank" else limit]
     rows = db.execute(
         select(Chunk, Document.title)
         .join(Document, Document.id == Chunk.document_id)
         .where(Chunk.id.in_([i for i, _ in ranked]))
     )
     found = {chunk.id: (chunk, title) for chunk, title in rows}
-    if mode == "hybrid_rerank" and ranked:
+    if mode.endswith("_rerank") and ranked:
         texts = [f"{found[i][0].section}\n{found[i][0].text}" for i, _ in ranked]
         scores = get_reranker().score(question, texts)
         ranked = sorted(
