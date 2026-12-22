@@ -548,10 +548,12 @@ def traces(user: Oversight) -> dict[str, Any]:
                 func.percentile_cont(0.95).within_group(Span.duration_ms),
                 func.count().filter(Span.ok.is_(False)),
             )
-            .where(Span.started_at >= since)
+            # The web framework records each request twice more. Those copies say nothing new.
+            .where(Span.started_at >= since, Span.name.not_like("fastapi.%"))
+            .where(~Span.name.regexp_match("^(GET|POST) [^/]"))
             .group_by(Span.name)
             .order_by(func.count().desc())
-            .limit(30)
+            .limit(20)
         ).all()
         roots = db.scalars(
             select(Span)
