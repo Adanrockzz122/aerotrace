@@ -1,0 +1,2628 @@
+{
+ "metal_nut/test/bent/000.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.62806,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 230,
+    "y": 29,
+    "width": 171,
+    "height": 101,
+    "area_px": 11791,
+    "area_percent": 2.406,
+    "length_px": 164.9,
+    "breadth_px": 100.0,
+    "centroid_x": 320.0,
+    "centroid_y": 78.8,
+    "peak_score": 0.6699
+   },
+   {
+    "id": 2,
+    "x": 563,
+    "y": 179,
+    "width": 99,
+    "height": 239,
+    "area_px": 17694,
+    "area_percent": 3.611,
+    "length_px": 237.5,
+    "breadth_px": 95.8,
+    "centroid_x": 615.2,
+    "centroid_y": 298.3,
+    "peak_score": 0.6388
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.6673,
+   "runner_up": "scratch",
+   "margin": 0.8427
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/002.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.59017,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 49,
+    "y": 359,
+    "width": 108,
+    "height": 138,
+    "area_px": 9956,
+    "area_percent": 2.032,
+    "length_px": 146.2,
+    "breadth_px": 92.4,
+    "centroid_x": 101.1,
+    "centroid_y": 421.7,
+    "peak_score": 0.6954
+   },
+   {
+    "id": 2,
+    "x": 173,
+    "y": 159,
+    "width": 52,
+    "height": 28,
+    "area_px": 1165,
+    "area_percent": 0.238,
+    "length_px": 52.0,
+    "breadth_px": 28.0,
+    "centroid_x": 197.4,
+    "centroid_y": 172.0,
+    "peak_score": 0.3986
+   },
+   {
+    "id": 3,
+    "x": 454,
+    "y": 377,
+    "width": 53,
+    "height": 57,
+    "area_px": 1473,
+    "area_percent": 0.301,
+    "length_px": 65.8,
+    "breadth_px": 34.5,
+    "centroid_x": 483.2,
+    "centroid_y": 403.7,
+    "peak_score": 0.3958
+   },
+   {
+    "id": 4,
+    "x": 114,
+    "y": 233,
+    "width": 46,
+    "height": 54,
+    "area_px": 1178,
+    "area_percent": 0.24,
+    "length_px": 65.2,
+    "breadth_px": 28.3,
+    "centroid_x": 132.8,
+    "centroid_y": 258.1,
+    "peak_score": 0.3842
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.5876,
+   "runner_up": "flip",
+   "margin": 0.6187
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/003.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.60753,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 558,
+    "y": 187,
+    "width": 107,
+    "height": 185,
+    "area_px": 13180,
+    "area_percent": 2.69,
+    "length_px": 187.9,
+    "breadth_px": 96.6,
+    "centroid_x": 611.7,
+    "centroid_y": 288.0,
+    "peak_score": 0.657
+   },
+   {
+    "id": 2,
+    "x": 205,
+    "y": 205,
+    "width": 76,
+    "height": 62,
+    "area_px": 3399,
+    "area_percent": 0.694,
+    "length_px": 73.1,
+    "breadth_px": 59.0,
+    "centroid_x": 240.9,
+    "centroid_y": 234.0,
+    "peak_score": 0.4821
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.6918,
+   "runner_up": "color",
+   "margin": 0.7458
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/006.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.56265,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 49,
+    "y": 396,
+    "width": 86,
+    "height": 123,
+    "area_px": 7770,
+    "area_percent": 1.586,
+    "length_px": 128.8,
+    "breadth_px": 81.1,
+    "centroid_x": 95.0,
+    "centroid_y": 450.5,
+    "peak_score": 0.6665
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.5442,
+   "runner_up": "flip",
+   "margin": 0.5361
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/010.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.67369,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 481,
+    "y": 208,
+    "width": 173,
+    "height": 248,
+    "area_px": 32198,
+    "area_percent": 6.571,
+    "length_px": 248.2,
+    "breadth_px": 167.6,
+    "centroid_x": 564.7,
+    "centroid_y": 318.3,
+    "peak_score": 0.7072
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.4843,
+   "runner_up": "scratch",
+   "margin": 0.4288
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/013.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.59695,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 49,
+    "y": 70,
+    "width": 156,
+    "height": 194,
+    "area_px": 21556,
+    "area_percent": 4.399,
+    "length_px": 196.8,
+    "breadth_px": 132.9,
+    "centroid_x": 126.6,
+    "centroid_y": 168.0,
+    "peak_score": 0.6303
+   },
+   {
+    "id": 2,
+    "x": 469,
+    "y": 311,
+    "width": 31,
+    "height": 41,
+    "area_px": 977,
+    "area_percent": 0.199,
+    "length_px": 41.0,
+    "breadth_px": 31.0,
+    "centroid_x": 482.9,
+    "centroid_y": 332.0,
+    "peak_score": 0.3927
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.6513,
+   "runner_up": "flip",
+   "margin": 0.7629
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/bent/022.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.51441,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 572,
+    "y": 272,
+    "width": 104,
+    "height": 114,
+    "area_px": 8547,
+    "area_percent": 1.744,
+    "length_px": 120.3,
+    "breadth_px": 95.6,
+    "centroid_x": 623.3,
+    "centroid_y": 322.7,
+    "peak_score": 0.5846
+   },
+   {
+    "id": 2,
+    "x": 163,
+    "y": 147,
+    "width": 52,
+    "height": 24,
+    "area_px": 899,
+    "area_percent": 0.183,
+    "length_px": 52.0,
+    "breadth_px": 24.0,
+    "centroid_x": 188.9,
+    "centroid_y": 158.4,
+    "peak_score": 0.3845
+   }
+  ],
+  "defect_type": {
+   "label": "bent",
+   "similarity": 0.5544,
+   "runner_up": "flip",
+   "margin": 0.5656
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/000.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.54847,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 375,
+    "y": 164,
+    "width": 109,
+    "height": 78,
+    "area_px": 6145,
+    "area_percent": 1.254,
+    "length_px": 103.5,
+    "breadth_px": 77.5,
+    "centroid_x": 431.3,
+    "centroid_y": 202.8,
+    "peak_score": 0.6998
+   },
+   {
+    "id": 2,
+    "x": 147,
+    "y": 169,
+    "width": 73,
+    "height": 63,
+    "area_px": 2701,
+    "area_percent": 0.551,
+    "length_px": 75.2,
+    "breadth_px": 47.0,
+    "centroid_x": 178.3,
+    "centroid_y": 196.4,
+    "peak_score": 0.4389
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.4829,
+   "runner_up": "flip",
+   "margin": 0.511
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/001.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.48562,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 454,
+    "y": 216,
+    "width": 144,
+    "height": 69,
+    "area_px": 7054,
+    "area_percent": 1.44,
+    "length_px": 144.5,
+    "breadth_px": 68.0,
+    "centroid_x": 529.9,
+    "centroid_y": 252.4,
+    "peak_score": 0.5617
+   },
+   {
+    "id": 2,
+    "x": 360,
+    "y": 201,
+    "width": 16,
+    "height": 12,
+    "area_px": 132,
+    "area_percent": 0.027,
+    "length_px": 15.8,
+    "breadth_px": 10.9,
+    "centroid_x": 368.0,
+    "centroid_y": 206.2,
+    "peak_score": 0.3698
+   },
+   {
+    "id": 3,
+    "x": 314,
+    "y": 199,
+    "width": 40,
+    "height": 14,
+    "area_px": 309,
+    "area_percent": 0.063,
+    "length_px": 40.6,
+    "breadth_px": 11.8,
+    "centroid_x": 335.9,
+    "centroid_y": 206.5,
+    "peak_score": 0.3691
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.6993,
+   "runner_up": "scratch",
+   "margin": 0.5965
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/003.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.48494,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 432,
+    "y": 505,
+    "width": 121,
+    "height": 98,
+    "area_px": 7348,
+    "area_percent": 1.5,
+    "length_px": 100.5,
+    "breadth_px": 98.7,
+    "centroid_x": 492.5,
+    "centroid_y": 554.5,
+    "peak_score": 0.547
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.4783,
+   "runner_up": "scratch",
+   "margin": 0.5237
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/009.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.76817,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 61,
+    "y": 199,
+    "width": 226,
+    "height": 168,
+    "area_px": 24595,
+    "area_percent": 5.019,
+    "length_px": 212.4,
+    "breadth_px": 173.2,
+    "centroid_x": 175.2,
+    "centroid_y": 270.8,
+    "peak_score": 0.8224
+   },
+   {
+    "id": 2,
+    "x": 307,
+    "y": 570,
+    "width": 53,
+    "height": 43,
+    "area_px": 1248,
+    "area_percent": 0.255,
+    "length_px": 59.3,
+    "breadth_px": 28.3,
+    "centroid_x": 332.9,
+    "centroid_y": 591.6,
+    "peak_score": 0.3787
+   },
+   {
+    "id": 3,
+    "x": 542,
+    "y": 456,
+    "width": 11,
+    "height": 12,
+    "area_px": 99,
+    "area_percent": 0.02,
+    "length_px": 12.0,
+    "breadth_px": 11.0,
+    "centroid_x": 546.9,
+    "centroid_y": 461.3,
+    "peak_score": 0.3689
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.4468,
+   "runner_up": "color",
+   "margin": 0.1711
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/012.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.53584,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 344,
+    "y": 69,
+    "width": 262,
+    "height": 238,
+    "area_px": 27110,
+    "area_percent": 5.533,
+    "length_px": 273.5,
+    "breadth_px": 144.0,
+    "centroid_x": 495.1,
+    "centroid_y": 178.1,
+    "peak_score": 0.5898
+   },
+   {
+    "id": 2,
+    "x": 663,
+    "y": 219,
+    "width": 37,
+    "height": 78,
+    "area_px": 2018,
+    "area_percent": 0.412,
+    "length_px": 78.0,
+    "breadth_px": 37.0,
+    "centroid_x": 685.0,
+    "centroid_y": 258.8,
+    "peak_score": 0.5482
+   },
+   {
+    "id": 3,
+    "x": 122,
+    "y": 385,
+    "width": 47,
+    "height": 112,
+    "area_px": 2422,
+    "area_percent": 0.494,
+    "length_px": 112.2,
+    "breadth_px": 43.7,
+    "centroid_x": 142.3,
+    "centroid_y": 439.7,
+    "peak_score": 0.41
+   },
+   {
+    "id": 4,
+    "x": 126,
+    "y": 179,
+    "width": 17,
+    "height": 19,
+    "area_px": 249,
+    "area_percent": 0.051,
+    "length_px": 19.0,
+    "breadth_px": 17.0,
+    "centroid_x": 133.8,
+    "centroid_y": 188.1,
+    "peak_score": 0.3756
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.4909,
+   "runner_up": "bent",
+   "margin": 0.481
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/018.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.55978,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 163,
+    "y": 205,
+    "width": 121,
+    "height": 142,
+    "area_px": 10852,
+    "area_percent": 2.215,
+    "length_px": 124.2,
+    "breadth_px": 119.4,
+    "centroid_x": 221.1,
+    "centroid_y": 276.9,
+    "peak_score": 0.6488
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.4919,
+   "runner_up": "scratch",
+   "margin": 0.3858
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/color/019.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.55216,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 493,
+    "y": 155,
+    "width": 91,
+    "height": 317,
+    "area_px": 15138,
+    "area_percent": 3.089,
+    "length_px": 319.0,
+    "breadth_px": 73.5,
+    "centroid_x": 545.9,
+    "centroid_y": 304.9,
+    "peak_score": 0.6185
+   },
+   {
+    "id": 2,
+    "x": 430,
+    "y": 623,
+    "width": 62,
+    "height": 48,
+    "area_px": 2184,
+    "area_percent": 0.446,
+    "length_px": 62.8,
+    "breadth_px": 46.3,
+    "centroid_x": 459.5,
+    "centroid_y": 648.0,
+    "peak_score": 0.5028
+   },
+   {
+    "id": 3,
+    "x": 399,
+    "y": 73,
+    "width": 29,
+    "height": 27,
+    "area_px": 603,
+    "area_percent": 0.123,
+    "length_px": 29.0,
+    "breadth_px": 27.0,
+    "centroid_x": 413.3,
+    "centroid_y": 85.7,
+    "peak_score": 0.3981
+   }
+  ],
+  "defect_type": {
+   "label": "color",
+   "similarity": 0.6905,
+   "runner_up": "scratch",
+   "margin": 0.6686
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/002.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/003.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/004.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/012.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/013.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/014.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/flip/016.png": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/002.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.67859,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 155,
+    "y": 113,
+    "width": 485,
+    "height": 383,
+    "area_px": 67966,
+    "area_percent": 13.871,
+    "length_px": 564.5,
+    "breadth_px": 228.3,
+    "centroid_x": 433.3,
+    "centroid_y": 273.1,
+    "peak_score": 0.7367
+   },
+   {
+    "id": 2,
+    "x": 137,
+    "y": 500,
+    "width": 28,
+    "height": 28,
+    "area_px": 611,
+    "area_percent": 0.125,
+    "length_px": 28.0,
+    "breadth_px": 28.0,
+    "centroid_x": 151.0,
+    "centroid_y": 512.5,
+    "peak_score": 0.3856
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.7309,
+   "runner_up": "color",
+   "margin": 0.65
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/012.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.67066,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 307,
+    "y": 45,
+    "width": 322,
+    "height": 505,
+    "area_px": 72054,
+    "area_percent": 14.705,
+    "length_px": 525.2,
+    "breadth_px": 269.7,
+    "centroid_x": 473.7,
+    "centroid_y": 330.6,
+    "peak_score": 0.7066
+   },
+   {
+    "id": 2,
+    "x": 144,
+    "y": 220,
+    "width": 33,
+    "height": 31,
+    "area_px": 744,
+    "area_percent": 0.152,
+    "length_px": 38.5,
+    "breadth_px": 25.7,
+    "centroid_x": 159.0,
+    "centroid_y": 234.2,
+    "peak_score": 0.4069
+   },
+   {
+    "id": 3,
+    "x": 446,
+    "y": 86,
+    "width": 46,
+    "height": 29,
+    "area_px": 786,
+    "area_percent": 0.16,
+    "length_px": 49.8,
+    "breadth_px": 21.5,
+    "centroid_x": 469.7,
+    "centroid_y": 98.5,
+    "peak_score": 0.3819
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.6432,
+   "runner_up": "color",
+   "margin": 0.4269
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/014.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.64789,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 93,
+    "y": 357,
+    "width": 444,
+    "height": 256,
+    "area_px": 39063,
+    "area_percent": 7.972,
+    "length_px": 466.4,
+    "breadth_px": 169.4,
+    "centroid_x": 264.1,
+    "centroid_y": 491.1,
+    "peak_score": 0.6853
+   },
+   {
+    "id": 2,
+    "x": 225,
+    "y": 116,
+    "width": 53,
+    "height": 33,
+    "area_px": 1364,
+    "area_percent": 0.278,
+    "length_px": 53.0,
+    "breadth_px": 33.0,
+    "centroid_x": 249.7,
+    "centroid_y": 133.0,
+    "peak_score": 0.4143
+   },
+   {
+    "id": 3,
+    "x": 444,
+    "y": 104,
+    "width": 58,
+    "height": 55,
+    "area_px": 1941,
+    "area_percent": 0.396,
+    "length_px": 67.0,
+    "breadth_px": 44.7,
+    "centroid_x": 476.4,
+    "centroid_y": 131.9,
+    "peak_score": 0.4093
+   },
+   {
+    "id": 4,
+    "x": 102,
+    "y": 264,
+    "width": 46,
+    "height": 38,
+    "area_px": 1314,
+    "area_percent": 0.268,
+    "length_px": 51.1,
+    "breadth_px": 34.1,
+    "centroid_x": 125.7,
+    "centroid_y": 281.3,
+    "peak_score": 0.4074
+   },
+   {
+    "id": 5,
+    "x": 162,
+    "y": 173,
+    "width": 46,
+    "height": 39,
+    "area_px": 1057,
+    "area_percent": 0.216,
+    "length_px": 44.7,
+    "breadth_px": 36.4,
+    "centroid_x": 187.0,
+    "centroid_y": 188.2,
+    "peak_score": 0.3818
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.4667,
+   "runner_up": "bent",
+   "margin": 0.4137
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/015.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.72354,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 105,
+    "y": 186,
+    "width": 174,
+    "height": 154,
+    "area_px": 16464,
+    "area_percent": 3.36,
+    "length_px": 181.0,
+    "breadth_px": 139.8,
+    "centroid_x": 197.8,
+    "centroid_y": 274.0,
+    "peak_score": 0.7612
+   },
+   {
+    "id": 2,
+    "x": 391,
+    "y": 402,
+    "width": 158,
+    "height": 159,
+    "area_px": 16393,
+    "area_percent": 3.346,
+    "length_px": 182.6,
+    "breadth_px": 124.0,
+    "centroid_x": 473.1,
+    "centroid_y": 477.2,
+    "peak_score": 0.7229
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.5951,
+   "runner_up": "bent",
+   "margin": 0.7144
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/018.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.6615,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 115,
+    "y": 387,
+    "width": 160,
+    "height": 205,
+    "area_px": 21857,
+    "area_percent": 4.461,
+    "length_px": 213.6,
+    "breadth_px": 147.8,
+    "centroid_x": 193.5,
+    "centroid_y": 490.4,
+    "peak_score": 0.6779
+   },
+   {
+    "id": 2,
+    "x": 324,
+    "y": 62,
+    "width": 184,
+    "height": 205,
+    "area_px": 21771,
+    "area_percent": 4.443,
+    "length_px": 237.1,
+    "breadth_px": 139.4,
+    "centroid_x": 411.5,
+    "centroid_y": 164.7,
+    "peak_score": 0.6693
+   },
+   {
+    "id": 3,
+    "x": 166,
+    "y": 143,
+    "width": 64,
+    "height": 38,
+    "area_px": 1385,
+    "area_percent": 0.283,
+    "length_px": 68.5,
+    "breadth_px": 31.3,
+    "centroid_x": 196.2,
+    "centroid_y": 157.4,
+    "peak_score": 0.412
+   },
+   {
+    "id": 4,
+    "x": 101,
+    "y": 184,
+    "width": 28,
+    "height": 46,
+    "area_px": 813,
+    "area_percent": 0.166,
+    "length_px": 46.7,
+    "breadth_px": 24.9,
+    "centroid_x": 113.1,
+    "centroid_y": 204.0,
+    "peak_score": 0.4111
+   },
+   {
+    "id": 5,
+    "x": 160,
+    "y": 316,
+    "width": 24,
+    "height": 21,
+    "area_px": 378,
+    "area_percent": 0.077,
+    "length_px": 24.0,
+    "breadth_px": 21.0,
+    "centroid_x": 173.0,
+    "centroid_y": 326.0,
+    "peak_score": 0.3797
+   },
+   {
+    "id": 6,
+    "x": 191,
+    "y": 230,
+    "width": 22,
+    "height": 21,
+    "area_px": 365,
+    "area_percent": 0.074,
+    "length_px": 22.0,
+    "breadth_px": 21.0,
+    "centroid_x": 201.9,
+    "centroid_y": 240.1,
+    "peak_score": 0.3783
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.4861,
+   "runner_up": "color",
+   "margin": 0.3621
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/021.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.64766,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 52,
+    "y": 310,
+    "width": 395,
+    "height": 240,
+    "area_px": 37377,
+    "area_percent": 7.628,
+    "length_px": 441.8,
+    "breadth_px": 129.4,
+    "centroid_x": 246.2,
+    "centroid_y": 436.5,
+    "peak_score": 0.6883
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.5715,
+   "runner_up": "color",
+   "margin": 0.508
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/test/scratch/022.png": {
+  "category": "metal_nut",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.63479,
+  "threshold": 0.40724,
+  "p_value": 0.01639,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [
+   {
+    "id": 1,
+    "x": 285,
+    "y": 454,
+    "width": 219,
+    "height": 186,
+    "area_px": 27220,
+    "area_percent": 5.555,
+    "length_px": 204.0,
+    "breadth_px": 175.6,
+    "centroid_x": 379.1,
+    "centroid_y": 551.6,
+    "peak_score": 0.6878
+   },
+   {
+    "id": 2,
+    "x": 98,
+    "y": 428,
+    "width": 51,
+    "height": 41,
+    "area_px": 1178,
+    "area_percent": 0.24,
+    "length_px": 55.2,
+    "breadth_px": 26.6,
+    "centroid_x": 124.5,
+    "centroid_y": 448.9,
+    "peak_score": 0.3934
+   }
+  ],
+  "defect_type": {
+   "label": "scratch",
+   "similarity": 0.6085,
+   "runner_up": "color",
+   "margin": 0.4997
+  },
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/very-blurred": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Too blurred: edges are much softer than in the reference photos.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/very-dark": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Too dark.",
+    "Overexposed or clipped: detail is lost in pure black or white areas.",
+    "Contrast too low to see surface detail.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/too-small": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Resolution too low: 88 x 88. The shorter side needs 256 px."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "metal_nut/photo-of-screw": {
+  "category": "metal_nut",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Overexposed or clipped: detail is lost in pure black or white areas.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 60,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/manipulated_front/013.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.3252,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 243,
+    "y": 772,
+    "width": 76,
+    "height": 92,
+    "area_px": 5091,
+    "area_percent": 0.486,
+    "length_px": 85.5,
+    "breadth_px": 75.2,
+    "centroid_x": 280.5,
+    "centroid_y": 819.2,
+    "peak_score": 0.5509
+   }
+  ],
+  "defect_type": {
+   "label": "manipulated_front",
+   "similarity": 0.7987,
+   "runner_up": "scratch_head",
+   "margin": 1.0204
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/manipulated_front/015.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.34446,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 77,
+    "y": 543,
+    "width": 56,
+    "height": 66,
+    "area_px": 2697,
+    "area_percent": 0.257,
+    "length_px": 62.8,
+    "breadth_px": 53.4,
+    "centroid_x": 102.8,
+    "centroid_y": 576.0,
+    "peak_score": 0.4751
+   }
+  ],
+  "defect_type": {
+   "label": "manipulated_front",
+   "similarity": 0.6622,
+   "runner_up": "scratch_head",
+   "margin": 0.6872
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/005.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.33893,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 18,
+    "y": 169,
+    "width": 65,
+    "height": 64,
+    "area_px": 3155,
+    "area_percent": 0.301,
+    "length_px": 69.6,
+    "breadth_px": 57.6,
+    "centroid_x": 49.9,
+    "centroid_y": 201.0,
+    "peak_score": 0.5337
+   },
+   {
+    "id": 2,
+    "x": 877,
+    "y": 556,
+    "width": 30,
+    "height": 24,
+    "area_px": 485,
+    "area_percent": 0.046,
+    "length_px": 29.5,
+    "breadth_px": 21.6,
+    "centroid_x": 890.3,
+    "centroid_y": 566.9,
+    "peak_score": 0.42
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.4701,
+   "runner_up": "manipulated_front",
+   "margin": 0.3407
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/006.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.34376,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 328,
+    "y": 815,
+    "width": 45,
+    "height": 34,
+    "area_px": 1041,
+    "area_percent": 0.099,
+    "length_px": 47.8,
+    "breadth_px": 29.4,
+    "centroid_x": 351.0,
+    "centroid_y": 830.5,
+    "peak_score": 0.4201
+   },
+   {
+    "id": 2,
+    "x": 536,
+    "y": 544,
+    "width": 19,
+    "height": 44,
+    "area_px": 609,
+    "area_percent": 0.058,
+    "length_px": 44.7,
+    "breadth_px": 17.9,
+    "centroid_x": 544.3,
+    "centroid_y": 564.3,
+    "peak_score": 0.4124
+   },
+   {
+    "id": 3,
+    "x": 839,
+    "y": 320,
+    "width": 17,
+    "height": 24,
+    "area_px": 295,
+    "area_percent": 0.028,
+    "length_px": 20.8,
+    "breadth_px": 18.7,
+    "centroid_x": 846.3,
+    "centroid_y": 331.6,
+    "peak_score": 0.4036
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.4217,
+   "runner_up": "scratch_head",
+   "margin": 0.2552
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/007.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.39372,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 193,
+    "y": 460,
+    "width": 111,
+    "height": 60,
+    "area_px": 4913,
+    "area_percent": 0.469,
+    "length_px": 109.0,
+    "breadth_px": 58.2,
+    "centroid_x": 247.3,
+    "centroid_y": 489.2,
+    "peak_score": 0.5094
+   },
+   {
+    "id": 2,
+    "x": 629,
+    "y": 415,
+    "width": 88,
+    "height": 71,
+    "area_px": 3846,
+    "area_percent": 0.367,
+    "length_px": 92.0,
+    "breadth_px": 51.4,
+    "centroid_x": 671.7,
+    "centroid_y": 449.3,
+    "peak_score": 0.4878
+   },
+   {
+    "id": 3,
+    "x": 79,
+    "y": 463,
+    "width": 50,
+    "height": 61,
+    "area_px": 2233,
+    "area_percent": 0.213,
+    "length_px": 53.8,
+    "breadth_px": 52.9,
+    "centroid_x": 105.0,
+    "centroid_y": 491.5,
+    "peak_score": 0.4305
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_head",
+   "similarity": 0.5524,
+   "runner_up": "thread_side",
+   "margin": 0.1829
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/011.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.36899,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 618,
+    "y": 474,
+    "width": 187,
+    "height": 90,
+    "area_px": 6465,
+    "area_percent": 0.617,
+    "length_px": 194.2,
+    "breadth_px": 54.2,
+    "centroid_x": 714.1,
+    "centroid_y": 517.3,
+    "peak_score": 0.4442
+   },
+   {
+    "id": 2,
+    "x": 846,
+    "y": 568,
+    "width": 45,
+    "height": 55,
+    "area_px": 1884,
+    "area_percent": 0.18,
+    "length_px": 49.6,
+    "breadth_px": 49.4,
+    "centroid_x": 867.6,
+    "centroid_y": 597.1,
+    "peak_score": 0.4416
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_head",
+   "similarity": 0.6375,
+   "runner_up": "scratch_neck",
+   "margin": 0.3528
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/012.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.33715,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 276,
+    "y": 220,
+    "width": 39,
+    "height": 30,
+    "area_px": 679,
+    "area_percent": 0.065,
+    "length_px": 44.1,
+    "breadth_px": 21.5,
+    "centroid_x": 294.3,
+    "centroid_y": 233.8,
+    "peak_score": 0.3997
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_head",
+   "similarity": 0.5999,
+   "runner_up": "manipulated_front",
+   "margin": 0.5396
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_head/022.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.33693,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 189,
+    "y": 445,
+    "width": 65,
+    "height": 34,
+    "area_px": 1633,
+    "area_percent": 0.156,
+    "length_px": 65.0,
+    "breadth_px": 34.0,
+    "centroid_x": 220.4,
+    "centroid_y": 460.1,
+    "peak_score": 0.4523
+   },
+   {
+    "id": 2,
+    "x": 71,
+    "y": 405,
+    "width": 81,
+    "height": 54,
+    "area_px": 2805,
+    "area_percent": 0.268,
+    "length_px": 81.3,
+    "breadth_px": 51.2,
+    "centroid_x": 106.6,
+    "centroid_y": 430.7,
+    "peak_score": 0.421
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_head",
+   "similarity": 0.6068,
+   "runner_up": "thread_side",
+   "margin": 0.4421
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/000.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.34729,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 277,
+    "y": 396,
+    "width": 91,
+    "height": 83,
+    "area_px": 5652,
+    "area_percent": 0.539,
+    "length_px": 93.3,
+    "breadth_px": 74.7,
+    "centroid_x": 321.4,
+    "centroid_y": 437.9,
+    "peak_score": 0.5605
+   },
+   {
+    "id": 2,
+    "x": 96,
+    "y": 764,
+    "width": 28,
+    "height": 22,
+    "area_px": 435,
+    "area_percent": 0.041,
+    "length_px": 27.4,
+    "breadth_px": 22.0,
+    "centroid_x": 110.9,
+    "centroid_y": 775.0,
+    "peak_score": 0.4094
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.7118,
+   "runner_up": "scratch_head",
+   "margin": 0.5809
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/001.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.39935,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 317,
+    "y": 379,
+    "width": 144,
+    "height": 144,
+    "area_px": 14311,
+    "area_percent": 1.365,
+    "length_px": 149.0,
+    "breadth_px": 125.8,
+    "centroid_x": 384.2,
+    "centroid_y": 452.1,
+    "peak_score": 0.5926
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.6353,
+   "runner_up": "thread_top",
+   "margin": 0.3056
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/002.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.35031,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 385,
+    "y": 459,
+    "width": 86,
+    "height": 66,
+    "area_px": 4124,
+    "area_percent": 0.393,
+    "length_px": 92.2,
+    "breadth_px": 56.1,
+    "centroid_x": 426.1,
+    "centroid_y": 492.3,
+    "peak_score": 0.4774
+   },
+   {
+    "id": 2,
+    "x": 674,
+    "y": 211,
+    "width": 48,
+    "height": 41,
+    "area_px": 1385,
+    "area_percent": 0.132,
+    "length_px": 48.9,
+    "breadth_px": 37.1,
+    "centroid_x": 699.5,
+    "centroid_y": 229.3,
+    "peak_score": 0.4329
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.7282,
+   "runner_up": "scratch_head",
+   "margin": 0.679
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/006.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.35685,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 459,
+    "y": 599,
+    "width": 87,
+    "height": 98,
+    "area_px": 5940,
+    "area_percent": 0.566,
+    "length_px": 92.7,
+    "breadth_px": 79.5,
+    "centroid_x": 499.9,
+    "centroid_y": 645.5,
+    "peak_score": 0.5981
+   },
+   {
+    "id": 2,
+    "x": 469,
+    "y": 760,
+    "width": 50,
+    "height": 66,
+    "area_px": 2459,
+    "area_percent": 0.235,
+    "length_px": 65.2,
+    "breadth_px": 49.1,
+    "centroid_x": 494.6,
+    "centroid_y": 792.2,
+    "peak_score": 0.4937
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.7244,
+   "runner_up": "thread_top",
+   "margin": 0.6804
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/010.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.34429,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 401,
+    "y": 388,
+    "width": 98,
+    "height": 93,
+    "area_px": 5855,
+    "area_percent": 0.558,
+    "length_px": 122.2,
+    "breadth_px": 67.6,
+    "centroid_x": 451.2,
+    "centroid_y": 435.2,
+    "peak_score": 0.5271
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.8638,
+   "runner_up": "scratch_head",
+   "margin": 0.8674
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/scratch_neck/016.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.35844,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 439,
+    "y": 563,
+    "width": 95,
+    "height": 130,
+    "area_px": 8502,
+    "area_percent": 0.811,
+    "length_px": 108.8,
+    "breadth_px": 98.7,
+    "centroid_x": 484.7,
+    "centroid_y": 630.1,
+    "peak_score": 0.6221
+   }
+  ],
+  "defect_type": {
+   "label": "scratch_neck",
+   "similarity": 0.7277,
+   "runner_up": "thread_side",
+   "margin": 0.6319
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_side/006.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.32416,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 382,
+    "y": 394,
+    "width": 48,
+    "height": 49,
+    "area_px": 1800,
+    "area_percent": 0.172,
+    "length_px": 49.5,
+    "breadth_px": 46.6,
+    "centroid_x": 404.4,
+    "centroid_y": 418.7,
+    "peak_score": 0.4714
+   }
+  ],
+  "defect_type": {
+   "label": "thread_side",
+   "similarity": 0.573,
+   "runner_up": "thread_top",
+   "margin": 0.2111
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_side/009.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.32303,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 123,
+    "y": 584,
+    "width": 44,
+    "height": 37,
+    "area_px": 1260,
+    "area_percent": 0.12,
+    "length_px": 44.7,
+    "breadth_px": 35.4,
+    "centroid_x": 145.2,
+    "centroid_y": 602.2,
+    "peak_score": 0.4453
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.3894,
+   "runner_up": "thread_side",
+   "margin": 0.1098
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_side/017.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.3323,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 534,
+    "y": 239,
+    "width": 66,
+    "height": 102,
+    "area_px": 4408,
+    "area_percent": 0.42,
+    "length_px": 105.6,
+    "breadth_px": 53.8,
+    "centroid_x": 568.6,
+    "centroid_y": 293.8,
+    "peak_score": 0.5169
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.4714,
+   "runner_up": "thread_top",
+   "margin": 0.1365
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_side/022.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.38424,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 194,
+    "y": 482,
+    "width": 125,
+    "height": 135,
+    "area_px": 11414,
+    "area_percent": 1.089,
+    "length_px": 134.6,
+    "breadth_px": 125.0,
+    "centroid_x": 259.5,
+    "centroid_y": 553.6,
+    "peak_score": 0.5311
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.4466,
+   "runner_up": "thread_top",
+   "margin": 0.0368
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/005.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.37267,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 514,
+    "y": 489,
+    "width": 120,
+    "height": 133,
+    "area_px": 10483,
+    "area_percent": 1.0,
+    "length_px": 131.9,
+    "breadth_px": 120.3,
+    "centroid_x": 571.2,
+    "centroid_y": 538.6,
+    "peak_score": 0.5215
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.8246,
+   "runner_up": "thread_side",
+   "margin": 0.6308
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/007.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.43021,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 492,
+    "y": 404,
+    "width": 146,
+    "height": 173,
+    "area_px": 20195,
+    "area_percent": 1.926,
+    "length_px": 173.0,
+    "breadth_px": 146.0,
+    "centroid_x": 565.1,
+    "centroid_y": 496.0,
+    "peak_score": 0.5803
+   },
+   {
+    "id": 2,
+    "x": 801,
+    "y": 767,
+    "width": 40,
+    "height": 26,
+    "area_px": 760,
+    "area_percent": 0.072,
+    "length_px": 37.2,
+    "breadth_px": 27.4,
+    "centroid_x": 820.7,
+    "centroid_y": 779.7,
+    "peak_score": 0.4218
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.6834,
+   "runner_up": "scratch_neck",
+   "margin": 0.4412
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/008.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.36693,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 496,
+    "y": 620,
+    "width": 108,
+    "height": 68,
+    "area_px": 4784,
+    "area_percent": 0.456,
+    "length_px": 111.3,
+    "breadth_px": 61.8,
+    "centroid_x": 550.5,
+    "centroid_y": 651.6,
+    "peak_score": 0.4836
+   },
+   {
+    "id": 2,
+    "x": 835,
+    "y": 397,
+    "width": 48,
+    "height": 31,
+    "area_px": 1125,
+    "area_percent": 0.107,
+    "length_px": 49.2,
+    "breadth_px": 29.2,
+    "centroid_x": 858.9,
+    "centroid_y": 412.3,
+    "peak_score": 0.4328
+   },
+   {
+    "id": 3,
+    "x": 354,
+    "y": 499,
+    "width": 22,
+    "height": 14,
+    "area_px": 234,
+    "area_percent": 0.022,
+    "length_px": 22.9,
+    "breadth_px": 13.0,
+    "centroid_x": 364.0,
+    "centroid_y": 505.5,
+    "peak_score": 0.3914
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.5486,
+   "runner_up": "thread_side",
+   "margin": 0.4262
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/009.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.33605,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 253,
+    "y": 246,
+    "width": 77,
+    "height": 105,
+    "area_px": 5648,
+    "area_percent": 0.539,
+    "length_px": 111.1,
+    "breadth_px": 66.0,
+    "centroid_x": 290.1,
+    "centroid_y": 297.3,
+    "peak_score": 0.5068
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.6201,
+   "runner_up": "thread_side",
+   "margin": 0.3642
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/014.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.33099,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 629,
+    "y": 597,
+    "width": 52,
+    "height": 58,
+    "area_px": 2135,
+    "area_percent": 0.204,
+    "length_px": 53.1,
+    "breadth_px": 49.8,
+    "centroid_x": 654.5,
+    "centroid_y": 626.4,
+    "peak_score": 0.4891
+   },
+   {
+    "id": 2,
+    "x": 571,
+    "y": 452,
+    "width": 21,
+    "height": 18,
+    "area_px": 277,
+    "area_percent": 0.026,
+    "length_px": 19.4,
+    "breadth_px": 18.0,
+    "centroid_x": 581.7,
+    "centroid_y": 460.3,
+    "peak_score": 0.4035
+   }
+  ],
+  "defect_type": {
+   "label": "unknown",
+   "similarity": 0.3973,
+   "runner_up": "thread_top",
+   "margin": 0.4137
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/017.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.3325,
+  "threshold": 0.31447,
+  "p_value": 0.02469,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 261,
+    "y": 386,
+    "width": 79,
+    "height": 87,
+    "area_px": 4881,
+    "area_percent": 0.465,
+    "length_px": 93.6,
+    "breadth_px": 69.5,
+    "centroid_x": 302.9,
+    "centroid_y": 431.1,
+    "peak_score": 0.5392
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.6257,
+   "runner_up": "thread_side",
+   "margin": 0.3212
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/test/thread_top/020.png": {
+  "category": "screw",
+  "route": "needs_investigation",
+  "quality": {
+   "usable": true,
+   "problems": [],
+   "measurements": {}
+  },
+  "score": 0.35742,
+  "threshold": 0.31447,
+  "p_value": 0.01235,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [
+   {
+    "id": 1,
+    "x": 511,
+    "y": 194,
+    "width": 94,
+    "height": 102,
+    "area_px": 6993,
+    "area_percent": 0.667,
+    "length_px": 107.0,
+    "breadth_px": 81.9,
+    "centroid_x": 558.3,
+    "centroid_y": 244.6,
+    "peak_score": 0.4833
+   }
+  ],
+  "defect_type": {
+   "label": "thread_top",
+   "similarity": 0.5312,
+   "runner_up": "thread_side",
+   "margin": 0.5685
+  },
+  "model_version": "b97552dd0685"
+ },
+ "screw/very-blurred": {
+  "category": "screw",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Too blurred: edges are much softer than in the reference photos.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "screw/very-dark": {
+  "category": "screw",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Too dark.",
+    "Contrast too low to see surface detail.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "screw/too-small": {
+  "category": "screw",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Resolution too low: 128 x 128. The shorter side needs 256 px."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ },
+ "screw/photo-of-metal_nut": {
+  "category": "screw",
+  "route": "unusable_image",
+  "quality": {
+   "usable": false,
+   "problems": [
+    "Too dark.",
+    "This does not look like the selected part."
+   ],
+   "measurements": {}
+  },
+  "score": null,
+  "threshold": null,
+  "p_value": null,
+  "alpha": 0.05,
+  "calibration_size": 80,
+  "regions": [],
+  "defect_type": null,
+  "model_version": "b97552dd0685"
+ }
+}
