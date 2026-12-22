@@ -44,7 +44,7 @@ def test_tools_return_typed_data(case: str) -> None:
     assert len(box.call("get_part_info", {"part_number": "MN-1042"}, 10)["limits"]) == 4
     compared = box.call("compare_regions", {"inspection_id": case}, 10)["limit_comparisons"]
     assert [c["rule_action"] for c in compared] == ["rework"]
-    wanted = {"category": "metal_nut", "defect_type": "scratch", "area_percent": 2.5}
+    wanted = {"category": "metal_nut", "defect_type": "scratch", "area_percent": 9.5}
     cases = box.call("find_similar_cases", wanted, 10)
     assert len(cases) == 3
     assert all(c["synthetic"] for c in cases)

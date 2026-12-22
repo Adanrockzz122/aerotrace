@@ -16,12 +16,12 @@ FINDING: dict[str, Any] = {
     "p_value": 0.016,
     "alpha": 0.05,
     "calibration_size": 60,
-    "regions": [{"area_percent": 2.5, "length_px": 212.0}],
+    "regions": [{"area_percent": 9.5, "length_px": 212.0}],
     "defect_type": {"label": "scratch", "similarity": 0.6, "runner_up": "color", "margin": 0.2},
     "model_version": "test",
 }
 RULE = (
-    "Scratches covering up to 2.0% of the image area are accepted. Larger scratches go to rework."
+    "Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework."
 )
 PART: dict[str, Any] = {
     "part_number": "MN-1042",
@@ -35,11 +35,11 @@ PART: dict[str, Any] = {
 COMPARISON: dict[str, Any] = {
     "defect_type": "scratch",
     "region_count": 1,
-    "total_area_percent": 2.5,
-    "largest_region_percent": 2.5,
+    "total_area_percent": 9.5,
+    "largest_region_percent": 9.5,
     "longest_region_px": 212.0,
     "limit_comparisons": [
-        {"rule": RULE, "limit_area_percent": 2.0, "result": "beyond", "rule_action": "rework"}
+        {"rule": RULE, "limit_area_percent": 8.0, "result": "beyond", "rule_action": "rework"}
     ],
 }
 PASSAGE: dict[str, Any] = {
@@ -58,7 +58,7 @@ PAST: dict[str, Any] = {
     "summary": "Long scratch across the bearing face.",
     "cause": "Parts rubbed together in a bulk container.",
     "action": "rework",
-    "area_percent": 2.4,
+    "area_percent": 9.4,
     "closed_on": "2025-01-01",
     "synthetic": True,
 }
@@ -103,7 +103,7 @@ def draft(action: str = "rework", **changes: Any) -> dict[str, Any]:
         },
         "evidence": [
             {
-                "text": "Scratches covering up to 2.0% of the image area are accepted.",
+                "text": "Scratches covering up to 8.0% of the image area are accepted.",
                 "citations": ["P1"],
             }
         ],

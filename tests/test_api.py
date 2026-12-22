@@ -36,7 +36,7 @@ class FakeDetector:
     def inspect(self, image: np.ndarray, category: str) -> Result:
         bad = image.mean() < 100
         region = {"id": 1, "x": 5, "y": 5, "width": 20, "height": 20, "area_px": 400,
-                  "area_percent": 2.5, "length_px": 212.0, "breadth_px": 20.0, "peak_score": 0.9,
+                  "area_percent": 9.5, "length_px": 212.0, "breadth_px": 20.0, "peak_score": 0.9,
                   "centroid_x": 15.0, "centroid_y": 15.0}  # fmt: skip
         found = {**FINDING, "category": category, "regions": [region] if bad else []}
         found.pop("part_number")
