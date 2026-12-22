@@ -66,7 +66,9 @@ class Inspection(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     part_number: Mapped[str] = mapped_column(ForeignKey("parts.part_number"))
     category: Mapped[str] = mapped_column(String(32), index=True)
-    # queued, processing, passed, awaiting_agent, awaiting_review, reviewed, unusable, failed
+    # clear_pass, needs_investigation or unusable_image, once the vision step has run
+    route: Mapped[str | None] = mapped_column(String(24), index=True)
+    # queued, processing, investigating, awaiting_review, reviewed, failed
     status: Mapped[str] = mapped_column(String(24), index=True, default="queued")
     image_sha256: Mapped[str] = mapped_column(String(64))
     image_name: Mapped[str] = mapped_column(Text)
@@ -113,7 +115,7 @@ class Review(Base):
     inspection_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("inspections.id"), unique=True)
     run_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("agent_runs.id"))
     reviewer: Mapped[str] = mapped_column(String(64))
-    decision: Mapped[str] = mapped_column(String(16))  # approved, edited, overridden
+    decision: Mapped[str] = mapped_column(String(16))  # approved, edited, overridden, decided
     suggested_action: Mapped[str | None] = mapped_column(String(16))
     final_action: Mapped[str] = mapped_column(String(16))  # accept, rework, reject, escalate
     reason: Mapped[str] = mapped_column(Text, default="")
@@ -159,7 +161,6 @@ class PastCase(Base):
     area_percent: Mapped[float]
     closed_on: Mapped[str] = mapped_column(String(10))
     synthetic: Mapped[bool] = mapped_column(default=True)
-    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMS))
 
 
 class Job(Base):

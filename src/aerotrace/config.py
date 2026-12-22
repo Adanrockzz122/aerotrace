@@ -1,12 +1,14 @@
 """Settings, read from environment variables or a local .env file."""
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ROOT = Path(__file__).resolve().parents[2]
+# In the container the package is installed elsewhere, so AEROTRACE_HOME names the project folder.
+ROOT = Path(os.environ.get("AEROTRACE_HOME") or Path(__file__).resolve().parents[2])
 
 
 class Settings(BaseSettings):
@@ -16,8 +18,11 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://aerotrace:aerotrace@localhost:55432/aerotrace"
     # Empty means: generate a random key at start-up (sessions end on restart).
     secret_key: SecretStr = SecretStr("")
-    # Password given to the three demo users by `aerotrace seed`.
+    # Password given to the three demo users by `aerotrace setup`.
     demo_password: SecretStr = SecretStr("")
+
+    # Prometheus must send this as a bearer token. Empty: /metrics is closed.
+    metrics_token: SecretStr = SecretStr("")
 
     data_dir: Path = ROOT / "data"
     models_dir: Path = ROOT / "models"
@@ -28,6 +33,9 @@ class Settings(BaseSettings):
     llm_model: str = "qwen3.5:4b"
     # live: call Ollama. recorded: replay stored runs, labelled in the UI.
     llm_mode: str = "live"
+
+    # Set only behind one proxy that adds the visitor's address, such as Cloud Run.
+    behind_proxy: bool = False
 
     max_upload_mb: int = 10
     agent_timeout_s: float = 180.0
