@@ -1,0 +1,74 @@
+[
+ {
+  "file": "nut-scratch.png",
+  "part_number": "MN-1042",
+  "label": "Scratched nut",
+  "note": "Rules on file"
+ },
+ {
+  "file": "nut-stain.png",
+  "part_number": "MN-1042",
+  "label": "Stained nut",
+  "note": "Rules on file"
+ },
+ {
+  "file": "nut-bent.png",
+  "part_number": "MN-2210",
+  "label": "Bent nut",
+  "note": "Rules on file"
+ },
+ {
+  "file": "nut-scratch-2.png",
+  "part_number": "MN-3300",
+  "label": "Scratched prototype nut",
+  "note": "No rules on file"
+ },
+ {
+  "file": "nut-scratch-3.png",
+  "part_number": "MN-4105",
+  "label": "Scratched nut, two suppliers",
+  "note": "Rules disagree"
+ },
+ {
+  "file": "nut-good.png",
+  "part_number": "MN-1042",
+  "label": "Good nut",
+  "note": "No known defect"
+ },
+ {
+  "file": "nut-blurred.png",
+  "part_number": "MN-1042",
+  "label": "Blurred photo",
+  "note": "Altered copy"
+ },
+ {
+  "file": "screw-thread.png",
+  "part_number": "SC-0417",
+  "label": "Damaged thread",
+  "note": "Rules on file"
+ },
+ {
+  "file": "screw-thread-2.png",
+  "part_number": "SC-0718",
+  "label": "Damaged thread, spacer screw",
+  "note": "Past cases disagree"
+ },
+ {
+  "file": "screw-head.png",
+  "part_number": "SC-0522",
+  "label": "Scratched screw head",
+  "note": "No rule for this defect"
+ },
+ {
+  "file": "screw-tip.png",
+  "part_number": "SC-0417",
+  "label": "Altered screw tip",
+  "note": "Rules on file"
+ },
+ {
+  "file": "screw-good.png",
+  "part_number": "SC-0417",
+  "label": "Good screw",
+  "note": "No known defect"
+ }
+]

@@ -1,0 +1,8 @@
+These photos come from the MVTec Anomaly Detection dataset (metal_nut and screw), validation part of
+our split. Copyright MVTec Software GmbH, licence CC BY-NC-SA 4.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+nut-blurred.png is an altered copy (blurred). The others are resized to 700 px.
+
+Paul Bergmann, Kilian Batzner, Michael Fauser, David Sattlegger, Carsten Steger: "The MVTec Anomaly
+Detection Dataset", International Journal of Computer Vision 129, 2021.
