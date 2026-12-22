@@ -41,7 +41,8 @@ from aerotrace.db import (
     now,
     session,
 )
-from aerotrace.uncertainty.drift import detect_drift
+from aerotrace.uncertainty.drift import detect_photo_drift
+from aerotrace.vision.quality import statistics
 
 router = APIRouter(prefix="/api")
 login_limit = RateLimiter(per_minute=6, burst=8)
@@ -475,19 +476,20 @@ def live_drift(user: Oversight) -> list[dict[str, Any]]:
     window, results = 20, []
     with session() as db:
         for name, model in services.get_detector().categories.items():
-            rows = db.scalars(
-                select(Inspection.embedding)
+            rows = db.execute(
+                select(Inspection.embedding, Inspection.finding)
                 .where(Inspection.category == name, Inspection.embedding.is_not(None))
                 .order_by(Inspection.created_at.desc())
                 .limit(window)
             ).all()
-            result = (
-                detect_drift(
-                    model.calibration_embeddings, np.array([list(r) for r in rows if r is not None])
+            result = None
+            if len(rows) >= window:
+                recent = (
+                    np.array([list(e) for e, _ in rows if e is not None]),
+                    np.array([statistics(f["quality"]["measurements"]) for _, f in rows if f]),
                 )
-                if len(rows) >= window
-                else None
-            )
+                reference = (model.calibration_embeddings, model.calibration_statistics)
+                result = detect_photo_drift(reference, recent)
             results.append(
                 {
                     "category": name,

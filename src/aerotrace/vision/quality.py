@@ -46,6 +46,11 @@ def measure(image: ByteArray) -> dict[str, float]:
     }
 
 
+def statistics(measurements: dict[str, float]) -> list[float]:
+    """The same measurements in a fixed order, for the drift test."""
+    return [measurements[k] for k in ("sharpness", "brightness", "contrast", "clipped")]
+
+
 def subject_distance(cls: FloatArray, reference: FloatArray, neighbours: int = 3) -> float:
     """How far the whole image is from the closest reference photos (cosine distance)."""
     similarity = np.sort(reference @ cls)[-neighbours:]

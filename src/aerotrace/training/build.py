@@ -151,6 +151,9 @@ def build(variant: str | None = None) -> dict[str, Any]:
             reference=reference,
             calibration_scores=calibration,
             calibration_embeddings=np.stack([f.whole for f in calib_features]),
+            calibration_statistics=np.array(
+                [quality.statistics(quality.measure(load_rgb(i.file))) for i in calib]
+            ),
             prototypes=prototypes,
             type_centre=centre,
         )

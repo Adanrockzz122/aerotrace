@@ -8,7 +8,8 @@ import numpy as np
 from aerotrace.config import get_settings
 from aerotrace.training.build import write_report
 from aerotrace.training.splits import load_manifest
-from aerotrace.uncertainty.drift import detect_drift
+from aerotrace.uncertainty.drift import detect_photo_drift
+from aerotrace.vision import quality
 from aerotrace.vision.detector import Detector
 from aerotrace.vision.preprocess import load_rgb
 from aerotrace.vision.types import CATEGORIES, ByteArray
@@ -64,17 +65,21 @@ def run() -> dict[str, Any]:
         rows = {}
         for name, images in sources.items():
             vectors = embed(images)
-            results = [
-                detect_drift(
-                    model.calibration_embeddings,
-                    vectors[rng.choice(len(vectors), WINDOW, replace=False)],
-                    seed=trial,
-                )
-                for trial in range(TRIALS)
-            ]
+            statistics = np.array([quality.statistics(quality.measure(i)) for i in images])
+            results = []
+            for trial in range(TRIALS):
+                chosen = rng.choice(len(vectors), WINDOW, replace=False)
+                reference = (model.calibration_embeddings, model.calibration_statistics)
+                window = (vectors[chosen], statistics[chosen])
+                results.append(detect_photo_drift(reference, window, seed=trial))
             rows[name] = {
                 "alarm_rate": round(float(np.mean([r.drifted for r in results])), 3),
-                "median_mmd2": round(float(np.median([r.mmd2 for r in results])), 5),
+                "content_alarm_rate": round(
+                    float(np.mean([r.content.drifted for r in results])), 3
+                ),
+                "capture_alarm_rate": round(
+                    float(np.mean([r.capture.drifted for r in results])), 3
+                ),
             }
             print(category, name, rows[name])
         report["categories"][category] = rows

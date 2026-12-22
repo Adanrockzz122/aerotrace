@@ -2,6 +2,9 @@
 
 Uses the maximum mean discrepancy (MMD) between two sets of whole-image embeddings: roughly,
 "are these two groups drawn from the same crowd?". A permutation test turns it into a p-value.
+
+The embeddings notice a change of subject or heavy blur, but they are trained to ignore lighting. So
+a second test compares plain photo statistics such as brightness and sharpness.
 """
 
 import numpy as np
@@ -14,6 +17,12 @@ class DriftResult(BaseModel):
     mmd2: float
     p_value: float
     window: int
+    drifted: bool
+
+
+class PhotoDrift(BaseModel):
+    content: DriftResult  # what the photos show
+    capture: DriftResult  # how they were taken
     drifted: bool
 
 
@@ -53,3 +62,18 @@ def detect_drift(
     return DriftResult(
         mmd2=round(observed, 6), p_value=round(p, 5), window=len(window), drifted=p <= alpha
     )
+
+
+def detect_photo_drift(
+    reference: tuple[FloatArray, FloatArray],
+    window: tuple[FloatArray, FloatArray],
+    alpha: float = 0.01,
+    seed: int = 0,
+) -> PhotoDrift:
+    """Test (embeddings, photo statistics). Each test gets half of the false-alarm budget."""
+    centre, spread = reference[1].mean(axis=0), reference[1].std(axis=0) + 1e-6
+    content = detect_drift(reference[0], window[0], alpha / 2, seed=seed)
+    capture = detect_drift(
+        (reference[1] - centre) / spread, (window[1] - centre) / spread, alpha / 2, seed=seed
+    )
+    return PhotoDrift(content=content, capture=capture, drifted=content.drifted or capture.drifted)

@@ -64,6 +64,7 @@ class CategoryModel:
     reference: FloatArray  # whole-image vectors of the fit images
     calibration_scores: FloatArray
     calibration_embeddings: FloatArray
+    calibration_statistics: FloatArray
     prototypes: FloatArray
     type_centre: FloatArray
 

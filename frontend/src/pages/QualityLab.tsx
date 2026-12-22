@@ -302,11 +302,13 @@ function UncertaintyTab({ r }: { r: Reports }) {
   );
 }
 
+type PhotoDrift = { drifted: boolean; content: { p_value: number }; capture: { p_value: number } };
+
 function LiveDrift() {
   const drift = useQuery({
     queryKey: ["drift"],
     queryFn: () =>
-      api<{ category: string; images: number; needed: number; result: { drifted: boolean; p_value: number } | null }[]>("/drift"),
+      api<{ category: string; images: number; needed: number; result: PhotoDrift | null }[]>("/drift"),
   });
   return (
     <Panel title="Drift in recent inspections">
@@ -319,7 +321,10 @@ function LiveDrift() {
             {d.result ? (
               <>
                 <Tag tone={d.result.drifted ? "stop" : "ok"}>{d.result.drifted ? "Drift detected" : "No drift"}</Tag>
-                <span className="num text-ink-2">p = {d.result.p_value.toFixed(3)}</span>
+                <span className="num text-ink-2">
+                  what is shown: p = {d.result.content.p_value.toFixed(3)}, light and focus: p ={" "}
+                  {d.result.capture.p_value.toFixed(3)}
+                </span>
               </>
             ) : (
               <span className="text-ink-2">
@@ -329,7 +334,7 @@ function LiveDrift() {
           </li>
         ))}
       </ul>
-      <Note>Compares the latest photos with the calibration photos. If the source changed, the false-alarm target no longer holds.</Note>
+      <Note>Compares the latest photos with the calibration photos: what they show, and their light and focus. If the source changed, the false-alarm target no longer holds.</Note>
     </Panel>
   );
 }

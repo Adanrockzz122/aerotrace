@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from aerotrace.uncertainty.conformal import p_value, smallest_alpha, threshold
-from aerotrace.uncertainty.drift import detect_drift
+from aerotrace.uncertainty.drift import detect_drift, detect_photo_drift
 from aerotrace.uncertainty.routing import Route, choose_route
 
 
@@ -48,3 +48,17 @@ def test_drift_is_quiet_on_the_same_source_and_loud_on_a_shift() -> None:
     reference = rng.normal(size=(60, 32))
     assert not detect_drift(reference, rng.normal(size=(20, 32))).drifted
     assert detect_drift(reference, rng.normal(size=(20, 32)) + 0.8).drifted
+
+
+def test_a_change_of_light_is_noticed_even_when_the_content_looks_the_same() -> None:
+    rng = np.random.default_rng(3)
+    reference = (
+        rng.normal(size=(60, 32)),
+        rng.normal([0.3, 120, 40, 0.0], [0.05, 5, 3, 0.01], (60, 4)),
+    )
+    content = rng.normal(size=(20, 32))
+    darker = rng.normal([0.3, 80, 28, 0.0], [0.05, 5, 3, 0.01], (20, 4))
+    result = detect_photo_drift(reference, (content, darker))
+    assert result.drifted
+    assert result.capture.drifted
+    assert not result.content.drifted
