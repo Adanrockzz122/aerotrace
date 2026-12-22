@@ -75,9 +75,9 @@ def conformal() -> str:
 def onnx() -> str:
     variants = _report("onnx_benchmark.json")["variants"]
     return _table(
-        ["Precision", "File", "Median time", "95th percentile", "Peak memory", "Validation AUROC, nut / screw"],
+        ["Precision", "File", "Median time", "95th percentile", "Peak memory", "AUROC, nut / screw*"],
         [[name, f"{v['file_mb']} MB", f"{v['latency_ms_p50']:.0f} ms", f"{v['latency_ms_p95']:.0f} ms",
-          f"{v['peak_memory_mb']} MB", f"{v['val_image_auroc']['metal_nut']:.3f} / {v['val_image_auroc']['screw']:.3f}"]
+          f"{v['peak_memory_mb']} MB", f"{v['image_auroc']['metal_nut']:.3f} / {v['image_auroc']['screw']:.3f}"]
          for name, v in variants.items()],
     )  # fmt: skip
 

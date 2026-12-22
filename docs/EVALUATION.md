@@ -46,6 +46,9 @@ source. With so few good test photos the intervals are wide.
 <!-- table:onnx -->
 <!-- /table:onnx -->
 
+\* On the validation photos plus the defect-type examples, to compare the two precisions with each other.
+The values differ from section 1 for that reason. The released system uses the fp32 file.
+
 ## 4. Finding the right page
 
 50 questions, 42 of them answerable from the documents. The questions were drafted with a machine and

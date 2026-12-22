@@ -65,8 +65,9 @@ longer be a test. `docs/LIMITS.md`.
 **12. Why ONNX, and is it the same model?** The server does not need PyTorch, so the image is smaller. The
 export step compares both outputs and fails above a tolerance. `training/export.py`.
 
-**13. Did 8-bit weights help?** Open `reports/onnx_benchmark.json`. The point is that size, time, memory
-and accuracy were all measured before choosing.
+**13. Did 8-bit weights help?** Yes, in the benchmark: smaller, faster, less memory and about the same
+accuracy (`reports/onnx_benchmark.json`). The release still uses the full weights, because it was already
+frozen for the final test when this was measured. It is the next thing to change.
 
 **14. How does it name the defect type?** It compares the marked area with the average of a few labelled
 examples per type. If none is close enough, it says "unknown". `vision/defect_type.py`.

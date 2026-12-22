@@ -66,7 +66,7 @@ interface Reports {
   onnx: {
     machine: string;
     input_size: number;
-    variants: Record<string, { file_mb: number; val_image_auroc: Record<string, number>; latency_ms_p50: number; latency_ms_p95: number; peak_memory_mb: number }>;
+    variants: Record<string, { file_mb: number; image_auroc: Record<string, number>; latency_ms_p50: number; latency_ms_p95: number; peak_memory_mb: number }>;
   } | null;
   drift: { window: number; trials: number; categories: Record<string, Record<string, { alarm_rate: number }>> } | null;
   quality_gate: { rejected: Record<string, Record<string, string>> } | null;
@@ -190,12 +190,12 @@ function VisionTab({ r }: { r: Reports }) {
                 v.latency_ms_p50,
                 v.latency_ms_p95,
                 v.peak_memory_mb,
-                v.val_image_auroc.metal_nut?.toFixed(3),
-                v.val_image_auroc.screw?.toFixed(3),
+                v.image_auroc.metal_nut?.toFixed(3),
+                v.image_auroc.screw?.toFixed(3),
               ])}
             />
             <Note>
-              Backbone only, one {r.onnx.input_size} px photo. {r.onnx.machine}. AUROC on validation photos.
+              Backbone only, one {r.onnx.input_size} px photo. {r.onnx.machine}. AUROC on validation photos and the defect-type examples.
             </Note>
           </Panel>
         </Wide>

@@ -49,6 +49,8 @@ with a changed tip.
 <!-- table:onnx -->
 <!-- /table:onnx -->
 
+\* Validation photos plus the defect-type examples. The released system uses the fp32 file.
+
 ## Known failures
 
 - Flipped nuts are sent to a person as unusable photos, not as a defect.

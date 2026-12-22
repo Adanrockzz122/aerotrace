@@ -76,14 +76,16 @@ def run() -> dict[str, Any]:
             accuracy[category] = round(auroc(scores[~bad], scores[bad]), 4)
         rows[name] = {
             "file_mb": round(path.stat().st_size / 1e6, 1),
-            "val_image_auroc": accuracy,
+            "image_auroc": accuracy,
             **probe(path, size),
         }
         print(name, rows[name])
     report = {
         "machine": f"{platform.processor()}, {platform.system()} {platform.release()}, CPU only",
         "input_size": size,
-        "note": "Memory bank built with the released precision for both rows.",
+        "note": "Memory bank built with the released precision for both rows. "
+        "Scored on the validation photos plus the defect-type examples, so the values differ "
+        "from the validation report.",
         "variants": rows,
     }
     write_report("onnx_benchmark.json", report)

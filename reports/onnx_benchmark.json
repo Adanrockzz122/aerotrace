@@ -1,0 +1,27 @@
+{
+ "machine": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel, Windows 11, CPU only",
+ "input_size": 672,
+ "note": "Memory bank built with the released precision for both rows. Scored on the validation photos plus the defect-type examples, so the values differ from the validation report.",
+ "variants": {
+  "fp32": {
+   "file_mb": 90.4,
+   "image_auroc": {
+    "metal_nut": 1.0,
+    "screw": 0.9567
+   },
+   "latency_ms_p50": 1264.5,
+   "latency_ms_p95": 1549.2,
+   "peak_memory_mb": 946
+  },
+  "int8": {
+   "file_mb": 26.9,
+   "image_auroc": {
+    "metal_nut": 1.0,
+    "screw": 0.9575
+   },
+   "latency_ms_p50": 915.8,
+   "latency_ms_p95": 1149.7,
+   "peak_memory_mb": 603
+  }
+ }
+}
