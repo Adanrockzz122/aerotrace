@@ -89,9 +89,9 @@ strict = true
 warn_unused_ignores = false
 
 [[tool.mypy.overrides]]
-module = ["aerotrace.training.*", "aerotrace.retrieval.text_models"]
+module = ["aerotrace.training.*"]
 disallow_untyped_calls = false
-disable_error_code = ["attr-defined", "operator", "arg-type", "assignment", "type-var", "no-untyped-def"]
+disable_error_code = ["operator", "arg-type", "assignment", "type-var", "no-untyped-def"]
 
 [[tool.mypy.overrides]]
 module = ["pgvector.*", "timm.*", "sklearn.*", "onnx.*", "onnxruntime.*", "matplotlib.*", "torchvision.*", "pymupdf.*", "psutil.*", "anomalib.*", "huggingface_hub.*"]

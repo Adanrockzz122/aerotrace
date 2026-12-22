@@ -17,6 +17,9 @@ services:
     environment:
       AEROTRACE_DATABASE_URL: postgresql+psycopg://aerotrace:aerotrace@db:5432/aerotrace
       AEROTRACE_OLLAMA_URL: http://host.docker.internal:11434
+      AEROTRACE_LLM_MODE: ${AEROTRACE_LLM_MODE:-live}
+      AEROTRACE_SECRET_KEY: ${AEROTRACE_SECRET_KEY:-}
+      AEROTRACE_DEMO_PASSWORD: ${AEROTRACE_DEMO_PASSWORD:?set it in .env}
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:8000:8000"]
     depends_on:

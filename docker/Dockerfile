@@ -18,8 +18,13 @@ WORKDIR /app
 RUN useradd --uid 1000 --create-home app
 COPY --from=python /app/.venv /app/.venv
 COPY --from=frontend /build/dist /app/frontend/dist
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 AEROTRACE_FRONTEND_DIR=/app/frontend/dist
+COPY models ./models
+COPY reports ./reports
+COPY evals/samples ./evals/samples
+RUN mkdir data && chown app data
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 AEROTRACE_HOME=/app
 USER app
 EXPOSE 8000
-HEALTHCHECK --interval=15s --timeout=5s --start-period=40s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health/live', timeout=4)"]
-CMD ["aerotrace", "serve", "--host", "0.0.0.0"]
+HEALTHCHECK --interval=15s --timeout=5s --start-period=40s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:'+__import__('os').environ.get('PORT','8000')+'/api/health/live', timeout=4)"]
+# Creating tables and demo data is safe to repeat, so every start does it.
+CMD ["sh", "-c", "aerotrace setup && exec aerotrace serve --host 0.0.0.0"]

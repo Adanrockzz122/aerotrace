@@ -5,6 +5,9 @@
 !src
 !frontend
 !docker
+!models
+!reports
+!evals/samples
 frontend/node_modules
 frontend/dist
 frontend/test-results
