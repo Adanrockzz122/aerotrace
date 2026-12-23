@@ -30,10 +30,14 @@ AeroTrace is a portfolio project. It is **not** a certified inspection or airwor
 <!-- table:load -->
 | People at once | Requests per second | Median | 95th percentile | Errors |
 |---|---|---|---|---|
-| 1 | 124.9 | 6 ms | 12 ms | 0 |
-| 5 | 171.2 | 20 ms | 57 ms | 0 |
-| 20 | 135.8 | 82 ms | 255 ms | 0 |
-| 50 | 144.6 | 294 ms | 464 ms | 0 |
+| 1 | 93.9 | 8 ms | 16 ms | 0 |
+| 5 | 101.0 | 42 ms | 122 ms | 0 |
+| 20 | 87.0 | 203 ms | 392 ms | 0 |
+| 50 | 91.1 | 521 ms | 890 ms | 0 |
+
+Reading pages, 8 seconds per row, server and test on the same laptop.
+Photos are analysed one after another: 18.1 per minute on the CPU. Of 12 sent at once, 1 were refused by the per-user limit and the last result took 30.5 s.
+Peak memory of the container during this test: 1.29 GiB.
 <!-- /table:load -->
 
 - One process, one laptop. Login and upload limits are kept in memory per process.

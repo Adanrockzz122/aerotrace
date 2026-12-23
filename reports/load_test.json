@@ -3,40 +3,40 @@
  "steps": [
   {
    "users": 1,
-   "requests_per_second": 124.9,
-   "p50_ms": 5.6,
-   "p95_ms": 11.7,
+   "requests_per_second": 93.9,
+   "p50_ms": 7.6,
+   "p95_ms": 15.6,
    "errors": 0
   },
   {
    "users": 5,
-   "requests_per_second": 171.2,
-   "p50_ms": 19.8,
-   "p95_ms": 56.9,
+   "requests_per_second": 101.0,
+   "p50_ms": 42.1,
+   "p95_ms": 121.8,
    "errors": 0
   },
   {
    "users": 20,
-   "requests_per_second": 135.8,
-   "p50_ms": 81.5,
-   "p95_ms": 254.7,
+   "requests_per_second": 87.0,
+   "p50_ms": 202.9,
+   "p95_ms": 392.3,
    "errors": 0
   },
   {
    "users": 50,
-   "requests_per_second": 144.6,
-   "p50_ms": 294.5,
-   "p95_ms": 463.6,
+   "requests_per_second": 91.1,
+   "p50_ms": 521.1,
+   "p95_ms": 889.7,
    "errors": 0
   }
  ],
  "uploads": {
   "sent": 12,
-  "refused_by_rate_limit": 0,
-  "finished": 12,
-  "photos_per_minute": 27.1,
-  "wait_s_p50": 12.7,
-  "wait_s_max": 20.2
+  "refused_by_rate_limit": 1,
+  "finished": 11,
+  "photos_per_minute": 18.1,
+  "wait_s_p50": 18.9,
+  "wait_s_max": 30.5
  },
- "note": "Reading pages for 8 seconds per row. Photos: 27.1 per minute on the CPU, 0 of 12 sent at once were refused by the per-user limit."
+ "container_peak_memory_gib": 1.29
 }

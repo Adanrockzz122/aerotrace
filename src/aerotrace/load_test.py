@@ -6,6 +6,7 @@ Start the server first, then: uv run aerotrace load-test
 import json
 import platform
 import statistics
+import subprocess
 import threading
 import time
 from io import BytesIO
@@ -102,23 +103,28 @@ def _uploads(client: httpx.Client, count: int) -> dict[str, Any]:
     }
 
 
-def run(url: str) -> dict[str, Any]:
+def _peak_memory_gib(container: str) -> float:
+    """Highest memory use since the container started, as counted by the kernel."""
+    command = ["docker", "exec", container, "cat", "/sys/fs/cgroup/memory.peak"]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)  # noqa: S603
+    shown = result.stdout
+    return round(int(shown) / 2**30, 2)
+
+
+def run(url: str, container: str | None = None) -> dict[str, Any]:
     client = _login(url)
     steps = [_reads(url, client.cookies, users, 8.0) for users in (1, 5, 20, 50)]
     for step in steps:
         print(step)
     uploads = _uploads(client, 12)
     print(uploads)
-    report = {
+    report: dict[str, Any] = {
         "machine": f"{platform.processor()}, server and test on the same laptop",
         "steps": steps,
         "uploads": uploads,
-        "note": (
-            f"Reading pages for 8 seconds per row. Photos: {uploads['photos_per_minute']} per minute "
-            f"on the CPU, {uploads['refused_by_rate_limit']} of {uploads['sent']} sent at once were "
-            "refused by the per-user limit."
-        ),
     }
+    if container:
+        report["container_peak_memory_gib"] = _peak_memory_gib(container)
     path = get_settings().reports_dir / "load_test.json"
     path.write_text(json.dumps(report, indent=1) + "\n", newline="\n")
     return report

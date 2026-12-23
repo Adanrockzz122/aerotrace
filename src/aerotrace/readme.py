@@ -155,11 +155,21 @@ def quality_gate() -> str:
 
 def load() -> str:
     data = _report("load_test.json")
-    return _table(
+    photos = data["uploads"]
+    notes = [
+        f"Reading pages, 8 seconds per row, {data['machine'].split(', ')[-1]}.",
+        f"Photos are analysed one after another: {photos['photos_per_minute']} per minute on the CPU. "
+        f"Of {photos['sent']} sent at once, {photos['refused_by_rate_limit']} were refused by the "
+        f"per-user limit and the last result took {photos['wait_s_max']} s.",
+    ]
+    if peak := data.get("container_peak_memory_gib"):
+        notes.append(f"Peak memory of the container during this test: {peak} GiB.")
+    table = _table(
         ["People at once", "Requests per second", "Median", "95th percentile", "Errors"],
         [[s["users"], s["requests_per_second"], f"{s['p50_ms']:.0f} ms", f"{s['p95_ms']:.0f} ms", s["errors"]]
          for s in data["steps"]],
     )  # fmt: skip
+    return table + "\n\n" + "\n".join(notes)
 
 
 def verifier() -> str:

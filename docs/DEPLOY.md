@@ -26,6 +26,9 @@ The same image runs locally and online.
 docker compose up --build        # http://localhost:8000
 ```
 
+The container runs with `AEROTRACE_LOW_MEMORY=true`. Its measured peak memory is in
+[LIMITS.md](LIMITS.md) and stays below the 2 GiB of option A.
+
 Set `AEROTRACE_LLM_MODE=recorded` in `.env` to see exactly what visitors of option A will see.
 
 ## Option A: Cloud Run and Neon
