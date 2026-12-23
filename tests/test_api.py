@@ -178,6 +178,10 @@ def test_whole_journey_from_photo_to_audited_decision(
     assert item["suggested_action"] == "rework", item["run"]["report"]["escalation_reasons"]
     assert [e["step"] for e in item["run"]["events"]][:2] == ["finding", "plan"]
     assert client.get(f"/api/inspections/{case}/heatmap.png").status_code == 200
+    thumb = client.get(f"/api/inspections/{case}/thumb.webp")
+    assert thumb.headers["content-type"] == "image/webp"
+    outline = client.get(f"/api/inspections/{case}/outline").json()
+    assert set(outline) == {"width", "height", "paths"}
 
     url = f"/api/inspections/{case}/review"
     assert client.post(url, json={"final_action": "accept"}).status_code == 409  # needs a reason

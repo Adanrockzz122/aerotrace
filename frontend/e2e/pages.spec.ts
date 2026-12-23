@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { checkAccessibility, signIn } from "./helpers";
+import { checkAccessibility, overflow, signIn } from "./helpers";
 
 const PAGES = [
-  ["inspect", "/"],
+  ["inspect", "/inspect"],
   ["cases", "/cases"],
   ["history", "/cases?view=history"],
   ["overview", "/overview"],
@@ -24,7 +24,7 @@ for (const [device, width, height, colorScheme] of [
     await page.emulateMedia({ colorScheme });
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto("/");
+    await page.goto("/signin");
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
     await page.screenshot({ path: `../test-results/screens/${device}-login.png` });
     await checkAccessibility(page);
@@ -36,10 +36,20 @@ for (const [device, width, height, colorScheme] of [
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       await page.screenshot({ path: `../test-results/screens/${device}-${name}.png`, fullPage: true });
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow, `${name} scrolls sideways`).toBeLessThanOrEqual(0);
+      expect(await overflow(page), `${name} scrolls sideways`).toBeLessThanOrEqual(0);
+      if (device === "phone")
+        for (const other of [320, 768]) {
+          await page.setViewportSize({ width: other, height });
+          expect(await overflow(page), `${name} scrolls sideways at ${other}`).toBeLessThanOrEqual(0);
+        }
+      await page.setViewportSize({ width, height });
       await checkAccessibility(page);
     }
+    // The last page is a case. On paper it becomes a report without any controls.
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByRole("heading", { name: /^Inspection report/ })).toBeVisible();
+    await expect(page.getByText("Safety notice.")).toBeVisible();
+    await expect(page.getByRole("navigation")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }
