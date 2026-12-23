@@ -1,7 +1,9 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api, when, words } from "../api";
-import { Empty, Loading, PageHead, Problem, Tag, Scroll } from "../ui";
+import { useTitle } from "../app/title";
+import { More, WorkButton } from "../ui/controls";
+import { Empty, Loading, PageHead, Problem, Tag } from "../ui/status";
 
 interface Entry {
   seq: number;
@@ -14,7 +16,21 @@ interface Entry {
   hash: string;
 }
 
+const EVENTS: Record<string, string> = {
+  "inspection.created": "Case opened",
+  "vision.completed": "Photo analysed",
+  "vision.failed": "Photo analysis failed",
+  "agent.completed": "Draft finished",
+  "agent.failed": "Investigation failed",
+  "agent.restarted": "Investigation started again",
+  "agent.recorded_run_shown": "Recorded run shown",
+  "review.approved": "Decision: agreed with the suggestion",
+  "review.edited": "Decision: agreed, text corrected",
+  "review.overridden": "Decision: against the suggestion",
+};
+
 export function Audit() {
+  useTitle("Audit");
   const check = useQuery({
     queryKey: ["audit-check"],
     queryFn: () => api<{ valid: boolean; entries: number; broken_at: number | null }>("/audit/check"),
@@ -32,74 +48,65 @@ export function Audit() {
   return (
     <>
       <PageHead title="Audit">
-        Every step and decision, in order. Each entry includes a fingerprint (hash) of the entry
-        before it, so a changed or deleted entry breaks the chain.
+        Every step and decision, in order. Each entry holds a fingerprint of the one before it, so a changed or deleted entry
+        breaks the chain.
       </PageHead>
-      <div className="sheet mb-4 flex flex-wrap items-center gap-3 px-4 py-3" aria-live="polite">
-        {check.isPending && "Checking the chain"}
+      <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-rule-strong py-4" aria-live="polite">
+        {check.isPending && <span className="text-ink-2">Checking the chain</span>}
         {check.isError && <Problem error={check.error} />}
-        {check.data &&
-          (check.data.valid ? (
-            <>
-              <Tag tone="ok">Chain intact</Tag> {check.data.entries} entries re-computed.
-            </>
-          ) : (
-            <>
-              <Tag tone="stop">Chain broken</Tag> Entry {check.data.broken_at} does not match its hash.
-            </>
-          ))}
-        <button className="btn ml-auto" onClick={() => check.refetch()} disabled={check.isFetching}>
+        {check.data && (
+          <>
+            <Tag tone={check.data.valid ? "ok" : "stop"}>{check.data.valid ? "Chain intact" : "Chain broken"}</Tag>
+            <span>
+              {check.data.valid ? (
+                <>
+                  <span className="num">{check.data.entries}</span> entries computed again. All match.
+                </>
+              ) : (
+                <>Entry {check.data.broken_at} does not match its fingerprint. Entries from there on cannot be trusted.</>
+              )}
+            </span>
+          </>
+        )}
+        <WorkButton state={check.isFetching ? "working" : "idle"} working="Checking" className="ml-auto" onClick={() => check.refetch()}>
           Check again
-        </button>
+        </WorkButton>
       </div>
-      {log.isPending && <Loading what="the audit log" />}
+      {log.isPending && <Loading what="the audit log" rows={8} />}
       {log.isError && <Problem error={log.error} retry={() => log.refetch()} />}
-      {log.data && (
-        <Scroll label="Audit entries" sheet>
-          {log.data.pages[0].total === 0 ? (
-            <Empty>Nothing has been recorded yet.</Empty>
-          ) : (
-            <table className="grid-table">
-              <thead>
-                <tr>
-                  <th className="text-right!">No.</th>
-                  <th>Time</th>
-                  <th>Who</th>
-                  <th>Event</th>
-                  <th>Case</th>
-                  <th>Details</th>
-                  <th>Hash</th>
-                </tr>
-              </thead>
-              <tbody>
-                {log.data.pages
-                  .flatMap((p) => p.entries)
-                  .map((e) => (
-                    <tr key={e.seq}>
-                      <td className="num text-right">{e.seq}</td>
-                      <td className="whitespace-nowrap">{when(e.at)}</td>
-                      <td>{e.actor}</td>
-                      <td className="whitespace-nowrap">{words(e.event).replace(".", ", ")}</td>
-                      <td className="num">
-                        {e.inspection_id && (
-                          <Link className="text-accent hover:underline" to={`/cases/${e.inspection_id}`}>
-                            {e.inspection_id.slice(0, 8)}
-                          </Link>
-                        )}
-                      </td>
-                      <td className="min-w-64">
-                        <Details payload={e.payload} />
-                      </td>
-                      <td className="num text-[13px] text-ink-2" title={`${e.hash}\nprevious ${e.previous_hash}`}>
-                        {e.hash.slice(0, 10)}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          )}
-        </Scroll>
-      )}
+      {log.data &&
+        (log.data.pages[0].total === 0 ? (
+          <Empty title="Nothing has been recorded yet" />
+        ) : (
+          <ol>
+            {log.data.pages
+              .flatMap((p) => p.entries)
+              .map((e) => (
+                <li key={e.seq} className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 gap-y-1 border-b py-3 md:grid-cols-[56px_170px_minmax(0,1fr)_110px]">
+                  <span className="num text-ink-2">{e.seq}</span>
+                  <span className="max-md:order-2 max-md:col-start-2">
+                    <span className="num block">{when(e.at)}</span>
+                    <span className="block text-xs text-ink-2">{e.actor}</span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="font-medium">{EVENTS[e.event] ?? words(e.event).replace(".", ", ")}</span>
+                    {e.inspection_id && (
+                      <>
+                        {" "}
+                        <Link className="link code inline-block py-0.5" to={`/cases/${e.inspection_id}`}>
+                          {e.inspection_id.slice(0, 8)}
+                        </Link>
+                      </>
+                    )}
+                    <Details payload={e.payload} />
+                  </span>
+                  <span className="code text-xs text-ink-2 max-md:order-3 max-md:col-start-2" title={`${e.hash}\nprevious ${e.previous_hash}`}>
+                    {e.hash.slice(0, 10)}
+                  </span>
+                </li>
+              ))}
+          </ol>
+        ))}
       {log.hasNextPage && (
         <button className="btn mt-3" onClick={() => log.fetchNextPage()} disabled={log.isFetchingNextPage}>
           Show older entries
@@ -115,14 +122,18 @@ function Details({ payload }: { payload: Record<string, unknown> }) {
       value !== null && value !== "" && typeof value !== "object" && !/sha256|_id$|^reason$/.test(name),
   );
   return (
-    <details>
-      <summary>
-        {typeof payload.reason === "string" && payload.reason ? `${payload.reason} ` : ""}
-        <span className="text-ink-2">
-          {simple.map(([name, value]) => `${words(name)} ${words(String(value))}`).join(", ") || "Show"}
+    <>
+      {typeof payload.reason === "string" && payload.reason && <span className="block">“{payload.reason}”</span>}
+      {simple.length > 0 && (
+        <span className="block text-ink-2">
+          {simple.map(([name, value]) => `${words(name)}: ${words(String(value))}`).join(", ")}
         </span>
-      </summary>
-      <pre className="num mt-2 max-w-xl overflow-x-auto bg-sunk p-2 text-xs">{JSON.stringify(payload, null, 1)}</pre>
-    </details>
+      )}
+      <More title={<span className="font-normal text-ink-2">Full record</span>}>
+        <pre className="code overflow-x-auto bg-sunk p-3 text-xs" tabIndex={0}>
+          {JSON.stringify(payload, null, 1)}
+        </pre>
+      </More>
+    </>
   );
 }

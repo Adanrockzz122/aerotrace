@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && npm run prerender -- dist",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:site": "tsc --noEmit && vite build --mode static && vite build --mode static --ssr src/site/server.tsx --outDir node_modules/.prerender && node scripts/prerender.mjs dist-site",
+    "prerender": "vite build --ssr src/site/server.tsx --outDir node_modules/.prerender && node scripts/prerender.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/ibm-plex-sans": "5.3.1",
-    "@fontsource/ibm-plex-mono": "5.3.2",
     "@tanstack/react-query": "5.108.9",
     "react": "19.3.1",
     "react-dom": "19.3.1",

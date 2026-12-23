@@ -1,58 +1,109 @@
-@import "@fontsource-variable/ibm-plex-sans/wght.css";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  src: url("./fonts/archivo.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 100% 115%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "B612 Mono";
+  src: url("./fonts/b612-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+/* Stand-in with the same line height and width, so nothing moves when Archivo arrives. */
+@font-face {
+  font-family: "Archivo Stand-in";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 101%;
+  ascent-override: 86.9%;
+  descent-override: 20.8%;
+  line-gap-override: 0%;
+}
+
+/* Moving parts of the switch and the photo cut. Registered, so they can be animated. */
+@property --l {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
 
 :root {
   color-scheme: light;
-  --page: #e9edee;
-  --sheet: #fbfcfc;
-  --sunk: #f1f4f5;
-  --ink: #15212b;
-  --ink-2: #4a5b68;
-  --rule: #c9d2d7;
-  --rule-strong: #8d9ca6;
-  --accent: #1d5f96;
+  --page: #f2f3f1;
+  --sheet: #fcfcfb;
+  --sunk: #e7e9e6;
+  --ink: #15191a;
+  --ink-2: #4c5557;
+  --rule: #d3d7d4;
+  --rule-strong: #7b8587;
+  --accent: #1546b8;
+  --accent-hover: #0f3690;
   --accent-ink: #ffffff;
-  --flag: #a8430c;
-  --flag-wash: #fbeee4;
-  --stop: #a1232b;
-  --stop-wash: #fae9ea;
-  --ok: #22694c;
-  --ok-wash: #e6f2ec;
-  --c1: #2b6cb0;
-  --c2: #c2621b;
-  --c3: #6b4fa3;
-  --c4: #2f8f6b;
+  --accent-wash: #e1e8f7;
+  --flag: #844400;
+  --flag-wash: #f7e8d3;
+  --stop: #a3202a;
+  --stop-wash: #f8e1e0;
+  --ok: #1c6442;
+  --ok-wash: #dcebe1;
+  --c1: #1546b8;
+  --c2: #7b8587;
+  --plate: #15191a;
+  --shade: rgb(21 25 26 / 0.4);
+  --lift: 0 1px 2px rgb(21 25 26 / 0.08), 0 12px 32px rgb(21 25 26 / 0.14);
+
+  --press: 120ms;
+  --change: 220ms;
+  --panel: 360ms;
+  --out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --in: cubic-bezier(0.5, 0, 0.8, 0.4);
+  --spring: linear(
+    0, 0.049, 0.1659, 0.3144, 0.469, 0.6134, 0.7383, 0.8397, 0.9173, 0.9731, 1.0102, 1.0323, 1.0432, 1.046, 1.0436,
+    1.0381, 1.0312, 1.0241, 1.0175, 1.0118, 1.0072, 1.0037, 1.0011, 0.9995, 1
+  );
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0f171d;
-    --sheet: #17212a;
-    --sunk: #121b22;
-    --ink: #e6ecef;
-    --ink-2: #a3b2bc;
-    --rule: #2d3b46;
-    --rule-strong: #5b6d7a;
-    --accent: #7ab4e3;
-    --accent-ink: #0f171d;
-    --flag: #f0a068;
-    --flag-wash: #33241a;
-    --stop: #f0898e;
-    --stop-wash: #361e21;
-    --ok: #7cc7a2;
-    --ok-wash: #17302a;
-    --c1: #3f86cf;
-    --c2: #cf6f27;
-    --c3: #8f74cf;
-    --c4: #329b74;
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #101213;
+  --sheet: #191c1d;
+  --sunk: #090b0b;
+  --ink: #e8ebe9;
+  --ink-2: #a6afaf;
+  --rule: #2c3132;
+  --rule-strong: #6f7a7b;
+  --accent: #93b7ff;
+  --accent-hover: #b8d0ff;
+  --accent-ink: #0b1530;
+  --accent-wash: #1c2844;
+  --flag: #efb468;
+  --flag-wash: #33260f;
+  --stop: #ff9c96;
+  --stop-wash: #3a1b1b;
+  --ok: #82cda3;
+  --ok-wash: #14301f;
+  --c1: #5b8def;
+  --c2: #7d898b;
+  --plate: #090b0b;
+  --shade: rgb(0 0 0 / 0.6);
+  --lift: 0 0 0 1px var(--rule), 0 16px 40px rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
-  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Archivo", "Archivo Stand-in", system-ui, sans-serif;
+  --font-mono: "B612 Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --color-page: var(--page);
   --color-sheet: var(--sheet);
   --color-sunk: var(--sunk);
@@ -62,129 +113,590 @@
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
   --color-flag: var(--flag);
   --color-flag-wash: var(--flag-wash);
   --color-stop: var(--stop);
   --color-stop-wash: var(--stop-wash);
   --color-ok: var(--ok);
   --color-ok-wash: var(--ok-wash);
-  --radius-sm: 2px;
+  --color-plate: var(--plate);
+  --shadow-lift: var(--lift);
+  --radius-ctl: 4px;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.15;
 }
 
 @layer base {
   * {
     border-color: var(--rule);
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
   body {
     background: var(--page);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
-  h1 {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.25;
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
-  h2 {
-    font-size: 15px;
-    font-weight: 600;
+  p {
+    text-wrap: pretty;
   }
   button:not(:disabled),
   summary,
-  select {
+  select,
+  label:has(input:not(:disabled)) {
     cursor: pointer;
+  }
+  button,
+  a,
+  summary,
+  label {
+    -webkit-tap-highlight-color: transparent;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {
+  /* Display type is a little wider than text. */
+  .display {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  }
+  .title {
+    font-stretch: 108%;
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    line-height: 1.2;
+    font-size: 1.25rem;
+  }
+  /* Measurements: figures of equal width, so columns line up. */
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* Part numbers, versions and hashes: a face in which 0 and O, 1 and l cannot be confused. */
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    letter-spacing: -0.02em;
+  }
   .sheet {
     background: var(--sheet);
     border: 1px solid var(--rule);
   }
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 6px 14px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
     border: 1px solid var(--rule-strong);
-    border-radius: 2px;
+    border-radius: 4px;
     background: var(--sheet);
-    font-weight: 500;
+    font-weight: 550;
+    white-space: nowrap;
+    transition:
+      transform var(--press) var(--out),
+      background-color var(--press),
+      border-color var(--press);
   }
   .btn:hover:not(:disabled) {
     border-color: var(--ink);
   }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
   .btn:disabled {
-    opacity: 0.55;
+    color: var(--ink-2);
+    border-color: var(--rule);
+    background: transparent;
+    cursor: not-allowed;
   }
   .btn-main {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
   }
+  .btn-main:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-main[aria-busy="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-bare {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn-bare:hover:not(:disabled) {
+    background: var(--sunk);
+    border-color: transparent;
+  }
+  .btn-bare:disabled {
+    border-color: transparent;
+  }
+  .btn-icon {
+    width: 44px;
+    padding: 0;
+  }
+
   .field {
     width: 100%;
-    min-height: 36px;
-    padding: 6px 10px;
+    min-height: 44px;
+    padding: 9px 12px;
     border: 1px solid var(--rule-strong);
-    border-radius: 2px;
-    background: var(--sheet);
+    border-radius: 4px;
+    background-color: var(--sheet);
     color: var(--ink);
+    font-size: 1rem;
+    transition: border-color var(--press);
   }
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+  .field:hover {
+    border-color: var(--ink);
   }
+  .field::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+  }
+  .field::-webkit-search-cancel-button {
+    display: none;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 36px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--ink) 50%);
+    background-size: 6px 6px;
+    background-position:
+      right 19px center,
+      right 13px center;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+
   .grid-table {
     width: 100%;
     border-collapse: collapse;
   }
   .grid-table th {
-    padding: 7px 12px;
+    padding: 10px 16px 10px 0;
     text-align: left;
     font-weight: 500;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--ink-2);
     border-bottom: 1px solid var(--rule-strong);
-    white-space: nowrap;
+    vertical-align: bottom;
   }
   .grid-table td {
-    padding: 7px 12px;
+    padding: 10px 16px 10px 0;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
   }
-  .grid-table tr:last-child td {
-    border-bottom: 0;
+  .grid-table :is(th, td):last-child {
+    padding-right: 0;
   }
-  /* Corner marks around the inspected image, like the frame marks on a technical drawing. */
-  .frame-marks {
-    --m: 14px;
-    background:
-      linear-gradient(var(--ink) 0 0) 0 0 / var(--m) 1px,
-      linear-gradient(var(--ink) 0 0) 0 0 / 1px var(--m),
-      linear-gradient(var(--ink) 0 0) 100% 0 / var(--m) 1px,
-      linear-gradient(var(--ink) 0 0) 100% 0 / 1px var(--m),
-      linear-gradient(var(--ink) 0 0) 0 100% / var(--m) 1px,
-      linear-gradient(var(--ink) 0 0) 0 100% / 1px var(--m),
-      linear-gradient(var(--ink) 0 0) 100% 100% / var(--m) 1px,
-      linear-gradient(var(--ink) 0 0) 100% 100% / 1px var(--m);
-    background-repeat: no-repeat;
-    padding: 8px;
+
+  /* Switch: the knob is one strip cut at both ends, so each edge can move at its own pace. */
+  .switch {
+    --travel: 22px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: 52px;
+    height: 44px;
+    touch-action: pan-y;
+  }
+  .switch-track {
+    width: 52px;
+    height: 30px;
+    padding: 3px;
+    border-radius: 15px;
+    background: var(--rule-strong);
+    transition: background-color var(--change) var(--out);
+  }
+  .switch-knob {
+    display: block;
+    width: 46px;
+    height: 24px;
+    background: #fff;
+    --l: 0px;
+    --r: var(--travel);
+    clip-path: inset(0 var(--r) 0 var(--l) round 12px);
+    transition:
+      --l 170ms var(--out),
+      --r 380ms var(--spring);
+  }
+  .switch[aria-checked="true"] .switch-track {
+    background: var(--accent);
+  }
+  .switch[aria-checked="true"] .switch-knob {
+    --l: var(--travel);
+    --r: 0px;
+    background: var(--accent-ink);
+    transition:
+      --r 170ms var(--out),
+      --l 380ms var(--spring);
+  }
+  .switch:active .switch-knob {
+    --r: calc(var(--travel) - 7px);
+    transition-duration: var(--press);
+  }
+  .switch[aria-checked="true"]:active .switch-knob {
+    --l: calc(var(--travel) - 7px);
+    --r: 0px;
+    transition-duration: var(--press);
+  }
+  .switch[data-dragging] .switch-knob {
+    transition: none;
+  }
+
+  /* Range slider that follows the pointer exactly. */
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--fill), var(--rule-strong) var(--fill));
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--fill), var(--rule-strong) var(--fill));
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 26px;
+    margin-top: -11px;
+    border-radius: 7px;
+    background: var(--ink);
+    border: 2px solid var(--page);
+    transition: transform var(--press) var(--out);
+  }
+  .range::-moz-range-thumb {
+    width: 10px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--ink);
+    border: 2px solid var(--page);
+    transition: transform var(--press) var(--out);
+  }
+  .range:active::-webkit-slider-thumb {
+    transform: scaleY(1.15);
+  }
+  .range:active::-moz-range-thumb {
+    transform: scaleY(1.15);
+  }
+
+  /* One indicator shared by a row of tabs. It moves with transforms only. */
+  .tabs {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tab {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+    transition: color var(--press);
+  }
+  .tab:hover,
+  .tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+  /* Six steps do not fit beside each other on a phone, so they form two rows. */
+  @media (max-width: 639px) {
+    .walk-tabs,
+    .quality-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+  }
+  .tab-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .tab-mark[data-ready] {
+    transition: transform 260ms var(--out);
+  }
+
+  /* Source marks: the small keys that stand for a source. */
+  .cite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--accent);
+    vertical-align: 1px;
+  }
+
+  .outline-path {
+    fill: none;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 900ms var(--out) both;
+  }
+  .appear {
+    animation: appear var(--change) var(--out) both;
+  }
+  .working {
+    animation: working 1.2s ease-in-out infinite alternate;
+  }
+  .spin {
+    animation: spin 900ms linear infinite;
+  }
+
+  dialog {
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: var(--shade);
+  }
+  dialog.pop {
+    transform-origin: var(--from-x, 50%) var(--from-y, 0%);
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity var(--change) var(--out),
+      transform var(--change) var(--out),
+      overlay var(--change) allow-discrete,
+      display var(--change) allow-discrete;
+  }
+  dialog.pop::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--change),
+      overlay var(--change) allow-discrete,
+      display var(--change) allow-discrete;
+  }
+  dialog.pop[open],
+  dialog.pop[open]::backdrop {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    dialog.pop[open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    dialog.pop[open]::backdrop {
+      opacity: 0;
+    }
   }
 }
 
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes working {
+  from {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+/* Changes from page to page keep the header still. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+/* Reduced motion: changes of place become short fades or happen at once. Progress stays visible. */
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  @view-transition {
+    navigation: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+    filter: brightness(0.9);
+  }
+  .switch .switch-knob,
+  .switch[aria-checked="true"] .switch-knob,
+  .tab-mark[data-ready] {
+    transition: none;
+  }
+  .draw {
+    stroke-dasharray: none;
+    animation: fade 200ms both;
+  }
+  .appear {
+    animation: fade 200ms both;
+  }
+  .working {
+    animation: none;
+  }
+  .spin {
+    animation-duration: 3s;
+  }
+  dialog.pop,
+  dialog.pop[open] {
+    transform: none !important;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --page: #fff;
+    --sheet: #fff;
+    --ink: #000;
+    --ink-2: #444;
+    --rule: #bbb;
+    --rule-strong: #666;
+    --accent: #1546b8;
+  }
+  body {
+    font-size: 10pt;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
+  }
+  .hero-title {
+    font-stretch: 114%;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.03;
+    font-size: clamp(2.125rem, 1.1rem + 4.1vw, 4.25rem);
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .reveal {
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+  }
+  .reveal-intro {
+    animation: reveal-intro 1100ms var(--out);
+  }
+  .reveal-top {
+    clip-path: inset(0 0 0 var(--cut));
+  }
+  .reveal-line {
+    left: var(--cut);
+    width: 0;
+  }
+}
+@keyframes reveal-intro {
+  from {
+    --cut: 92%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-intro {
+    animation: none;
   }
 }

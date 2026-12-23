@@ -57,6 +57,19 @@ def save_upload(content: bytes) -> str:
     return sha256
 
 
+def thumbnail(sha256: str, side: int = 144) -> bytes | None:
+    """A small copy for lists."""
+    path = file_for(sha256, "image")
+    if path is None:
+        return None
+    with Image.open(path) as image:
+        small = image.convert("RGB")
+        small.thumbnail((side, side))
+        out = BytesIO()
+        small.save(out, "WEBP", quality=80)
+    return out.getvalue()
+
+
 def read_image(sha256: str) -> ByteArray:
     return load_rgb(_path(sha256, "image"))
 

@@ -22,7 +22,6 @@ DATA = ROOT / "frontend" / "src" / "data" / "cases.json"
 CASES = {
     "scratched-nut": "nut-scratch.png",
     "good-nut": "nut-good.png",
-    "damaged-thread": "screw-thread.png",
     "two-rules": "nut-scratch-3.png",
     "past-cases-disagree": "screw-thread-2.png",
 }

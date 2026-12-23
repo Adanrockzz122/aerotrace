@@ -292,6 +292,18 @@ def inspection_outline(inspection_id: uuid.UUID, user: AnyUser) -> dict[str, Any
     return found
 
 
+@router.get("/inspections/{inspection_id}/thumb.webp")
+def inspection_thumbnail(inspection_id: uuid.UUID, user: AnyUser) -> Response:
+    with session() as db:
+        row = db.get(Inspection, inspection_id)
+    content = storage.thumbnail(row.image_sha256) if row else None
+    if content is None:
+        raise HTTPException(404, "This image is not stored any more.")
+    return Response(
+        content, media_type="image/webp", headers={"Cache-Control": "private, max-age=86400"}
+    )
+
+
 @router.get("/calibration/{category}")
 def calibration(category: str, user: AnyUser) -> list[float]:
     """Scores of the good parts that a new score is compared with."""

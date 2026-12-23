@@ -1,8 +1,12 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useDeferredValue, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { type Action, api, sentence, type Summary, when } from "../api";
-import { ActionTag, Empty, Loading, PageHead, Problem, RouteTag, statusText, Synthetic, Scroll } from "../ui";
+import { type Action, api, sentence, type Summary } from "../api";
+import { CaseRows } from "../app/CaseRows";
+import { useTitle } from "../app/title";
+import { Tabs } from "../ui/controls";
+import { ActionTag, Empty, Loading, PageHead, Problem, statusText, Synthetic } from "../ui/status";
+import { toast } from "../ui/toast";
 
 interface PastCase {
   case_number: string;
@@ -18,22 +22,43 @@ interface PastCase {
 
 const CATEGORIES = ["metal_nut", "screw"];
 const ACTIONS = ["accept", "rework", "reject", "escalate"];
+const FILTERS = ["q", "category", "status", "action"];
 
 export function Cases() {
   const [params, setParams] = useSearchParams();
   const history = params.get("view") === "history";
-  const set = (name: string, value: string) => {
-    const next = new URLSearchParams(params);
-    if (value) next.set(name, value);
-    else next.delete(name);
-    if (name !== "page") next.delete("page");
-    setParams(next, { replace: true });
+  useTitle(history ? "Past cases" : "Cases");
+  const set = (name: string, value: string) =>
+    setParams(
+      (old) => {
+        const next = new URLSearchParams(old);
+        if (value) next.set(name, value);
+        else next.delete(name);
+        if (name !== "page") next.delete("page");
+        return next;
+      },
+      { replace: name !== "page" },
+    );
+
+  // The text goes into the address a moment after typing, so a copied link keeps the search.
+  const q = params.get("q") ?? "";
+  const [text, setText] = useState(q);
+  useEffect(() => setText(q), [q]);
+  useEffect(() => {
+    if (text === q) return;
+    const timer = setTimeout(() => set("q", text), 250);
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  const filtered = FILTERS.some((f) => params.get(f));
+  const clear = () => {
+    const before = new URLSearchParams(params);
+    setParams(history ? { view: "history" } : {}, { replace: true });
+    toast("Filters cleared.", { undo: () => setParams(before, { replace: true }) });
   };
-  const [text, setText] = useState(params.get("q") ?? "");
-  const q = useDeferredValue(text);
-  const Select = ({ name, label, options }: { name: string; label: string; options: [string, string][] }) => (
-    <label className="block">
-      <span className="mb-1 block text-[13px] text-ink-2">{label}</span>
+  const select = (name: string, label: string, options: [string, string][]) => (
+    <label className="block min-w-0">
+      <span className="mb-1.5 block text-xs text-ink-2">{label}</span>
       <select className="field" value={params.get(name) ?? ""} onChange={(e) => set(name, e.target.value)}>
         <option value="">All</option>
         {options.map(([value, title]) => (
@@ -47,184 +72,135 @@ export function Cases() {
 
   return (
     <>
-      <PageHead title="Cases" />
-      <div className="mb-4 flex gap-1 border-b" role="group" aria-label="Which cases">
-        {[
-          ["", "Inspections"],
-          ["history", "Case history"],
-        ].map(([view, label]) => (
-          <button
-            key={label}
-            aria-pressed={history === (view === "history")}
-            onClick={() => {
-              setText("");
-              setParams(view ? { view } : {});
-            }}
-            className="border-b-2 border-transparent px-3 py-2 text-ink-2 aria-pressed:border-accent aria-pressed:font-semibold aria-pressed:text-ink"
-          >
-            {label}
+      <PageHead
+        title="Cases"
+        side={
+          <Link to="/inspect" className="btn btn-main">
+            Inspect a part
+          </Link>
+        }
+      />
+      <Tabs
+        label="Which cases"
+        panel="cases"
+        value={history ? "history" : "open"}
+        onChange={(id) => setParams(id === "history" ? { view: "history" } : {})}
+        items={[
+          { id: "open", label: "Inspections" },
+          { id: "history", label: "Past cases" },
+        ]}
+      />
+      <div role="tabpanel" id="cases" aria-labelledby={`cases-${history ? "history" : "open"}`}>
+        <div className="my-5 grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+          <label className="col-span-2 block md:col-span-1">
+            <span className="mb-1.5 block text-xs text-ink-2">Search</span>
+            <input
+              type="search"
+              className="field"
+              placeholder={history ? "Words in the summary or cause" : "Part number, defect, file name or reason"}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+            />
+          </label>
+          {select("category", "Part type", CATEGORIES.map((c) => [c, sentence(c)]))}
+          {!history &&
+            select("status", "Status", (["awaiting_review", "investigating", "reviewed", "failed"] as const).map((s) => [s, statusText(s)]))}
+          {select("action", "Decision", ACTIONS.map((a) => [a, sentence(a)]))}
+          <button type="button" className={`btn btn-bare ${filtered ? "" : "invisible max-md:hidden"}`} onClick={clear}>
+            Clear filters
           </button>
-        ))}
+        </div>
+        {history ? <History params={params} /> : <Inspections params={params} setPage={(p) => set("page", String(p))} />}
       </div>
-      <div className="mb-4 grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <label className="col-span-2 block md:col-span-1">
-          <span className="mb-1 block text-[13px] text-ink-2">Search</span>
-          <input
-            type="search"
-            className="field"
-            placeholder={history ? "Words in the summary or cause" : "Part number, defect, file name or reason"}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-          />
-        </label>
-        <Select name="category" label="Part type" options={CATEGORIES.map((c) => [c, sentence(c)])} />
-        {!history && (
-          <Select
-            name="status"
-            label="Status"
-            options={(["awaiting_review", "investigating", "reviewed", "failed"] as const).map((s) => [s, statusText(s)])}
-          />
-        )}
-        <Select name="action" label="Decision" options={ACTIONS.map((a) => [a, sentence(a)])} />
-      </div>
-      {history ? <History q={q} params={params} /> : <Inspections q={q} params={params} setPage={(p) => set("page", String(p))} />}
     </>
   );
 }
 
-function Inspections({ q, params, setPage }: { q: string; params: URLSearchParams; setPage: (page: number) => void }) {
+function Inspections({ params, setPage }: { params: URLSearchParams; setPage: (page: number) => void }) {
   const page = Number(params.get("page") ?? 1);
-  const search = new URLSearchParams({ q, page: String(page) });
-  for (const name of ["category", "status", "action"]) search.set(name, params.get(name) ?? "");
+  const search = new URLSearchParams({ page: String(page) });
+  for (const name of FILTERS) search.set(name, params.get(name) ?? "");
   const query = useQuery({
     queryKey: ["cases", search.toString()],
     queryFn: () => api<{ total: number; size: number; items: Summary[] }>(`/inspections?${search}`),
     placeholderData: keepPreviousData,
     refetchInterval: 10_000,
   });
-  if (query.isPending) return <Loading what="cases" />;
+  if (query.isPending) return <Loading what="cases" rows={8} />;
   if (query.isError) return <Problem error={query.error} retry={() => query.refetch()} />;
   const { items, total, size } = query.data;
   if (!total)
     return (
-      <div className="sheet">
-        <Empty>
-          No cases match.{" "}
-          <Link to="/" className="text-accent underline">
-            Inspect a part
-          </Link>{" "}
-          to open one.
-        </Empty>
-      </div>
+      <Empty title="No cases match">
+        Change or clear the filters, or{" "}
+        <Link to="/inspect" className="link">
+          inspect a part
+        </Link>{" "}
+        to open a new case.
+      </Empty>
     );
   const pages = Math.ceil(total / size);
   return (
     <>
-      <Scroll label="Cases" sheet>
-        <table className="grid-table">
-          <thead>
-            <tr>
-              <th>Part</th>
-              <th>Screening</th>
-              <th>Defect type</th>
-              <th className="text-right!">p-value</th>
-              <th>Status</th>
-              <th>Decision</th>
-              <th>Opened</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item.id} className="hover:bg-sunk">
-                <td>
-                  <Link to={`/cases/${item.id}`} className="num font-medium text-accent underline-offset-2 hover:underline">
-                    {item.part_number}
-                  </Link>
-                </td>
-                <td>
-                  <RouteTag route={item.route} />
-                </td>
-                <td>{item.defect_type ? sentence(item.defect_type) : <span className="text-ink-2">None</span>}</td>
-                <td className="num text-right">{item.p_value?.toFixed(3) ?? "None"}</td>
-                <td className="whitespace-nowrap">{statusText(item.status)}</td>
-                <td>{item.final_action ? <ActionTag action={item.final_action} /> : <span className="text-ink-2">Open</span>}</td>
-                <td className="whitespace-nowrap">{when(item.created_at)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Scroll>
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-ink-2">
-          {total} {total === 1 ? "case" : "cases"}
+      <CaseRows items={items} />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-ink-2" role="status">
+          <span className="num">{total}</span> {total === 1 ? "case" : "cases"}
         </span>
         {pages > 1 && (
-          <span className="flex items-center gap-2">
-            <button className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+          <nav aria-label="Pages" className="flex items-center gap-3">
+            <button type="button" className="btn" disabled={page <= 1} onClick={() => setPage(page - 1)}>
               Previous
             </button>
-            Page {page} of {pages}
-            <button className="btn" disabled={page >= pages} onClick={() => setPage(page + 1)}>
+            <span className="num">
+              {page} of {pages}
+            </span>
+            <button type="button" className="btn" disabled={page >= pages} onClick={() => setPage(page + 1)}>
               Next
             </button>
-          </span>
+          </nav>
         )}
       </div>
     </>
   );
 }
 
-function History({ q, params }: { q: string; params: URLSearchParams }) {
-  const search = new URLSearchParams({ q });
-  for (const name of ["category", "action"]) search.set(name, params.get(name) ?? "");
+function History({ params }: { params: URLSearchParams }) {
+  const search = new URLSearchParams();
+  for (const name of ["q", "category", "action"]) search.set(name, params.get(name) ?? "");
   const query = useQuery({
     queryKey: ["history", search.toString()],
     queryFn: () => api<PastCase[]>(`/past-cases?${search}`),
     placeholderData: keepPreviousData,
   });
-  if (query.isPending) return <Loading what="case history" />;
+  if (query.isPending) return <Loading what="past cases" rows={8} />;
   if (query.isError) return <Problem error={query.error} retry={() => query.refetch()} />;
   return (
     <>
-      <p className="mb-3 text-ink-2">
-        <Synthetic /> Every record here was generated for this demo. Real inspection history is not public.
+      <p className="mb-4 text-ink-2">
+        <Synthetic /> Every record here was written for this demo. The agent reads them to compare a new defect with older ones.
       </p>
-      <Scroll label="Past cases" sheet>
-        {query.data.length === 0 ? (
-          <Empty>No past cases match.</Empty>
-        ) : (
-          <table className="grid-table">
-            <thead>
-              <tr>
-                <th>Case</th>
-                <th>Part type</th>
-                <th>Defect type</th>
-                <th>What was found</th>
-                <th className="text-right!">Area, %</th>
-                <th>Action</th>
-                <th>Closed</th>
-              </tr>
-            </thead>
-            <tbody>
-              {query.data.map((c) => (
-                <tr key={c.case_number}>
-                  <td className="num whitespace-nowrap">{c.case_number}</td>
-                  <td className="whitespace-nowrap">{sentence(c.category)}</td>
-                  <td className="whitespace-nowrap">{sentence(c.defect_type)}</td>
-                  <td className="min-w-72">
-                    {c.summary} <span className="text-ink-2">Cause: {c.cause}</span>
-                  </td>
-                  <td className="num text-right">{c.area_percent.toFixed(2)}</td>
-                  <td>
-                    <ActionTag action={c.action} />
-                  </td>
-                  <td className="num whitespace-nowrap">{c.closed_on}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </Scroll>
+      {query.data.length === 0 ? (
+        <Empty title="No past cases match">Change or clear the filters.</Empty>
+      ) : (
+        <ul className="border-t border-rule-strong">
+          {query.data.map((c) => (
+            <li key={c.case_number} className="grid items-baseline gap-x-6 gap-y-1 border-b py-3 md:grid-cols-[80px_minmax(0,1fr)_170px_130px]">
+              <span className="code">{c.case_number}</span>
+              <span>
+                {c.summary} <span className="text-ink-2">Cause: {c.cause}</span>
+              </span>
+              <span className="text-ink-2">
+                {sentence(c.category)}, {sentence(c.defect_type).toLowerCase()}, <span className="num">{c.area_percent.toFixed(2)}%</span>
+              </span>
+              <span className="flex flex-wrap items-center gap-2 md:flex-col md:items-start">
+                <ActionTag action={c.action} />
+                <span className="num text-xs text-ink-2">{c.closed_on}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

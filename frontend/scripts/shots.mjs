@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();
 const state = `${out}/../session.json`;
-if (!existsSync(state) || process.env.FRESH) {
+if (wanted.some(([, p]) => !p.signedOut) && !existsSync(state) || process.env.FRESH) {
   const context = await browser.newContext();
   const reply = await context.request.post(`${base}/api/login`, {
     data: { username: "manager", password: process.env.AEROTRACE_DEMO_PASSWORD },
@@ -37,10 +37,20 @@ async function shoot(theme, width) {
     for (const [name, page] of list) {
       const tab = await context.newPage();
       tab.on("pageerror", (e) => console.log(name, "ERROR", e.message));
+      tab.on("console", (m) => m.type() === "error" && !/40[134]/.test(m.text()) && console.log(name, "CONSOLE", m.text().slice(0, 300)));
       const path = page.case ? `/cases/${await newest(page.case)}` : page.path;
       await tab.goto(base + path, { waitUntil: "networkidle" }).catch((e) => console.log(name, e.message));
       if (page.run) await tab.evaluate(page.run);
-      if (page.click) await tab.locator(page.click).first().click().catch((e) => console.log(name, e.message));
+      for (const click of [page.click ?? []].flat())
+        await tab.locator(click).first().click({ timeout: 2500 }).catch(() => console.log(name, width, "cannot click", click));
+      // Walk down the page once, so that images further down are loaded.
+      await tab.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        scrollTo(0, 0);
+      });
       await tab.waitForTimeout(page.wait ?? 250);
       const wide = await tab.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (wide > 0) console.log(`${name} ${width} scrolls sideways by ${wide}`);

@@ -1,9 +1,10 @@
-import { Scroll } from "./ui";
+import { More } from "./ui/controls";
+import { Scroll } from "./ui/status";
 import { type ReactNode, useState } from "react";
 
 export interface Series {
   name: string;
-  color: 1 | 2 | 3 | 4;
+  color: 1 | 2;
   points: [number, number][];
 }
 
@@ -17,11 +18,11 @@ const ticks = (max: number, count = 5) => {
   return Array.from({ length: Math.floor(max / step + 1e-6) + 1 }, (_, i) => i * step);
 };
 
-export const Legend = ({ items }: { items: { name: string; color: number }[] }) => (
-  <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+export const Legend = ({ items }: { items: { name: string; color: number | string }[] }) => (
+  <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
     {items.map((item) => (
       <li key={item.name} className="flex items-center gap-1.5">
-        <span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: `var(--c${item.color})` }} />
+        <span className="h-2.5 w-2.5 " style={{ background: typeof item.color === "string" ? `var(--${item.color})` : `var(--c${item.color})` }} />
         {item.name}
       </li>
     ))}
@@ -56,7 +57,7 @@ export function LineChart({
   const shared = at === null ? null : nearest(series.flatMap((s) => s.points), at)[0];
   return (
     <figure>
-      <figcaption className="mb-2 font-medium">{title}</figcaption>
+      <figcaption className="mb-3 text-ink-2">{title}</figcaption>
       {series.length > 1 && <Legend items={series} />}
       <div className="relative">
         <svg
@@ -114,29 +115,30 @@ export function LineChart({
                 stroke={`var(--c${s.color})`}
                 strokeWidth="2"
                 strokeLinejoin="round"
+                strokeDasharray={s.color === 2 ? "7 4" : undefined}
               />
               {(shared !== null || s.points.length < 9) &&
                 (shared !== null ? [nearest(s.points, shared)] : s.points).map(([a, b]) => (
-                  <circle key={a} cx={px(a)} cy={py(b)} r="4" fill={`var(--c${s.color})`} stroke="var(--sheet)" strokeWidth="2" />
+                  <circle key={a} cx={px(a)} cy={py(b)} r="4" fill={`var(--c${s.color})`} stroke="var(--page)" strokeWidth="2" />
                 ))}
             </g>
           ))}
         </svg>
         {shared !== null && (
-          <div className="sheet pointer-events-none absolute top-1 right-2 z-10 px-3 py-2 text-[13px]" role="status">
+          <div className="bg-sheet shadow-lift pointer-events-none absolute top-1 right-2 z-10 px-3 py-2 text-xs" role="status">
             <div className="text-ink-2">
               {x}: {format(shared)}
             </div>
             {series.map((s) => (
               <div key={s.name} className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-[2px]" style={{ background: `var(--c${s.color})` }} />
+                <span className="h-2.5 w-2.5 " style={{ background: `var(--c${s.color})` }} />
                 {s.name}: <span className="num">{format(nearest(s.points, shared)[1])}</span>
               </div>
             ))}
           </div>
         )}
       </div>
-      <p className="text-[13px] text-ink-2">Vertical axis: {y}</p>
+      <p className="text-xs text-ink-2">Vertical axis: {y}</p>
     </figure>
   );
 }
@@ -151,18 +153,18 @@ export function Bars({
 }: {
   title: string;
   rows: { name: string; values: (number | null)[]; note?: string }[];
-  series: { name: string; color: 1 | 2 | 3 | 4 }[];
+  series: { name: string; color: 1 | 2; tone?: "flag" }[];
   max: number;
   format: (value: number) => string;
 }) {
   return (
     <figure>
-      <figcaption className="mb-2 font-medium">{title}</figcaption>
+      <figcaption className="mb-3 text-ink-2">{title}</figcaption>
       {series.length > 1 && <Legend items={series} />}
       <ul className="space-y-2">
         {rows.map((row) => (
           <li key={row.name} className="grid grid-cols-[minmax(90px,34%)_1fr] items-center gap-3">
-            <span className="text-[13px] leading-tight">{row.name}</span>
+            <span className="text-xs leading-tight">{row.name}</span>
             <span className="space-y-0.5 border-l border-rule-strong">
               {row.values.map((value, i) => (
                 <span
@@ -171,10 +173,10 @@ export function Bars({
                   title={`${row.name}, ${series[i].name}: ${value === null ? "not measured" : format(value)}${row.note ? `. ${row.note}` : ""}`}
                 >
                   <span
-                    className="block h-3.5 rounded-r-[4px]"
-                    style={{ width: `${((value ?? 0) / max) * 78}%`, background: `var(--c${series[i].color})` }}
+                    className="block h-3"
+                    style={{ width: `${((value ?? 0) / max) * 78}%`, background: series[i].tone ? `var(--${series[i].tone})` : `var(--c${series[i].color})` }}
                   />
-                  <span className="num text-[13px]">{value === null ? "not measured" : format(value)}</span>
+                  <span className="num text-xs">{value === null ? "not measured" : format(value)}</span>
                 </span>
               ))}
             </span>
@@ -216,9 +218,6 @@ export function DataTable({ head, rows, open = false }: { head: string[]; rows: 
   return open ? (
     table
   ) : (
-    <details className="mt-2">
-      <summary className="text-[13px] text-accent">Show the numbers</summary>
-      {table}
-    </details>
+    <More title="Show the numbers">{table}</More>
   );
 }

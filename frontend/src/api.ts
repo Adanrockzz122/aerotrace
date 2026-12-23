@@ -132,9 +132,10 @@ export interface Inspection extends Summary {
     part_number: string;
     name: string;
     material: string;
-    limits: { defect_type: string; rule: string }[];
+    limits: { defect_type: string; rule: string; max_area_percent: number | null }[];
     synthetic: boolean;
   };
+  photo: boolean;
   overlays: boolean;
   suggested_action: Action | null;
   run: Run | null;
@@ -146,6 +147,25 @@ export interface Inspection extends Summary {
     reviewer: string;
     created_at: string;
   } | null;
+}
+
+export interface Outline {
+  width: number;
+  height: number;
+  paths: string[];
+}
+
+export interface PassageData {
+  document: string;
+  title: string;
+  edition: string;
+  url: string;
+  section: string;
+  page_start: number;
+  page_end: number;
+  text: string;
+  previous: string | null;
+  next: string | null;
 }
 
 export class ApiError extends Error {
@@ -162,7 +182,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`/api${path}`, init);
   } catch {
-    throw new ApiError("The server did not answer. Check that AeroTrace is running.", 0);
+    throw new ApiError("AeroTrace did not answer. Check your connection, then try again.", 0);
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);

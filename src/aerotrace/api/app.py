@@ -156,9 +156,10 @@ def create_app(run_worker: bool = True) -> FastAPI:
                 "public, max-age=31536000, immutable" if path.startswith("assets/") else "no-cache"
             )
             return FileResponse(file, headers={"Cache-Control": cache})
-        index = root / "index.html"
-        if index.exists():
-            return FileResponse(index, headers={"Cache-Control": "no-cache"})
+        # The homepage and the demo are finished pages. Every other address belongs to the app.
+        page = root / {"": "index.html", "demo": "demo.html"}.get(path, "app.html")
+        if page.exists():
+            return FileResponse(page, headers={"Cache-Control": "no-cache"})
         return PlainTextResponse("The frontend is not built. Run: npm run build", 503)
 
     return app
