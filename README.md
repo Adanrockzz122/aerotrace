@@ -87,21 +87,21 @@ flowchart LR
 
 ## Quick start
 
-Needs Docker, [uv](https://docs.astral.sh/uv/), Node 24, [Ollama](https://ollama.com) and about 10 GB
+Needs Docker, [uv](https://docs.astral.sh/uv/), Node 24, [Ollama](https://ollama.com) and about 15 GB
 of disk space. Building the vision model needs an NVIDIA GPU or patience.
 
 ```bash
 git clone https://github.com/Adanrockzz122/aerotrace && cd aerotrace
 cp .env.example .env              # then set AEROTRACE_DEMO_PASSWORD in it
 uv sync --group ml                # Python packages
-uv run aerotrace fetch            # public data and models, checked by hash
-uv run aerotrace build            # vision model
-uv run aerotrace corpus           # searchable documents
+uv run aerotrace fetch            # public data and models, checked by hash (7 min)
+uv run aerotrace build            # vision model (16 min)
+uv run aerotrace corpus           # searchable documents (11 min)
 ollama pull qwen3.5:4b            # local language model, 3.3 GB
 docker compose up --build         # http://localhost:8000
 ```
 
-Sign in as `inspector`, `manager` or `engineer` with the password from `.env`.
+The times are from one run on a laptop with an RTX 3050. Sign in as `inspector`, `manager` or `engineer` with the password from `.env`.
 
 | Task | Command |
 |---|---|

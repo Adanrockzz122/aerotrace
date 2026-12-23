@@ -9,11 +9,11 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 - [x] 2 Knowing when it is unsure
 - [x] 3 Retrieval
 - [x] 4 Agent and MCP
-- [ ] 5 Evaluation
+- [x] 5 Evaluation
 - [x] 6 Product and interface
-- [ ] 7 Reliability and security
-- [ ] 8 Demo and deployment
-- [ ] 9 Portfolio package
+- [x] 7 Reliability and security
+- [x] 8 Demo and deployment (container tested locally, nothing is online yet)
+- [x] 9 Portfolio package
 - [ ] Final check
 
 ## Decisions
@@ -21,14 +21,16 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 - Splits: fit / calib / support / val / test, written with hashes to `evals/manifests/mvtec_splits.csv`. The test split is protected by a ledger.
 - VisA is used only as an unrelated domain for the drift test, so only the first 402 MB of the archive is downloaded.
 
-- The detector, prompts and safety rules are frozen for the final evaluations. Vision release: `bdda8141fe0d`.
+- The detector, prompts and safety rules are frozen for the final evaluations. Vision release: `1a871c75e1c3` (called `bdda8141fe0d` in the reports, see the model card).
 
 ## Status
 - Final vision test: scored once on 23 December 2026. Nuts match the public library, screws are clearly worse than on validation. Reported as it is, see docs/LIMITS.md.
 - Interface: all browser tests pass on laptop, phone and dark mode, and every page was looked at.
 
-## Next step, in this order
-Run heavy jobs one at a time: the laptop loses charge under full load even when plugged in.
-1. `uv run aerotrace eval-agent` (several hours, saves every 10 cases and reuses saved replies).
-2. Write `evals/configs/gate.json` from the result, commit `tests/test_reports.py`, add the gate step to CI.
-3. `samples --record`, `load-test`, container test, `tables`, resume notes, final check.
+- Agent evaluation: 86 cases, four systems, three runs each. The full agent is right in all of them, and so are the rules in code without a model. See docs/EVALUATION.md.
+- Container: browser tests pass in live and recorded mode. Problems found there and fixed: too much memory, recordings that were not found on Linux, sign-out that ended on an error page.
+
+## Next step
+1. Decide on hosting and follow docs/DEPLOY.md.
+2. Review the agent cases (`evals/cases/agent_v1.jsonl`) by hand and set `human_reviewed`.
+3. Collect photos from a second source for calibration, then improve the screw detector.
