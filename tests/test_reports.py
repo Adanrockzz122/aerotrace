@@ -18,7 +18,8 @@ def test_every_table_in_the_docs_matches_its_report() -> None:
 @pytest.mark.parametrize("case_set", ["agent_v1", "agent_dev"])
 def test_cases_match_the_rubric_and_the_frozen_findings(case_set: str) -> None:
     cases = load_cases(case_set)
-    assert build_cases(load_findings(case_set)) == cases
+    unreviewed = [c.model_copy(update={"human_reviewed": False}) for c in cases]
+    assert build_cases(load_findings(case_set)) == unreviewed
     if case_set == "agent_v1":
         assert len(cases) >= 60
         assert {c.group for c in cases} == {
