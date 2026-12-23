@@ -3,10 +3,12 @@
 **An inspection assistant for metal parts. It marks unusual areas, asks a person when a case is not clear,
 and backs its claims with sources. A person makes every decision.**
 
+**[Open the live site](https://aerotrace-inspect.pages.dev) · [Watch an inspection](https://aerotrace-inspect.pages.dev/demo)** (no login)
+
 ![Dragging the line over a part photo, then watching a recorded inspection, opening a source and deciding](docs/images/demo.gif)
 
-The homepage and a demo without login are part of the project. They replay real recorded runs in the
-browser. Start them with `cd frontend && npm ci && npm run build:site && node scripts/serve-site.mjs`.
+The live site replays real recorded runs in the browser. The full app, with your own photos and a live
+language model, runs on your computer: see the [quick start](#quick-start).
 
 Inspectors have to spot rare defects, look up what is allowed, and write down why they decided. A
 model that only says "defective, 97%" does not help with that. AeroTrace marks what looks unusual,
@@ -114,6 +116,7 @@ docker compose up --build         # http://localhost:8000
 | Vision results | `uv run aerotrace eval-vision val` |
 | Agent results | `uv run aerotrace eval-agent` |
 | Public pages as a static site | `npm run build:site` in `frontend/` |
+| Put them online | `npm run deploy` in `frontend/`, see [DEPLOY.md](docs/DEPLOY.md) |
 | Browser tests | `npx playwright test` in `frontend/` (needs the running app) |
 | CI gate | `uv run aerotrace gate` |
 | Everything else | `uv run aerotrace --help` |

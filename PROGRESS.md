@@ -12,10 +12,11 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 - [x] 5 Evaluation
 - [x] 6 Product and interface
 - [x] 7 Reliability and security
-- [x] 8 Demo and deployment (container tested locally, nothing is online yet)
+- [x] 8 Demo and deployment (static homepage and demo online, full app runs locally)
 - [x] 9 Portfolio package
-- [x] Interface redesign on the branch `design-polish`: audit, design system, homepage, demo, app pages, three review rounds,
-  static build. See docs/design/. Not merged, not deployed.
+- [x] Interface redesign: audit, design system, homepage, demo, app pages, three review rounds,
+  static build. See docs/design/. Merged.
+- [x] Online: https://aerotrace-inspect.pages.dev (Cloudflare Pages, free plan). Repository public.
 
 ## Decisions
 - ADR 1: modular monolith, PostgreSQL for everything stateful, ONNX Runtime for serving.
@@ -27,13 +28,15 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 ## Status
 - Final vision test: scored once on 23 December 2026. Nuts match the public library, screws are clearly worse than on validation. Reported as it is, see docs/LIMITS.md.
 - Interface: all browser tests pass on laptop, phone and dark mode, and every page was looked at.
+- Live site, 23 December 2026: 17 of 17 public tests pass in Chromium, Firefox and WebKit. Lighthouse on a simulated phone,
+  three runs each: homepage performance 95 to 96, demo 95 to 96, accessibility 100, best practices 96, SEO 100. Main photo after
+  2.7 s (homepage) and 2.8 s (demo).
 
 - Agent evaluation: 86 cases, four systems, three runs each. The full agent is right in all of them, and so are the rules in code without a model. See docs/EVALUATION.md.
 - Container: browser tests pass in live and recorded mode. Problems found there and fixed: too much memory, recordings that were not found on Linux, sign-out that ended on an error page.
 
 ## Next step
-1. Look at `design-polish`, then merge it.
-2. Make the repository public (the homepage links to its files) and put the static site online: docs/DEPLOY.md, option S.
-3. Try the pages on a real phone, in Safari and Firefox, and with a screen reader.
-4. Review the agent cases (`evals/cases/agent_v1.jsonl`) by hand and set `human_reviewed`.
-5. Collect photos from a second source for calibration, then improve the screw detector.
+1. Try the live pages on a real phone and with a screen reader.
+2. Bring the main photo below 2.5 s on a simulated slow phone (2.7 s now).
+3. Review the agent cases (`evals/cases/agent_v1.jsonl`) by hand and set `human_reviewed`.
+4. Collect photos from a second source for calibration, then improve the screw detector.

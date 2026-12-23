@@ -27,31 +27,59 @@ models need.
 
 ## Option S: the homepage and demo as a static site
 
-The build contains the homepage, `/demo` and a 404 page. It makes no request to any server except for its own files.
-A test checks this.
+**Online at https://aerotrace-inspect.pages.dev** since 23 December 2026, on the free plan of Cloudflare Pages.
+It holds the homepage, `/demo` and a 404 page, and makes no request to any server except for its own files. A test
+checks this.
+
+**Why Pages:** Cloudflare recommends Workers for new projects. Pages is just as free, and its address does not
+contain the name of the Cloudflare account.
+
+### Redeploy
 
 ```bash
 cd frontend
-npm ci
-SITE_URL=https://YOUR_PROJECT.pages.dev npm run build:site   # writes dist-site/
-node scripts/serve-site.mjs                                  # look at it: http://127.0.0.1:4173
+npm run deploy
 ```
 
-`SITE_URL` is needed because social previews must have a complete image address. In PowerShell, write
-`$env:SITE_URL="https://YOUR_PROJECT.pages.dev"; npm run build:site`.
+This builds `dist-site/` and uploads it. The address comes from `homepage` in `frontend/package.json` and is used for
+the social preview, the canonical links and the sitemap. The project name is in `frontend/wrangler.jsonc`. The first
+time on a new computer, run `npm ci` and then sign in with only the rights that are needed:
 
-Upload it by hand, without giving Cloudflare access to the repository:
+```bash
+npx wrangler@4.177.0 login --scopes account:read user:read workers_scripts:write pages:write
+```
 
-1. Create a free Cloudflare account.
-2. Open **Workers & Pages**, create a Pages project with **Direct Upload**, and choose the project name.
-3. Drop the folder `frontend/dist-site` on the page and deploy.
-4. Open `https://YOUR_PROJECT.pages.dev` and `/demo`, on a phone too.
+Look at the site before uploading it: `npm run build:site && node scripts/serve-site.mjs`, then open
+http://127.0.0.1:4173.
 
-The security headers are in `dist-site/_headers`, which Cloudflare reads by itself.
+### Check the live site
 
-**The code link** on the page only works for visitors once the GitHub repository is public.
+```bash
+AEROTRACE_URL=https://aerotrace-inspect.pages.dev npx playwright test e2e/public.spec.ts
+```
 
-**Undo:** delete the project in its settings.
+Add `PW_BROWSER=firefox` or `PW_BROWSER=webkit` in front for the other engines
+(`npx playwright install firefox webkit` once).
+
+### Roll back
+
+Every deployment is kept. The quickest way is the dashboard: **Workers & Pages**, `aerotrace-inspect`, **Deployments**,
+the menu of an older one, **Rollback to this deployment**. From the command line, build an older commit again:
+
+```bash
+npx wrangler@4.177.0 pages deployment list --project-name aerotrace-inspect   # shows the commit of each deployment
+git switch --detach OLD_COMMIT && npm ci && npm run deploy
+git switch main && npm ci
+```
+
+This works for commits from 23 December 2026 on, when `npm run deploy` was added.
+
+**Take it offline:** `npx wrangler@4.177.0 pages project delete aerotrace-inspect`.
+
+**Headers:** security and caching rules are written to `dist-site/_headers` by `frontend/scripts/prerender.mjs`.
+
+**First setup only:** new projects are sent to Workers unless `--force` is given:
+`npx wrangler@4.177.0 pages project create NAME --production-branch main --force`.
 
 ## Try the production build first
 
