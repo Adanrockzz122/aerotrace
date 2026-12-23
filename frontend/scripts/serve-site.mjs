@@ -9,7 +9,7 @@ const root = "dist-site";
 const port = Number(process.argv[2] ?? 4173);
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".webp": "image/webp",
-  ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain", ".webmanifest": "application/manifest+json",
+  ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".webmanifest": "application/manifest+json",
 };
 const rules = readFileSync(join(root, "_headers"), "utf8").trim().split(/\n\n/).map((block) => {
   const [path, ...lines] = block.split("\n");
@@ -25,7 +25,7 @@ createServer((request, response) => {
   const type = TYPES[extname(file)] ?? "application/octet-stream";
   let body = readFileSync(file);
   const headers = { "Content-Type": type, "Cache-Control": "public, max-age=0, must-revalidate" };
-  for (const [start, list] of rules) if (path.startsWith(start)) for (const [name, value] of list) headers[name] = value;
+  for (const [start, list] of rules) if (path.startsWith(start.replace("*", ""))) for (const [name, value] of list) headers[name] = value;
   if (/text|manifest|svg/.test(type) && /\bbr\b/.test(request.headers["accept-encoding"] ?? "")) {
     const key = file + statSync(file).mtimeMs;
     if (!cache.has(key)) cache.set(key, brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 5 } }));

@@ -6,7 +6,7 @@ import { OutlineLayer, PartPhoto } from "../case/Photo";
 import { ClaimSources, reportGroups } from "../case/Sources";
 import { Icon } from "../ui/icons";
 import { ActionTag, Synthetic, Tag } from "../ui/status";
-import { photo, REPO } from "./data";
+import { photo, REPO, SETUP, STATIC } from "./data";
 import { SiteFooter, SiteHeader } from "./Frame";
 import { Architecture } from "./Parts";
 import { Results } from "./Results";
@@ -178,6 +178,21 @@ export function Home() {
             All known limits <Icon name="out" className="size-3.5" />
           </a>
         </Section>
+        {STATIC && (
+          <Section
+            id="run"
+            title="Run the full app yourself"
+            lead="This site only replays recordings. It has no server, no sign-in and no upload."
+          >
+            <p className="max-w-[64ch] text-base">
+              The full app checks your own photos, runs the language model live and keeps the audit log. It runs on your own computer, with
+              Docker, Python, Node and Ollama, and needs about 15 GB of disk space.
+            </p>
+            <a href={SETUP} className="btn mt-5" target="_blank" rel="noreferrer">
+              Read the setup steps <Icon name="out" />
+            </a>
+          </Section>
+        )}
       </main>
       <SiteFooter />
     </>

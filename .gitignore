@@ -19,3 +19,4 @@ frontend/playwright-report/
 *.log
 /test-results/
 /test-results-public/
+.wrangler/

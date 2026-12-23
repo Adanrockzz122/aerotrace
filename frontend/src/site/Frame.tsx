@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, Mark } from "../ui/icons";
 import { SAFETY } from "../ui/status";
 import { ThemeSwitch } from "../ui/theme";
-import { STATIC } from "./data";
+import { SETUP, STATIC } from "./data";
 
 export function SiteHeader({ page }: { page: "home" | "demo" | "other" }) {
   const links = [
@@ -33,11 +33,9 @@ export function SiteHeader({ page }: { page: "home" | "demo" | "other" }) {
           ))}
         </nav>
         <ThemeSwitch />
-        {!STATIC && (
-          <a href="/inspect" className="btn ml-2 max-sm:hidden">
-            Open the app
-          </a>
-        )}
+        <a href={STATIC ? "/#run" : "/inspect"} className="btn ml-2 max-sm:hidden">
+          {STATIC ? "Run the full app" : "Open the app"}
+        </a>
       </div>
     </header>
   );
@@ -62,7 +60,9 @@ export const SiteFooter = () => (
           <Out href="https://www.linkedin.com/in/mohammedadan-ai">LinkedIn</Out>
           <Out href="https://adan-portfolio.pages.dev">Portfolio</Out>
         </p>
-        {!STATIC && (
+        {STATIC ? (
+          <Out href={SETUP}>Set up the full app on your computer</Out>
+        ) : (
           <a href="/inspect" className="link inline-flex min-h-11 items-center">
             Open the app (needs an account)
           </a>

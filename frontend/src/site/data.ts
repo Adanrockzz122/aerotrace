@@ -36,5 +36,7 @@ export const photo = (slug: string) => ({
   heat: `/cases/${slug}-heat.webp`,
 });
 export const REPO = "https://github.com/Adanrockzz122/aerotrace";
+/** How to run the full app, in the README. */
+export const SETUP = `${REPO}#quick-start`;
 /** The static site has no server, so it leaves out every link into the app. */
 export const STATIC = import.meta.env.MODE === "static";

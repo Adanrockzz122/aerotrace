@@ -36,6 +36,23 @@ for (const theme of ["light", "dark"] as const)
       expect(calls).toEqual([]);
     });
 
+test("every link on the public pages leads somewhere", async ({ page }) => {
+  const seen = new Set<string>();
+  for (const path of ["/", "/demo"]) {
+    await page.goto(path);
+    for (const href of await page.locator("a[href]").evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href))) seen.add(href);
+  }
+  const { origin } = new URL(page.url());
+  for (const href of seen) {
+    if (!href.startsWith(origin)) continue;
+    expect((await page.request.get(href)).status(), href).toBe(200);
+    const { pathname, hash } = new URL(href);
+    if (!hash || hash === "#main") continue;
+    await page.goto(pathname);
+    await expect(page.locator(hash), href).toHaveCount(1);
+  }
+});
+
 test("the homepage is readable without scripts", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
