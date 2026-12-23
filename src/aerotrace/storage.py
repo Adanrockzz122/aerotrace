@@ -1,4 +1,4 @@
-"""Image files on disk, named by their content hash."""
+"""Image files on disk, named by the hash of their pixels."""
 
 import hashlib
 import re
@@ -33,6 +33,11 @@ def _path(sha256: str, kind: str) -> Path:
     return _folder() / f"{sha256}.{kind}.png"
 
 
+def pixel_hash(pixels: ByteArray) -> str:
+    """The same picture gives the same hash on every system. PNG files do not: compression differs."""
+    return hashlib.sha256(f"{pixels.shape}".encode() + pixels.tobytes()).hexdigest()
+
+
 def save_upload(content: bytes) -> str:
     """Check, decode and re-encode an upload. Re-encoding drops metadata and hidden payloads."""
     try:
@@ -45,13 +50,10 @@ def save_upload(content: bytes) -> str:
         raise
     except Exception as error:
         raise BadImage("The file could not be read as a PNG, JPEG, WebP or BMP image.") from error
-    buffer = BytesIO()
-    Image.fromarray(pixels).save(buffer, "PNG", compress_level=3)
-    data = buffer.getvalue()
-    sha256 = hashlib.sha256(data).hexdigest()
+    sha256 = pixel_hash(pixels)
     target = _path(sha256, "image")
     if not target.exists():
-        target.write_bytes(data)
+        Image.fromarray(pixels).save(target, "PNG", compress_level=3)
     return sha256
 
 

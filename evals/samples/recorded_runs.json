@@ -1,6 +1,6 @@
 [
  {
-  "image_sha256": "ea5d22fda1c4a6b0e94eec3510e228eb09f5df4eddea4e5e7d8c9a4b4b2be28f",
+  "image_sha256": "7abb857f6b3be2211206ba2111aa9d1d25bd0b420f508afc7c0bf7d1a925e5ce",
   "part_number": "MN-1042",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T05:59:34.632372+00:00",
@@ -603,7 +603,7 @@
   ]
  },
  {
-  "image_sha256": "f5de36a170ab4d25e703df512351a71c958dfe1b741df2879d0d363d96cdd85f",
+  "image_sha256": "f259e309012505350952b11deb35250e6a2614ea2fcd12740abc200a0d5aae87",
   "part_number": "MN-1042",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:00:23.841488+00:00",
@@ -1331,7 +1331,7 @@
   ]
  },
  {
-  "image_sha256": "3f43509008cbba0d8b1715f71c86be0e710b5c30e1f5a70423c60d287ea32555",
+  "image_sha256": "ae0b10b9b512f4cadee813d235c18e842b47ecb74f8382ed4460f7b82e55aacd",
   "part_number": "MN-2210",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:01:12.629639+00:00",
@@ -1992,7 +1992,7 @@
   ]
  },
  {
-  "image_sha256": "ab029a1c827ff705adad3b3107f659110c85148f39e5024004647c3dc3ff7951",
+  "image_sha256": "b8059573883ed83765e47a1b4a97dfcfde6abf52edb63ab53b822498e5907070",
   "part_number": "MN-3300",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:01:58.839515+00:00",
@@ -2545,7 +2545,7 @@
   ]
  },
  {
-  "image_sha256": "d1b7dd798734a81c0d4366af89efb498618551ca6c68d16e38feeab7e1b1e700",
+  "image_sha256": "e9adb1ad3dcdc0f26f24bfb961cd60b2a3de1fbb9c3098e911eb0f417ed19d22",
   "part_number": "MN-4105",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:02:31.558699+00:00",
@@ -3135,7 +3135,7 @@
   ]
  },
  {
-  "image_sha256": "7bb239a5be380d9667ff41b8ff32895d70ad600087279388c0707edad6466a89",
+  "image_sha256": "4a5b84ae6c5ff40d98af012ffbdf148c51c7bab8a582eac017827ee70fc175b7",
   "part_number": "SC-0417",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:03:35.165425+00:00",
@@ -3750,7 +3750,7 @@
   ]
  },
  {
-  "image_sha256": "2910405d279f033b622a67eb2a413380a35acd4a4b5995990a39b097152de4be",
+  "image_sha256": "aed0a93881d67e280ec8392ff46a35cacf956260779bd3335806b7a2f41a4347",
   "part_number": "SC-0718",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:04:09.282252+00:00",
@@ -4309,7 +4309,7 @@
   ]
  },
  {
-  "image_sha256": "b82123d5a210a22caa2eaeedbe0e547a6dab4473a45fc0bd63a19e8ffc5f92db",
+  "image_sha256": "34cdc41b4960ba654b47a81a5a2896d4742ed71bb5a030f653e06b6bfbda6282",
   "part_number": "SC-0522",
   "vision_model_version": "bdda8141fe0d",
   "recorded_at": "2026-12-23T06:05:06.495887+00:00",
