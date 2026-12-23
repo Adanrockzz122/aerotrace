@@ -2,6 +2,21 @@
 
 AeroTrace is a portfolio project. It is **not** a certified inspection or airworthiness tool.
 
+## The ten biggest weaknesses
+
+Most serious first. Details follow below.
+
+1. **Defects are missed on screws.** 17 of 59 defective test screws passed as good.
+2. **The false-alarm target failed on screws:** 20% instead of 5%, because good photos from a second source were not in the calibration.
+3. **The agent's perfect score is partly circular.** Test answers and safety rules share the same logic, and code without a model scores the same.
+4. **No inspector has checked anything:** rules, cases, expected answers and claim labels are all drafted for the demo.
+5. **Very little data:** two part types, one dataset, 47 and 81 good test photos.
+6. **The defect type is wrong or unknown for about half of the flagged parts**, and the type decides which rule applies.
+7. **The drafts are not fully reliable.** The judge doubted 18% of the final claims, and the judge itself makes mistakes.
+8. **Few attacks were tried:** 12 cases built from six texts. A determined attacker would try more.
+9. **It is slow:** about 21 s per case with a GPU, and about 15 s per photo on one CPU without the language model.
+10. **It is built for one site:** no single sign-on, customer separation, session cancelling or backups.
+
 ## Evidence
 
 - **Two part types, few photos.** 335 metal nut and 480 screw photos from one public dataset with constant light and position. Nothing here says how it works on a real production line.
