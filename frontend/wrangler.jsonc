@@ -1,12 +1,6 @@
-// The public homepage and demo: files only, no code, so nothing can be billed or attacked.
+// The public homepage and demo: files only, no server code.
 {
-  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
-  "name": "aerotrace",
+  "name": "aerotrace-inspect",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "preview_urls": false,
-  "assets": {
-    "directory": "./dist-site",
-    "not_found_handling": "404-page"
-  }
+  "pages_build_output_dir": "./dist-site"
 }
