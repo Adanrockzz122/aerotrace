@@ -13,7 +13,13 @@ from typing import Any
 from aerotrace.config import ROOT, get_settings
 from aerotrace.vision.types import CATEGORIES
 
-FILES = ("README.md", "docs/MODEL_CARD.md", "docs/EVALUATION.md", "docs/LIMITS.md")
+FILES = (
+    "README.md",
+    "docs/PORTFOLIO.md",
+    "docs/MODEL_CARD.md",
+    "docs/EVALUATION.md",
+    "docs/LIMITS.md",
+)
 
 
 def _report(name: str) -> Any:
@@ -181,6 +187,41 @@ def verifier() -> str:
     )  # fmt: skip
 
 
+def portfolio() -> str:
+    """The few results a short project summary needs, the weak ones included."""
+    tests, checks = _report("vision_test.json")["categories"], _report("agent_eval.json")
+    ours, library = "AeroTrace PatchCore (DINOv2-S)", "anomalib PatchCore (WideResNet-50)"
+    rows: list[list[Any]] = []
+    for category, meaning in (
+        ("metal_nut", "Strong: level with a well-known public library on this small test"),
+        ("screw", "**Weak:** clearly behind the public library"),
+    ):
+        m = tests[category]["methods"]
+        photos = f"{m[ours]['good_images']} good and {m[ours]['defective_images']} defective photos"
+        score = f"{m[ours]['image_auroc']:.3f}, public library {m[library]['image_auroc']:.3f}"
+        rows.append([f"Finding defects, {_name(category)}, AUROC, {photos}", score, meaning])
+    for category, meaning in (
+        ("metal_nut", "The target held"),
+        ("screw", "**Weak:** the target failed and many defects passed as good"),
+    ):
+        r = next(c for c in tests[category]["conformal"] if c["target_false_alarm_rate"] == 0.05)
+        value = f"{r['false_alarms']} false alarms, {r['missed_defects']} defects missed"
+        rows.append([f"At a 5% false-alarm target, {_name(category)}", value, meaning])
+    mean = {name: s["mean"] for name, s in checks["systems"].items()}
+    correct = {name: _pct(m["action_correct"]) for name, m in mean.items()}
+    full = mean["agent_verifier"]
+    rows += [
+        [f"Correct next step, language model agent alone, {checks['cases']} cases, {checks['runs_per_case']} runs each",
+         correct["agent"], "The model alone is not safe enough"],
+        ["Correct next step, agent with the checks in code", correct["agent_verifier"],
+         f"The checks earn this, not the model: rules with no model also reach {correct['rules_only']}"],
+        ["Claims the automatic judge found unsupported, final drafts", _pct(full["unsupported_claims"]),
+         "**Weak:** a person still has to read the draft"],
+        ["Median time per case", f"{full['latency_s_p50']:.0f} s", "On a laptop with a 6 GB graphics card"],
+    ]  # fmt: skip
+    return _table(["What was measured", "Result", "What it means"], rows)
+
+
 TABLES: dict[str, Callable[[], str]] = {
     f.__name__: f
     for f in (
@@ -194,6 +235,7 @@ TABLES: dict[str, Callable[[], str]] = {
         quality_gate,
         load,
         verifier,
+        portfolio,
     )
 }
 
