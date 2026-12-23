@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
+import { QueryCache, QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router";
@@ -51,8 +51,8 @@ function Shell({ user }: { user: User }) {
 
   const signOut = async () => {
     await post("/logout", {});
-    client.clear();
     client.setQueryData(["me"], null);
+    client.removeQueries({ predicate: (query) => query.queryKey[0] !== "me" });
     navigate("/");
   };
 
@@ -164,7 +164,13 @@ function App() {
   return <Shell user={me.data} />;
 }
 
-const client = new QueryClient({
+const client: QueryClient = new QueryClient({
+  // An expired session leads to the sign-in page, whichever request notices it first.
+  queryCache: new QueryCache({
+    onError: (error) => {
+      if (error instanceof ApiError && error.status === 401) client.setQueryData(["me"], null);
+    },
+  }),
   defaultOptions: {
     queries: {
       retry: (count, error) => count < 2 && !(error instanceof ApiError && error.status in { 401: 1, 403: 1, 404: 1 }),

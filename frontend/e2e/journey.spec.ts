@@ -47,10 +47,18 @@ test("a file that is not an image is refused with a clear message", async ({ pag
   await expect(page.getByRole("alert")).toContainText("could not be read");
 });
 
+test("an expired session leads back to the sign-in page", async ({ page }) => {
+  await signIn(page, "inspector");
+  await page.context().clearCookies();
+  await page.getByRole("link", { name: "Cases" }).click();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+});
+
 test("roles, keyboard navigation and the audit trail", async ({ page }) => {
   await signIn(page, "inspector");
   await expect(page.getByRole("link", { name: "Audit" })).toHaveCount(0);
   await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
   await signIn(page, "manager");
   await page.keyboard.press("g");
   await page.keyboard.press("a");
