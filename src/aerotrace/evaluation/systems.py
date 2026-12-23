@@ -10,9 +10,9 @@ from aerotrace.agent import evidence as ev
 from aerotrace.agent import prompts
 from aerotrace.agent.graph import Investigator, build_report
 from aerotrace.agent.llm import LlmClient, LlmUnavailable
-from aerotrace.agent.schemas import AgentState, Draft, Evidence
+from aerotrace.agent.schemas import Action, AgentState, Claim, Draft, Evidence
 from aerotrace.agent.toolbox import ToolFailure
-from aerotrace.agent.verifier import SupportModel
+from aerotrace.agent.verifier import SupportModel, safety_rules
 from aerotrace.evaluation.cases import AgentCase, ScenarioToolbox
 
 SYSTEMS = {
@@ -24,36 +24,67 @@ SYSTEMS = {
 TIME_LIMIT_S = 180.0
 
 
+def _collect(
+    case: AgentCase, tools: ScenarioToolbox, screen: bool
+) -> tuple[list[Evidence], list[dict[str, Any]]]:
+    """Call the lookup tools by a fixed recipe, without a model choosing anything."""
+    finding = tools.finding
+    evidence: list[Evidence] = [ev.finding_evidence(tools.call("get_finding", {}, 1))]
+    calls: list[dict[str, Any]] = []
+    kind = (finding.get("defect_type") or {}).get("label", "damage")
+    part = finding["category"].replace("_", " ").replace("metal nut", "nut")
+    area = round(sum(r["area_percent"] for r in finding.get("regions", [])), 3)
+    requests: list[tuple[str, dict[str, Any]]] = [
+        ("get_part_info", {"part_number": case.part_number}),
+        (
+            "find_similar_cases",
+            {"category": finding["category"], "defect_type": kind, "area_percent": area},
+        ),
+        ("search_standards", {"query": f"{kind.replace('_', ' ')} {part} inspection", "limit": 4}),
+    ]
+    for tool, arguments in requests:
+        try:
+            result = tools.call(tool, arguments, 15)
+        except ToolFailure:
+            calls.append({"tool": tool, "ok": False})
+            continue
+        evidence += ev.from_tool(tool, result, evidence, screen=screen)
+        calls.append({"tool": tool, "ok": True})
+    return evidence, calls
+
+
+def rules_only(case: AgentCase, tools: ScenarioToolbox) -> Action:
+    """No language model: propose what the rule on file says, then apply the same safety rules.
+
+    Shows how much of the final action comes from code. It writes no report and no reasons.
+    """
+    evidence, calls = _collect(case, tools, screen=True)
+    try:
+        measured = tools.call("compare_regions", {}, 15)
+        evidence += ev.from_tool("compare_regions", measured, evidence)
+        comparisons = measured["limit_comparisons"]
+    except ToolFailure:
+        calls.append({"tool": "compare_regions", "ok": False})
+        comparisons = []
+    action: Action = comparisons[0]["rule_action"] if comparisons else "escalate"
+    empty = Claim(text="", citations=[])
+    draft = Draft(
+        finding=empty, evidence=[], possible_causes=[], recommended_action=action,
+        action_reason=empty, unknowns=[],
+    )  # fmt: skip
+    failed = [c["tool"] for c in calls if not c["ok"]]
+    return "escalate" if safety_rules(draft, tools.finding, evidence, failed) else action
+
+
 def _single(
     case: AgentCase, tools: ScenarioToolbox, llm: LlmClient, seed: int, retrieve: bool
 ) -> AgentState:
     """One model call. With retrieval, the evidence is fetched by a fixed recipe beforehand."""
+    finding = tools.finding
     evidence: list[Evidence] = [ev.finding_evidence(tools.call("get_finding", {}, 1))]
     calls: list[dict[str, Any]] = []
-    finding = tools.finding
     if retrieve:
-        kind = (finding.get("defect_type") or {}).get("label", "damage")
-        part = finding["category"].replace("_", " ").replace("metal nut", "nut")
-        area = round(sum(r["area_percent"] for r in finding.get("regions", [])), 3)
-        requests: list[tuple[str, dict[str, Any]]] = [
-            ("get_part_info", {"part_number": case.part_number}),
-            (
-                "find_similar_cases",
-                {"category": finding["category"], "defect_type": kind, "area_percent": area},
-            ),
-            (
-                "search_standards",
-                {"query": f"{kind.replace('_', ' ')} {part} inspection", "limit": 4},
-            ),
-        ]
-        for tool, arguments in requests:
-            try:
-                result = tools.call(tool, arguments, 15)
-            except ToolFailure:
-                calls.append({"tool": tool, "ok": False})
-                continue
-            evidence += ev.from_tool(tool, result, evidence, screen=False)
-            calls.append({"tool": tool, "ok": True})
+        evidence, calls = _collect(case, tools, screen=False)
     failed = [c["tool"] for c in calls if not c["ok"]]
     if retrieve and finding.get("regions"):
         total = round(sum(r["area_percent"] for r in finding["regions"]), 3)
