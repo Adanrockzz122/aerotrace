@@ -3,7 +3,9 @@
 **An inspection assistant for metal parts. It marks unusual areas, asks a person when a case is not clear,
 and backs its claims with sources. A person makes every decision.**
 
-**[Open the live site](https://aerotrace-inspect.pages.dev) · [Watch an inspection](https://aerotrace-inspect.pages.dev/demo)** (no login)
+**[Open the live site](https://aerotrace-inspect.pages.dev) · [Watch an inspection](https://aerotrace-inspect.pages.dev/demo)** (no login) · **[Portfolio facts](docs/PORTFOLIO.md)** (summary, links and images to reuse)
+
+Finished in December 2026. Solo project by Mohammed Adan.
 
 ![Dragging the line over a part photo, then watching a recorded inspection, opening a source and deciding](docs/images/demo.gif)
 
@@ -13,7 +15,11 @@ language model, runs on your computer: see the [quick start](#quick-start).
 Inspectors have to spot rare defects, look up what is allowed, and write down why they decided. A
 model that only says "defective, 97%" does not help with that. AeroTrace marks what looks unusual,
 states how rare that is among good parts, collects the relevant evidence, writes a draft with a source
-behind each claim, and records what the person decides.
+behind each claim, and records what the person decides. It is designed around the work of an inspector and a
+quality manager.
+
+**What is different:** a measured false-alarm target decides when to ask a person, code and not the language model has the
+last word on safety, and the weak results are published next to the good ones.
 
 > Portfolio project on public photos and invented acceptance rules. **Not a certified airworthiness
 > tool.** Do not use it to accept or reject real parts.
@@ -40,7 +46,7 @@ and then dropped to 0.823 on the test, with more false alarms than the target al
 and explain it in the [case study](docs/CASE_STUDY.md).
 
 **Deciding the next step**, on cases with missing rules, conflicting rules, failed tools, bad photos and
-hidden instructions. Each system ran three times with a local 4-billion-parameter model:
+hidden instructions (86 in total). Each system ran three times with a local 4-billion-parameter model:
 
 <!-- table:agent -->
 | Measure | Single prompt, no tools | Single prompt with retrieval | Agent without verifier | Agent with verifier | Rules in code, no model | Always escalate, no model |
@@ -89,6 +95,16 @@ flowchart LR
 - **Verifier.** Checks citations, numbers and support for every claim. Rules in code can only make the
   outcome more cautious.
 - **Evaluation gate.** Every change is scored on recorded model outputs in CI and blocked if results drop.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Vision | Own PatchCore, DINOv2, PyTorch, ONNX Runtime, OpenCV |
+| Agent and search | LangGraph, MCP, Qwen 3.5 4B through Ollama, pgvector, reranking |
+| Backend | Python, FastAPI, SQLAlchemy, PostgreSQL |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Testing and operations | pytest, Playwright, GitHub Actions, Docker, OpenTelemetry, Prometheus, Cloudflare Pages |
 
 ![A case in the app: the marked photo, how unusual it is, the decision and the source of a claim](docs/images/case.png)
 
@@ -142,5 +158,7 @@ language model that takes a while on a laptop. The full list is in [docs/LIMITS.
 [MCP server](docs/MCP.md) · [Threat model](docs/THREAT_MODEL.md) · [Data and licences](docs/DATA_AND_LICENSES.md) ·
 [Deployment](docs/DEPLOY.md) · [Design system](docs/design/DESIGN_SYSTEM.md) · [Design review](docs/design/REVIEW.md)
 
-Code: MIT. The photos are from [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad)
-(CC BY-NC-SA 4.0, non-commercial).
+Code: MIT. The part photos, also inside the screenshots, are from
+[MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), © MVTec Software GmbH,
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial. They are resized, with heatmaps and
+outlines added.
