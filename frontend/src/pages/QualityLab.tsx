@@ -161,7 +161,7 @@ function VisionTab({ r }: { r: Reports }) {
         <Block key={category} title={`${sentence(category)}: AUROC by method`}>
           <Bars
             title="Chance that a defective part scores higher than a good one"
-            rows={Object.entries(data.methods).map(([name, m]) => ({ name, values: [m.image_auroc] }))}
+            rows={Object.entries(data.methods).map(([name, m]) => ({ name, values: [m.image_auroc], main: name.startsWith("AeroTrace") }))}
             series={[{ name: "Image AUROC", color: 1 }]}
             max={1}
             format={(v) => v.toFixed(3)}
@@ -195,7 +195,7 @@ function VisionTab({ r }: { r: Reports }) {
           <Bars
             title="Image AUROC for each defect type"
             rows={Object.entries(data.image_auroc_by_defect).map(([kind, value]) => ({ name: sentence(kind), values: [value] }))}
-            series={[{ name: "Image AUROC", color: color(category) }]}
+            series={[{ name: "Image AUROC", color: 1 }]}
             max={1}
             format={(v) => v.toFixed(3)}
           />
@@ -405,7 +405,7 @@ function SearchTab({ r }: { r: Reports }) {
       <Block title="Finding the right passage">
         <Bars
           title="Mean reciprocal rank: 1.0 means the right passage is always first"
-          rows={Object.entries(data.modes).map(([mode, m]) => ({ name: MODES[mode] ?? mode, values: [m["mrr@10"]] }))}
+          rows={Object.entries(data.modes).map(([mode, m]) => ({ name: MODES[mode] ?? mode, values: [m["mrr@10"]], main: mode === best }))}
           series={[{ name: "MRR@10", color: 1 }]}
           max={1}
           format={(v) => v.toFixed(3)}
@@ -481,7 +481,7 @@ function AgentTab({ r }: { r: Reports }) {
         <Block title="Right action, by system">
           <Bars
             title={`Share of ${info.cases} cases with the right action, average of ${info.runs_per_case} runs`}
-            rows={Object.values(systems).map((x) => ({ name: x.name, values: [x.mean.action_correct] }))}
+            rows={Object.entries(systems).map(([id, x]) => ({ name: x.name, values: [x.mean.action_correct], main: id === "agent_verifier" }))}
             series={[{ name: "Right action", color: 1 }]}
             max={1}
             format={(v) => rate(v)}
@@ -558,7 +558,7 @@ function OperationsTab({ r }: { r: Reports }) {
     <>
       {busiest && (
         <Conclusion title="Pages are quick, photos are slow">
-          With {busiest.users} people reading at once, half of the answers took under {busiest.p50_ms} ms and{" "}
+          With {busiest.users} people reading at once, half of the answers took under {Math.ceil(busiest.p50_ms)} ms and{" "}
           {busiest.errors || "none"} failed. Photos are analysed one after another, so a queue forms when many arrive together.
         </Conclusion>
       )}

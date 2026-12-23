@@ -53,6 +53,7 @@ export function Cases() {
   const filtered = FILTERS.some((f) => params.get(f));
   const clear = () => {
     const before = new URLSearchParams(params);
+    setText("");
     setParams(history ? { view: "history" } : {}, { replace: true });
     toast("Filters cleared.", { undo: () => setParams(before, { replace: true }) });
   };
@@ -80,18 +81,29 @@ export function Cases() {
           </Link>
         }
       />
-      <Tabs
-        label="Which cases"
-        panel="cases"
-        value={history ? "history" : "open"}
-        onChange={(id) => setParams(id === "history" ? { view: "history" } : {})}
-        items={[
-          { id: "open", label: "Inspections" },
-          { id: "history", label: "Past cases" },
-        ]}
-      />
+      <div className="relative">
+        <Tabs
+          label="Which cases"
+          panel="cases"
+          value={history ? "history" : "open"}
+          onChange={(id) => {
+            // A search that was still being typed must not follow to the other list.
+            setText("");
+            setParams(id === "history" ? { view: "history" } : {});
+          }}
+          items={[
+            { id: "open", label: "Inspections" },
+            { id: "history", label: "Past cases" },
+          ]}
+        />
+        {filtered && (
+          <button type="button" className="btn btn-bare absolute right-0 bottom-0.5" onClick={clear}>
+            Clear filters
+          </button>
+        )}
+      </div>
       <div role="tabpanel" id="cases" aria-labelledby={`cases-${history ? "history" : "open"}`}>
-        <div className="my-5 grid grid-cols-2 items-end gap-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+        <div className={`my-5 grid grid-cols-2 items-end gap-3 ${history ? "md:grid-cols-[2fr_1fr_1fr]" : "md:grid-cols-[2fr_1fr_1fr_1fr]"}`}>
           <label className="col-span-2 block md:col-span-1">
             <span className="mb-1.5 block text-xs text-ink-2">Search</span>
             <input
@@ -106,9 +118,6 @@ export function Cases() {
           {!history &&
             select("status", "Status", (["awaiting_review", "investigating", "reviewed", "failed"] as const).map((s) => [s, statusText(s)]))}
           {select("action", "Decision", ACTIONS.map((a) => [a, sentence(a)]))}
-          <button type="button" className={`btn btn-bare ${filtered ? "" : "invisible max-md:hidden"}`} onClick={clear}>
-            Clear filters
-          </button>
         </div>
         {history ? <History params={params} /> : <Inspections params={params} setPage={(p) => set("page", String(p))} />}
       </div>

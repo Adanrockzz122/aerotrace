@@ -16,6 +16,16 @@ interface Entry {
   hash: string;
 }
 
+/* What a reader wants to know at once. Versions and hashes are in the full record. */
+const SHOWN: Record<string, string> = {
+  part_number: "part",
+  route: "result",
+  score: "score",
+  recommended_action: "suggests",
+  final_action: "decided",
+  suggested_action: "suggestion was",
+  error: "error",
+};
 const EVENTS: Record<string, string> = {
   "inspection.created": "Case opened",
   "vision.completed": "Photo analysed",
@@ -84,11 +94,11 @@ export function Audit() {
               .map((e) => (
                 <li key={e.seq} className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 gap-y-1 border-b py-3 md:grid-cols-[56px_170px_minmax(0,1fr)_110px]">
                   <span className="num text-ink-2">{e.seq}</span>
-                  <span className="max-md:order-2 max-md:col-start-2">
-                    <span className="num block">{when(e.at)}</span>
-                    <span className="block text-xs text-ink-2">{e.actor}</span>
+                  <span className="max-md:col-start-2">
+                    <span className="num md:block">{when(e.at)}</span>
+                    <span className="text-xs text-ink-2 max-md:ml-2 md:block">{e.actor}</span>
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 max-md:col-start-2">
                     <span className="font-medium">{EVENTS[e.event] ?? words(e.event).replace(".", ", ")}</span>
                     {e.inspection_id && (
                       <>
@@ -100,7 +110,7 @@ export function Audit() {
                     )}
                     <Details payload={e.payload} />
                   </span>
-                  <span className="code text-xs text-ink-2 max-md:order-3 max-md:col-start-2" title={`${e.hash}\nprevious ${e.previous_hash}`}>
+                  <span className="code text-xs text-ink-2 max-md:hidden" title={`${e.hash}\nprevious ${e.previous_hash}`}>
                     {e.hash.slice(0, 10)}
                   </span>
                 </li>
@@ -117,17 +127,12 @@ export function Audit() {
 }
 
 function Details({ payload }: { payload: Record<string, unknown> }) {
-  const simple = Object.entries(payload).filter(
-    ([name, value]) =>
-      value !== null && value !== "" && typeof value !== "object" && !/sha256|_id$|^reason$/.test(name),
-  );
+  const facts = Object.entries(SHOWN).filter(([name]) => payload[name] !== null && payload[name] !== undefined && payload[name] !== "");
   return (
     <>
       {typeof payload.reason === "string" && payload.reason && <span className="block">“{payload.reason}”</span>}
-      {simple.length > 0 && (
-        <span className="block text-ink-2">
-          {simple.map(([name, value]) => `${words(name)}: ${words(String(value))}`).join(", ")}
-        </span>
+      {facts.length > 0 && (
+        <span className="block text-ink-2">{facts.map(([name, label]) => `${label} ${words(String(payload[name]))}`).join(", ")}</span>
       )}
       <More title={<span className="font-normal text-ink-2">Full record</span>}>
         <pre className="code overflow-x-auto bg-sunk p-3 text-xs" tabIndex={0}>

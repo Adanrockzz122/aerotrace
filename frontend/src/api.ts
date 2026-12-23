@@ -186,7 +186,12 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const detail = typeof body?.detail === "string" ? body.detail : "The request was not valid.";
+    const detail =
+      typeof body?.detail === "string"
+        ? body.detail
+        : response.status >= 500
+          ? "The server had a problem. Nothing was changed. Try again in a moment."
+          : "The request was not valid.";
     throw new ApiError(detail, response.status);
   }
   return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
@@ -206,10 +211,11 @@ export const sentence = (value: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 export const percent = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
-export const when = (iso: string) =>
+export const when = (iso: string, full = false) =>
   new Date(iso).toLocaleString(undefined, {
     day: "numeric",
     month: "short",
+    year: full || new Date(iso).getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
     hour: "2-digit",
     minute: "2-digit",
   });

@@ -152,11 +152,13 @@ export function Bars({
   format,
 }: {
   title: string;
-  rows: { name: string; values: (number | null)[]; note?: string }[];
+  rows: { name: string; values: (number | null)[]; note?: string; main?: boolean }[];
   series: { name: string; color: 1 | 2; tone?: "flag" }[];
   max: number;
   format: (value: number) => string;
 }) {
+  // When one row is the subject, the others step back to grey.
+  const compared = rows.some((r) => r.main);
   return (
     <figure>
       <figcaption className="mb-3 text-ink-2">{title}</figcaption>
@@ -164,7 +166,7 @@ export function Bars({
       <ul className="space-y-2">
         {rows.map((row) => (
           <li key={row.name} className="grid grid-cols-[minmax(90px,34%)_1fr] items-center gap-3">
-            <span className="text-xs leading-tight">{row.name}</span>
+            <span className={`text-xs leading-tight ${row.main ? "font-semibold" : ""}`}>{row.name}</span>
             <span className="space-y-0.5 border-l border-rule-strong">
               {row.values.map((value, i) => (
                 <span
@@ -173,8 +175,8 @@ export function Bars({
                   title={`${row.name}, ${series[i].name}: ${value === null ? "not measured" : format(value)}${row.note ? `. ${row.note}` : ""}`}
                 >
                   <span
-                    className="block h-3"
-                    style={{ width: `${((value ?? 0) / max) * 78}%`, background: series[i].tone ? `var(--${series[i].tone})` : `var(--c${series[i].color})` }}
+                    className={`block ${row.main ? "h-4" : "h-3"}`}
+                    style={{ width: `${((value ?? 0) / max) * 78}%`, background: series[i].tone ? `var(--${series[i].tone})` : `var(--c${compared && !row.main ? 2 : series[i].color})` }}
                   />
                   <span className="num text-xs">{value === null ? "not measured" : format(value)}</span>
                 </span>

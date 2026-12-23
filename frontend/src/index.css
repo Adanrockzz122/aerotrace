@@ -342,6 +342,12 @@
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
   }
+  .grid-table td.num {
+    white-space: nowrap;
+  }
+  .grid-table td:first-child {
+    overflow-wrap: anywhere;
+  }
   .grid-table :is(th, td):last-child {
     padding-right: 0;
   }
@@ -447,6 +453,8 @@
 
   /* One indicator shared by a row of tabs. It moves with transforms only. */
   .tabs {
+    overflow-x: clip; /* The mark may lag one frame behind a resize. */
+    overflow-clip-margin: 6px;
     position: relative;
     display: flex;
     gap: 4px;

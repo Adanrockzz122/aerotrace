@@ -114,7 +114,7 @@ export function PageHead({ title, children, side }: { title: string; children?: 
 export function Block({ title, side, children, id }: { title: string; side?: ReactNode; children: ReactNode; id?: string }) {
   return (
     <section id={id} className="min-w-0">
-      <header className="mb-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4 border-b border-rule-strong">
+      <header className="mb-3 flex min-h-11 flex-wrap py-1.5 items-center justify-between gap-x-4 border-b border-rule-strong">
         <h2 className="title">{title}</h2>
         {side}
       </header>

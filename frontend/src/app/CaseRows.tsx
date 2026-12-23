@@ -7,7 +7,7 @@ import { ActionTag, RouteTag, statusText } from "../ui/status";
 import { calm } from "../ui/controls";
 import { Icon } from "../ui/icons";
 
-const COLUMNS = "md:grid-cols-[56px_minmax(110px,1fr)_minmax(150px,1.3fr)_minmax(90px,1fr)_60px_minmax(150px,1.3fr)_minmax(110px,0.8fr)]";
+const COLUMNS = "lg:grid-cols-[56px_minmax(110px,1fr)_minmax(150px,1.3fr)_minmax(90px,1fr)_56px_0px_minmax(150px,1.3fr)_minmax(110px,0.8fr)]";
 
 /** Cases as rows with their photo. The photo travels to the case page where the browser supports it. */
 export function CaseRows({ items }: { items: Summary[] }) {
@@ -26,12 +26,13 @@ export function CaseRows({ items }: { items: Summary[] }) {
   };
   return (
     <div>
-      <div className={`hidden gap-4 border-b border-rule-strong pb-2 text-xs text-ink-2 md:grid ${COLUMNS}`} aria-hidden>
+      <div className={`hidden gap-4 border-b border-rule-strong pb-2 text-xs text-ink-2 lg:grid ${COLUMNS}`} aria-hidden>
         <span />
         <span>Part</span>
         <span>Screening</span>
         <span>Defect type</span>
         <span className="text-right">p-value</span>
+        <span />
         <span>Decision</span>
         <span>Opened</span>
       </div>
@@ -43,19 +44,20 @@ export function CaseRows({ items }: { items: Summary[] }) {
               onPointerEnter={() => load(c.id)}
               onFocus={() => load(c.id)}
               onClick={(e) => open(e, c.id)}
-              className={`grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2.5 transition-colors duration-100 hover:bg-sunk md:gap-4 ${COLUMNS}`}
+              className={`grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 py-2.5 transition-colors duration-100 hover:bg-sunk lg:gap-4 ${COLUMNS}`}
             >
               <Thumb id={c.id} />
               <span className="code font-medium text-accent">{c.part_number}</span>
-              <span className="max-md:order-3 max-md:col-start-2">
+              <span className="max-lg:order-3 max-lg:col-start-2">
                 <RouteTag route={c.route} />
               </span>
-              <span className="text-ink-2 max-md:hidden md:text-ink">{c.defect_type ? sentence(c.defect_type) : "None"}</span>
-              <span className="num text-right max-md:hidden">{c.p_value?.toFixed(3) ?? ""}</span>
-              <span className="max-md:order-4 max-md:col-start-2 max-md:text-ink-2">
+              <span className="text-ink-2 max-lg:hidden lg:text-ink">{c.defect_type ? sentence(c.defect_type) : ""}</span>
+              <span className="num text-right max-lg:hidden">{c.p_value?.toFixed(3) ?? ""}</span>
+              <span className="max-lg:hidden" />
+              <span className="max-lg:order-4 max-lg:col-start-2 max-lg:text-ink-2">
                 {c.final_action ? <ActionTag action={c.final_action} /> : statusText(c.status)}
               </span>
-              <span className="num text-xs whitespace-nowrap text-ink-2 md:text-sm">{when(c.created_at)}</span>
+              <span className="num text-xs whitespace-nowrap text-ink-2 lg:text-sm">{when(c.created_at)}</span>
             </Link>
           </li>
         ))}
@@ -67,7 +69,7 @@ export function CaseRows({ items }: { items: Summary[] }) {
 function Thumb({ id }: { id: string }) {
   const [gone, setGone] = useState(false);
   return gone ? (
-    <span className="flex size-14 items-center justify-center border border-dashed border-rule-strong text-ink-2 max-md:row-span-3 max-md:size-16" title="Photo no longer stored">
+    <span className="flex size-14 items-center justify-center border border-dashed border-rule-strong text-ink-2 max-lg:row-span-3 max-lg:size-16" title="Photo no longer stored">
       <Icon name="cross" />
     </span>
   ) : (
@@ -79,7 +81,7 @@ function Thumb({ id }: { id: string }) {
       height={64}
       loading="lazy"
       onError={() => setGone(true)}
-      className="size-14 bg-plate object-cover max-md:row-span-3 max-md:size-16"
+      className="size-14 bg-plate object-cover max-lg:row-span-3 max-lg:size-16"
     />
   );
 }

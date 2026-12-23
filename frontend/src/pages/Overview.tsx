@@ -54,11 +54,11 @@ export function Overview() {
             reviewed ? "decisions that changed the suggested action" : "no suggestion has been reviewed",
           ],
         ].map(([name, value, note]) => (
-          <div key={name} className="py-4 max-sm:border-b max-sm:last:border-0 sm:px-6 sm:first:pl-0">
+          <div key={name} className="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-baseline max-sm:border-b max-sm:py-3 max-sm:last:border-0 sm:px-6 sm:py-4 sm:first:pl-0">
             <dt className="text-ink-2">{name}</dt>
-            <dd>
-              <span className="num text-2xl font-semibold [font-stretch:110%]">{value}</span>
-              <span className="block text-xs text-ink-2">{note}</span>
+            <dd className="contents">
+              <span className="num text-2xl font-semibold [font-stretch:110%] sm:block">{value}</span>
+              <span className="text-xs text-ink-2 max-sm:col-span-2 sm:block">{note}</span>
             </dd>
           </div>
         ))}

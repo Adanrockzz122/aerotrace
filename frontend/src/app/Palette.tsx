@@ -33,10 +33,11 @@ export function Palette({ open, onClose, commands }: { open: boolean; onClose: (
   }, [open]);
   useEffect(() => setAt(0), [text]);
 
-  const words = q.toLowerCase().split(/\s+/);
+  // Commands follow each key at once, so that typing fast and pressing Enter never runs an older match.
+  const words = text.trim().toLowerCase().split(/\s+/);
   const matches: Command[] = [
     ...commands.filter((c) => words.every((w) => c.label.toLowerCase().includes(w))),
-    ...(q.length > 1 ? (found.data?.items ?? []) : []).map((c) => ({
+    ...(q.length > 1 && q === text.trim() ? (found.data?.items ?? []) : []).map((c) => ({
       id: c.id,
       label: c.part_number,
       note: `${c.route ? routeText(c.route) : "Not analysed"}, ${statusText(c.status).toLowerCase()}, ${when(c.created_at)}`,

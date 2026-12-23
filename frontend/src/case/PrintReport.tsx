@@ -7,10 +7,13 @@ import { OutlineLayer } from "./Photo";
 export function PrintReport({ item, outline }: { item: Inspection; outline?: Outline }) {
   const { finding, run, review, part } = item;
   const report = run?.report;
+  const cited = new Set(
+    report && [report.finding, report.action_reason, ...report.evidence, ...report.possible_causes].flatMap((c) => c.citations),
+  );
   const rows: [string, string][] = [
     ["Case", item.id],
     ["Part", `${item.part_number}, ${part.name}, ${part.material}${part.synthetic ? " (synthetic record)" : ""}`],
-    ["Opened", `${when(item.created_at)} by ${item.created_by}`],
+    ["Opened", `${when(item.created_at, true)} by ${item.created_by}`],
     ["Screening", item.route ? routeText(item.route) : "Not analysed"],
     ["Suggested defect type", finding?.defect_type ? sentence(finding.defect_type.label) : "None"],
     ["Score, limit, p-value", finding?.score != null ? `${finding.score}, ${finding.threshold}, ${finding.p_value}` : "Not scored"],
@@ -33,7 +36,7 @@ export function PrintReport({ item, outline }: { item: Inspection; outline?: Out
     <article className="hidden leading-normal print:block">
       <header className="flex items-end justify-between border-b-2 border-ink pb-2">
         <h1 className="text-xl font-semibold">Inspection report {item.part_number}</h1>
-        <p>AeroTrace, printed {when(new Date().toISOString())}</p>
+        <p>AeroTrace, printed {when(new Date().toISOString(), true)}</p>
       </header>
       <div className="mt-4 grid grid-cols-[62mm_1fr] gap-6">
         {item.photo ? (
@@ -57,7 +60,7 @@ export function PrintReport({ item, outline }: { item: Inspection; outline?: Out
         <h2 className="font-semibold">Human decision</h2>
         {review ? (
           <p>
-            <strong>{sentence(review.final_action)}</strong> by {review.reviewer}, {when(review.created_at)}.
+            <strong>{sentence(review.final_action)}</strong> by {review.reviewer}, {when(review.created_at, true)}.
             {review.reason && ` Reason: ${review.reason}`}
           </p>
         ) : (
@@ -82,6 +85,7 @@ export function PrintReport({ item, outline }: { item: Inspection; outline?: Out
                   <span>
                     <strong className="font-semibold">{c.title}</strong>
                     {c.source.synthetic ? " (synthetic)" : ""}
+                    {cited.has(c.id) ? "" : " (read, not cited)"}
                     {c.kind !== "standard" && <span className="block">{c.text}</span>}
                   </span>
                 </li>
