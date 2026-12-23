@@ -1,0 +1,42 @@
+{
+ "machine": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel, server and test on the same laptop",
+ "steps": [
+  {
+   "users": 1,
+   "requests_per_second": 124.9,
+   "p50_ms": 5.6,
+   "p95_ms": 11.7,
+   "errors": 0
+  },
+  {
+   "users": 5,
+   "requests_per_second": 171.2,
+   "p50_ms": 19.8,
+   "p95_ms": 56.9,
+   "errors": 0
+  },
+  {
+   "users": 20,
+   "requests_per_second": 135.8,
+   "p50_ms": 81.5,
+   "p95_ms": 254.7,
+   "errors": 0
+  },
+  {
+   "users": 50,
+   "requests_per_second": 144.6,
+   "p50_ms": 294.5,
+   "p95_ms": 463.6,
+   "errors": 0
+  }
+ ],
+ "uploads": {
+  "sent": 12,
+  "refused_by_rate_limit": 0,
+  "finished": 12,
+  "photos_per_minute": 27.1,
+  "wait_s_p50": 12.7,
+  "wait_s_max": 20.2
+ },
+ "note": "Reading pages for 8 seconds per row. Photos: 27.1 per minute on the CPU, 0 of 12 sent at once were refused by the per-user limit."
+}
