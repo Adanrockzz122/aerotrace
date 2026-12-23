@@ -21,6 +21,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -m "not models and not live"
+      # Fails when a change makes the recorded agent evaluation worse than evals/configs/gate.json.
+      - run: uv run aerotrace gate
       # CVE-2026-137940 (Pillow): only reachable through ImageMath, which we do not use. No fix is
       # released yet. Remove the exception when one is.
       - run: uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
