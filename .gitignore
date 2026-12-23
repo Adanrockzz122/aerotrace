@@ -8,6 +8,7 @@ __pycache__/
 .coverage
 node_modules/
 dist/
+dist-site/
 # local secrets and state
 .env
 # datasets, weights and uploads: fetched or built by scripts, never committed
@@ -17,3 +18,5 @@ frontend/test-results/
 frontend/playwright-report/
 *.log
 /test-results/
+/test-results-public/
+.wrangler/

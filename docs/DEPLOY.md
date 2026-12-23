@@ -5,8 +5,11 @@ Check them again before you start.
 
 | Option | Cost | Language model | Notes |
 |---|---|---|---|
+| **S. Cloudflare Pages, homepage and demo only** | Free, no card | Recorded runs in the browser | Recommended first step. Fast, always on, no server, database or login to attack. |
 | **A. Google Cloud Run + Neon** | Free within the monthly allowance. Needs a payment card on file. | Recorded runs | Always reachable. The first visit after a quiet period is slow. |
 | **B. Your laptop + Cloudflare quick tunnel** | Free, no account | Live | Works only while the laptop is on. The address changes every time. Good for an interview. |
+
+**S is enough for a link in an application.** A and B add the working app behind a login.
 
 Hugging Face Spaces was the first idea. Its documentation now says that a new Docker Space needs a
 paid plan, so it was dropped. Render's free service has 512 MB of memory, less than the
@@ -17,6 +20,38 @@ models need.
   per month. ([pricing](https://cloud.google.com/run/pricing))
 - Neon free plan: 1 GB per project and 100 compute-hours per month, with pgvector.
   ([pricing](https://neon.com/pricing))
+
+- Cloudflare Pages free plan: 500 builds a month, 20,000 files per site and 25 MiB per file
+  ([limits](https://developers.cloudflare.com/pages/platform/limits/)). Static requests and bandwidth are
+  listed as unlimited ([product page](https://pages.cloudflare.com/)). This site has about 25 files and 1.4 MB.
+
+## Option S: the homepage and demo as a static site
+
+The build contains the homepage, `/demo` and a 404 page. It makes no request to any server except for its own files.
+A test checks this.
+
+```bash
+cd frontend
+npm ci
+SITE_URL=https://YOUR_PROJECT.pages.dev npm run build:site   # writes dist-site/
+node scripts/serve-site.mjs                                  # look at it: http://127.0.0.1:4173
+```
+
+`SITE_URL` is needed because social previews must have a complete image address. In PowerShell, write
+`$env:SITE_URL="https://YOUR_PROJECT.pages.dev"; npm run build:site`.
+
+Upload it by hand, without giving Cloudflare access to the repository:
+
+1. Create a free Cloudflare account.
+2. Open **Workers & Pages**, create a Pages project with **Direct Upload**, and choose the project name.
+3. Drop the folder `frontend/dist-site` on the page and deploy.
+4. Open `https://YOUR_PROJECT.pages.dev` and `/demo`, on a phone too.
+
+The security headers are in `dist-site/_headers`, which Cloudflare reads by itself.
+
+**The code link** on the page only works for visitors once the GitHub repository is public.
+
+**Undo:** delete the project in its settings.
 
 ## Try the production build first
 

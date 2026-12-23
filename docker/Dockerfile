@@ -3,6 +3,8 @@ WORKDIR /build
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+# The homepage shows numbers from the saved reports, read while it is built.
+COPY reports /reports
 RUN npm run build
 
 FROM ghcr.io/astral-sh/uv:0.13-python3.12-trixie-slim AS python

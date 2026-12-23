@@ -10,5 +10,6 @@
 !evals/samples
 frontend/node_modules
 frontend/dist
+frontend/dist-site
 frontend/test-results
 **/__pycache__

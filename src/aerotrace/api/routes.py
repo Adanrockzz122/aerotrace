@@ -264,6 +264,7 @@ def get_inspection(inspection_id: uuid.UUID, user: AnyUser) -> dict[str, Any]:
                 "limits": part.limits,
                 "synthetic": part.synthetic,
             },
+            "photo": storage.file_for(row.image_sha256, "image") is not None,
             "overlays": storage.file_for(row.image_sha256, "heatmap") is not None,
             "suggested_action": services.suggested_action(row, report),
             "run": _run(run, events) if run else None,
@@ -279,6 +280,37 @@ def get_inspection(inspection_id: uuid.UUID, user: AnyUser) -> dict[str, Any]:
             if review
             else None,
         }
+
+
+@router.get("/inspections/{inspection_id}/outline")
+def inspection_outline(inspection_id: uuid.UUID, user: AnyUser) -> dict[str, Any]:
+    with session() as db:
+        row = db.get(Inspection, inspection_id)
+    found = storage.outline(row.image_sha256) if row else None
+    if found is None:
+        raise HTTPException(404, "No outline is stored for this case.")
+    return found
+
+
+@router.get("/inspections/{inspection_id}/thumb.webp")
+def inspection_thumbnail(inspection_id: uuid.UUID, user: AnyUser) -> Response:
+    with session() as db:
+        row = db.get(Inspection, inspection_id)
+    content = storage.thumbnail(row.image_sha256) if row else None
+    if content is None:
+        raise HTTPException(404, "This image is not stored any more.")
+    return Response(
+        content, media_type="image/webp", headers={"Cache-Control": "private, max-age=86400"}
+    )
+
+
+@router.get("/calibration/{category}")
+def calibration(category: str, user: AnyUser) -> list[float]:
+    """Scores of the good parts that a new score is compared with."""
+    model = services.get_detector().categories.get(category)
+    if model is None:
+        raise HTTPException(404, "No such part type.")
+    return sorted(round(float(s), 5) for s in model.calibration_scores)
 
 
 @router.get("/inspections/{inspection_id}/{kind}.png")

@@ -3,7 +3,9 @@ import type { ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { api, percent, sentence, when, words } from "../api";
 import { Bars, DataTable, LineChart } from "../charts";
-import { Empty, Loading, PageHead, Panel, Problem, Tag } from "../ui";
+import { useTitle } from "../app/title";
+import { Tabs } from "../ui/controls";
+import { Block, Empty, Loading, PageHead, Problem, Tag } from "../ui/status";
 
 /* The reports are JSON files written by `aerotrace eval-*`. Only the fields shown here are typed. */
 interface Method {
@@ -78,35 +80,34 @@ interface Reports {
 
 const TABS = ["vision", "uncertainty", "search", "agent", "operations"] as const;
 type Tab = (typeof TABS)[number];
+const NAMES: Record<Tab, string> = { vision: "Defects", uncertainty: "Confidence", search: "Search", agent: "Agent", operations: "Operations" };
 const COLORS = { metal_nut: 1, screw: 2 } as const;
-const color = (category: string) => COLORS[category as keyof typeof COLORS] ?? 3;
+const color = (category: string) => COLORS[category as keyof typeof COLORS] ?? 2;
 const rate = (value: number | null | undefined, digits = 1) => (value == null ? "None" : percent(value, digits));
 
 export function QualityLab() {
+  useTitle("Quality lab");
   const [params, setParams] = useSearchParams();
   const tab = (TABS.find((t) => t === params.get("tab")) ?? "vision") as Tab;
   const query = useQuery({ queryKey: ["quality"], queryFn: () => api<Reports>("/quality") });
   return (
     <>
       <PageHead title="Quality lab">
-        Measured results, read from the report files that the evaluation commands write.
+        How well AeroTrace works, and where it does not. Every number comes from a saved test report.
       </PageHead>
-      <div className="mb-4 flex gap-1 overflow-x-auto border-b" role="group" aria-label="Report">
-        {TABS.map((name) => (
-          <button
-            key={name}
-            aria-pressed={tab === name}
-            onClick={() => setParams({ tab: name }, { replace: true })}
-            className="border-b-2 border-transparent px-3 py-2 text-ink-2 aria-pressed:border-accent aria-pressed:font-semibold aria-pressed:text-ink"
-          >
-            {sentence(name)}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        label="Report"
+        panel="report"
+        value={tab}
+        onChange={(name) => setParams({ tab: name }, { replace: true })}
+        items={TABS.map((name) => ({ id: name, label: NAMES[name] }))}
+        className="quality-tabs mb-8"
+      />
+      <div role="tabpanel" id="report" aria-labelledby={`report-${tab}`}>
       {query.isPending && <Loading what="reports" />}
       {query.isError && <Problem error={query.error} retry={() => query.refetch()} />}
       {query.data && (
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="grid items-start gap-x-12 gap-y-14 lg:grid-cols-2">
           {tab === "vision" && <VisionTab r={query.data} />}
           {tab === "uncertainty" && <UncertaintyTab r={query.data} />}
           {tab === "search" && <SearchTab r={query.data} />}
@@ -114,21 +115,27 @@ export function QualityLab() {
           {tab === "operations" && <OperationsTab r={query.data} />}
         </div>
       )}
+      </div>
     </>
   );
 }
 
 const Missing = ({ command }: { command: string }) => (
   <div className="lg:col-span-2">
-    <div className="sheet">
-      <Empty>
-        This report has not been produced yet. Run <code className="num">{command}</code>.
-      </Empty>
-    </div>
+    <Empty title="This report has not been produced yet">
+      Run <code className="code">{command}</code>.
+    </Empty>
+  </div>
+);
+/** The conclusion in plain words, before any chart. */
+const Conclusion = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="max-w-[760px] lg:col-span-2">
+    <h2 className="text-2xl font-semibold [font-stretch:110%]">{title}</h2>
+    <p className="lead mt-3">{children}</p>
   </div>
 );
 const Wide = ({ children }: { children: ReactNode }) => <div className="min-w-0 lg:col-span-2">{children}</div>;
-const Note = ({ children }: { children: ReactNode }) => <p className="mt-3 text-[13px] text-ink-2">{children}</p>;
+const Note = ({ children }: { children: ReactNode }) => <p className="mt-3 text-xs text-ink-2">{children}</p>;
 
 function splitNote(vision: Vision) {
   return vision.split === "test"
@@ -139,11 +146,31 @@ function splitNote(vision: Vision) {
 function VisionTab({ r }: { r: Reports }) {
   const vision = r.vision ?? r.vision_validation;
   if (!vision) return <Missing command="uv run aerotrace eval-vision val" />;
+  const { metal_nut: nut, screw } = vision.categories;
+  const of = (data: typeof nut, start: string) => Object.entries(data.methods).find(([name]) => name.startsWith(start))?.[1].image_auroc.toFixed(3);
   return (
     <>
+      {nut && screw && (
+        <Conclusion title="Reliable on metal nuts, not good enough on screws">
+          On nuts the detector separates good and defective photos as well as the anomalib library ({of(nut, "AeroTrace")} and{" "}
+          {of(nut, "anomalib")}). On screws it reaches {of(screw, "AeroTrace")}, the library {of(screw, "anomalib")}. 0.5 would be
+          guessing.
+        </Conclusion>
+      )}
+      {Object.entries(vision.categories).map(([category, data]) => (
+        <Block key={category} title={`${sentence(category)}: AUROC by method`}>
+          <Bars
+            title="Chance that a defective part scores higher than a good one"
+            rows={Object.entries(data.methods).map(([name, m]) => ({ name, values: [m.image_auroc], main: name.startsWith("AeroTrace") }))}
+            series={[{ name: "Image AUROC", color: 1 }]}
+            max={1}
+            format={(v) => v.toFixed(3)}
+          />
+        </Block>
+      ))}
       {Object.entries(vision.categories).map(([category, data]) => (
         <Wide key={category}>
-          <Panel title={`${sentence(category)}: finding defects`}>
+          <Block title={`${sentence(category)}: all measures`}>
             <DataTable
               open
               head={["Method", "Image AUROC", "95% interval", "Pixel AUROC", "AUPRO", "Recall at 5% false alarms"]}
@@ -160,15 +187,15 @@ function VisionTab({ r }: { r: Reports }) {
               {Object.values(data.methods)[0].good_images} good and {Object.values(data.methods)[0].defective_images}{" "}
               defective photos. {splitNote(vision)}
             </Note>
-          </Panel>
+          </Block>
         </Wide>
       ))}
       {Object.entries(vision.categories).map(([category, data]) => (
-        <Panel key={category} title={`${sentence(category)}: by defect type`}>
+        <Block key={category} title={`${sentence(category)}: by defect type`}>
           <Bars
             title="Image AUROC for each defect type"
             rows={Object.entries(data.image_auroc_by_defect).map(([kind, value]) => ({ name: sentence(kind), values: [value] }))}
-            series={[{ name: "Image AUROC", color: color(category) }]}
+            series={[{ name: "Image AUROC", color: 1 }]}
             max={1}
             format={(v) => v.toFixed(3)}
           />
@@ -176,11 +203,11 @@ function VisionTab({ r }: { r: Reports }) {
             Type suggestion on {data.defect_type.flagged_defects} flagged defects: {rate(data.defect_type.correct, 0)}{" "}
             correct, {rate(data.defect_type.said_unknown, 0)} marked unknown, {rate(data.defect_type.wrong, 0)} wrong.
           </Note>
-        </Panel>
+        </Block>
       ))}
       {r.onnx && (
         <Wide>
-          <Panel title="Model precision on this machine">
+          <Block title="Model precision on this machine">
             <DataTable
               open
               head={["Variant", "File, MB", "Median, ms", "95th percentile, ms", "Peak memory, MB", "AUROC nut", "AUROC screw"]}
@@ -197,7 +224,7 @@ function VisionTab({ r }: { r: Reports }) {
             <Note>
               Backbone only, one {r.onnx.input_size} px photo. {r.onnx.machine}. AUROC on validation photos and the defect-type examples.
             </Note>
-          </Panel>
+          </Block>
         </Wide>
       )}
     </>
@@ -210,9 +237,18 @@ function UncertaintyTab({ r }: { r: Reports }) {
   const entries = Object.entries(vision.categories);
   const worst = Math.max(0.25, ...entries.flatMap(([, d]) => d.conformal.map((c) => c.measured_false_alarm_rate)));
   const risk = Math.max(0.1, ...entries.flatMap(([, d]) => d.risk_coverage.map((c) => c.risk)));
+  const five = (name: string) => vision.categories[name]?.conformal.find((c) => c.target_false_alarm_rate === 0.05);
+  const [nut, screw] = [five("metal_nut"), five("screw")];
   return (
     <>
-      <Panel title="False alarms: target against measured">
+      {nut && screw && (
+        <Conclusion title="The false-alarm limit holds for nuts and fails for screws">
+          Asked for at most {rate(0.05, 0)} false alarms, the system flagged {nut.false_alarms.replace("/", " of ")} good nuts, but{" "}
+          {screw.false_alarms.replace("/", " of ")} good screws. It also let {screw.missed_defects.replace("/", " of ")} defective
+          screws pass. Part of the screw photos came from a source it had not seen.
+        </Conclusion>
+      )}
+      <Block title="False alarms: target against measured">
         <LineChart
           title="Measured false-alarm rate on good photos the system never saw"
           x="Target"
@@ -230,8 +266,8 @@ function UncertaintyTab({ r }: { r: Reports }) {
           Split conformal prediction controls the average rate if new good photos come from the same source as the
           calibration photos. Points above the dashed line mean more false alarms than asked for.
         </Note>
-      </Panel>
-      <Panel title="Risk against coverage">
+      </Block>
+      <Block title="Risk against coverage">
         <LineChart
           title="Defects that slip through as more parts pass automatically"
           x="Share of parts passed without a person"
@@ -245,10 +281,10 @@ function UncertaintyTab({ r }: { r: Reports }) {
           }))}
         />
         <Note>The most normal-looking parts pass first. Moving left means a person checks more parts.</Note>
-      </Panel>
+      </Block>
       {entries.map(([category, d]) => (
         <Wide key={category}>
-          <Panel title={`${sentence(category)}: false alarms and missed defects`}>
+          <Block title={`${sentence(category)}: false alarms and missed defects`}>
             <DataTable
               open
               head={["Target rate", "Measured", "95% interval", "False alarms", "Missed defects", "Missed rate"]}
@@ -264,12 +300,12 @@ function UncertaintyTab({ r }: { r: Reports }) {
             <Note>
               {d.calibration_images} calibration photos. {splitNote(vision)}
             </Note>
-          </Panel>
+          </Block>
         </Wide>
       ))}
       <LiveDrift />
       {r.drift && (
-        <Panel title="Does the drift alarm work?">
+        <Block title="Does the drift alarm work?">
           <DataTable
             open
             head={["Change to the photos", ...Object.keys(r.drift.categories).map((c) => `Alarm rate, ${words(c)}`)]}
@@ -278,11 +314,11 @@ function UncertaintyTab({ r }: { r: Reports }) {
           <Note>
             {r.drift.trials} random windows of {r.drift.window} photos for each row. The first row should stay near 0%.
           </Note>
-        </Panel>
+        </Block>
       )}
       {r.quality_gate && (
         <Wide>
-          <Panel title="Photo quality check: rejected photos">
+          <Block title="Photo quality check: rejected photos">
             <DataTable
               open
               head={["Photos", ...Object.keys(r.quality_gate.rejected).map(sentence)]}
@@ -291,7 +327,7 @@ function UncertaintyTab({ r }: { r: Reports }) {
                 ...Object.values(r.quality_gate!.rejected).map((c) => c[name]),
               ])}
             />
-          </Panel>
+          </Block>
         </Wide>
       )}
     </>
@@ -320,7 +356,7 @@ function LiveDrift() {
       api<{ category: string; images: number; needed: number; result: PhotoDrift | null }[]>("/drift"),
   });
   return (
-    <Panel title="Drift in recent inspections">
+    <Block title="Drift in recent inspections">
       {drift.isPending && <Loading what="recent photos" />}
       {drift.isError && <Problem error={drift.error} />}
       <ul className="space-y-3">
@@ -344,7 +380,7 @@ function LiveDrift() {
         ))}
       </ul>
       <Note>Compares the latest photos with the calibration photos: what they show, and their light and focus. If the source changed, the false-alarm target no longer holds.</Note>
-    </Panel>
+    </Block>
   );
 }
 
@@ -359,18 +395,23 @@ const MODES: Record<string, string> = {
 function SearchTab({ r }: { r: Reports }) {
   if (!r.retrieval) return <Missing command="uv run aerotrace eval-retrieval" />;
   const data = r.retrieval;
+  const [best, top] = Object.entries(data.modes).reduce((a, b) => (b[1]["mrr@10"] > a[1]["mrr@10"] ? b : a));
   return (
     <>
-      <Panel title="Finding the right passage">
+      <Conclusion title={`${MODES[best] ?? best}: the best way to find a passage`}>
+        The right passage is among the first five results for {rate(top["recall@5"], 0)} of the questions. No person has checked the
+        questions yet, so read the difference between methods, not the exact value.
+      </Conclusion>
+      <Block title="Finding the right passage">
         <Bars
           title="Mean reciprocal rank: 1.0 means the right passage is always first"
-          rows={Object.entries(data.modes).map(([mode, m]) => ({ name: MODES[mode] ?? mode, values: [m["mrr@10"]] }))}
+          rows={Object.entries(data.modes).map(([mode, m]) => ({ name: MODES[mode] ?? mode, values: [m["mrr@10"]], main: mode === best }))}
           series={[{ name: "MRR@10", color: 1 }]}
           max={1}
           format={(v) => v.toFixed(3)}
         />
-      </Panel>
-      <Panel title="All measures">
+      </Block>
+      <Block title="All measures">
         <DataTable
           open
           head={["Search", "Recall@1", "Recall@3", "Recall@5", "Recall@10", "Median, ms"]}
@@ -384,7 +425,7 @@ function SearchTab({ r }: { r: Reports }) {
           {data.answerable_questions} questions with an answer in the documents and {data.unanswerable_questions} without.{" "}
           {data.human_reviewed} of the labels have been reviewed by a person.
         </Note>
-      </Panel>
+      </Block>
     </>
   );
 }
@@ -425,10 +466,30 @@ function AgentTab({ r }: { r: Reports }) {
       show(value)
     );
   };
+  const full = systems.agent_verifier?.mean;
+  const rules = systems.rules_only?.mean;
   return (
     <>
+      {full && rules && (
+        <Conclusion title="The rules in code make the decisions safe, not the language model">
+          The complete system chose the right action in {rate(full.action_correct, 0)} of cases. The same rules without any language
+          model also reach {rate(rules.action_correct, 0)}. The model adds the search and the written draft, and a judge doubted{" "}
+          {rate(full.unsupported_claims, 0)} of its final claims.
+        </Conclusion>
+      )}
       <Wide>
-        <Panel title="Four systems and two baselines on the same cases">
+        <Block title="Right action, by system">
+          <Bars
+            title={`Share of ${info.cases} cases with the right action, average of ${info.runs_per_case} runs`}
+            rows={Object.entries(systems).map(([id, x]) => ({ name: x.name, values: [x.mean.action_correct], main: id === "agent_verifier" }))}
+            series={[{ name: "Right action", color: 1 }]}
+            max={1}
+            format={(v) => rate(v)}
+          />
+        </Block>
+      </Wide>
+      <Wide>
+        <Block title="Four systems and two baselines on the same cases">
           <DataTable
             open
             head={["Measure", ...names]}
@@ -447,20 +508,20 @@ function AgentTab({ r }: { r: Reports }) {
             Unsupported claims are counted by a language model judge. It agrees with {percent(judge.accuracy, 0)} of{" "}
             {judge.pairs} labelled pairs (Cohen's kappa {judge.cohen_kappa.toFixed(2)}), so read that row as an estimate.
           </Note>
-        </Panel>
+        </Block>
       </Wide>
       <Wide>
-        <Panel title="Correct actions by kind of case, first run">
+        <Block title="Correct actions by kind of case, first run">
           <DataTable
             open
             head={["Kind of case", ...measured.map((s) => s.name)]}
             rows={groups.map((g) => [sentence(words(g).replace("-", " ")), ...measured.map((s) => s.by_group?.[g] ?? "None")])}
           />
-        </Panel>
+        </Block>
       </Wide>
       {r.verifier && (
         <Wide>
-          <Panel title="Claim checker against labelled pairs">
+          <Block title="Claim checker against labelled pairs">
             <DataTable
               open
               head={["Checker", "Agreement", "Cohen's kappa", "Good claims kept", "Bad claims caught"]}
@@ -476,7 +537,7 @@ function AgentTab({ r }: { r: Reports }) {
               {r.verifier.held_out_pairs} pairs that were not used to choose the threshold. The labels were drafted by machine
               and wait for a person's review.
             </Note>
-          </Panel>
+          </Block>
         </Wide>
       )}
     </>
@@ -492,12 +553,19 @@ function OperationsTab({ r }: { r: Reports }) {
   const [params, setParams] = useSearchParams();
   const trace = params.get("trace");
   const traces = useQuery({ queryKey: ["traces"], queryFn: () => api<Traces>("/traces") });
+  const busiest = r.load?.steps.at(-1);
   return (
     <>
-      <Panel title="Time per step, last 24 hours">
+      {busiest && (
+        <Conclusion title="Pages are quick, photos are slow">
+          With {busiest.users} people reading at once, half of the answers took under {Math.ceil(busiest.p50_ms)} ms and{" "}
+          {busiest.errors || "none"} failed. Photos are analysed one after another, so a queue forms when many arrive together.
+        </Conclusion>
+      )}
+      <Block title="Time per step, last 24 hours">
         {traces.isPending && <Loading what="traces" />}
         {traces.isError && <Problem error={traces.error} />}
-        {traces.data?.steps.length === 0 && <Empty>No traces in the last 24 hours.</Empty>}
+        {traces.data?.steps.length === 0 && <p className="text-ink-2">No work in the last 24 hours.</p>}
         {!!traces.data?.steps.length && (
           <DataTable
             open
@@ -505,9 +573,9 @@ function OperationsTab({ r }: { r: Reports }) {
             rows={traces.data.steps.map((s) => [s.name, s.count, s.p50_ms.toFixed(0), s.p95_ms.toFixed(0), s.errors])}
           />
         )}
-      </Panel>
-      <Panel title="Recent inspections and investigations">
-        {traces.data?.recent.length === 0 && <Empty>Nothing has run yet.</Empty>}
+      </Block>
+      <Block title="Recent inspections and investigations">
+        {traces.data?.recent.length === 0 && <p className="text-ink-2">Nothing has run yet.</p>}
         <ul className="divide-y">
           {traces.data?.recent.map((t) => (
             <li key={t.trace_id} className="py-2 first:pt-0">
@@ -525,10 +593,10 @@ function OperationsTab({ r }: { r: Reports }) {
             </li>
           ))}
         </ul>
-      </Panel>
+      </Block>
       {r.load && (
         <Wide>
-          <Panel title="Load test">
+          <Block title="Load test">
             <DataTable
               open
               head={["People at once", "Requests per second", "Median, ms", "95%, ms", "Errors"]}
@@ -537,7 +605,7 @@ function OperationsTab({ r }: { r: Reports }) {
             <Note>
               {r.load.note} {r.load.machine}.
             </Note>
-          </Panel>
+          </Block>
         </Wide>
       )}
     </>
@@ -557,13 +625,13 @@ function TraceView({ id }: { id: string }) {
   return (
     <ol className="mt-2 space-y-1 bg-sunk p-3">
       {query.data.map((s) => (
-        <li key={s.span_id} className="grid grid-cols-[minmax(90px,30%)_1fr_64px] items-center gap-2 text-[13px]">
+        <li key={s.span_id} className="grid grid-cols-[minmax(90px,30%)_1fr_64px] items-center gap-2 text-xs">
           <span className="truncate" title={s.name}>
             {s.name}
           </span>
           <span className="relative h-3">
             <span
-              className={`absolute h-3 rounded-r-[4px] ${s.ok ? "" : "outline-2 outline-stop"}`}
+              className={`absolute h-3 ${s.ok ? "" : "outline-2 outline-stop"}`}
               style={{
                 left: `${(100 * (Date.parse(s.started_at) - start)) / span}%`,
                 width: `max(2px, ${(100 * s.duration_ms) / span}%)`,

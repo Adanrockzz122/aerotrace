@@ -20,5 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The photos in evals/samples and docs/images are not covered by this licence. See
-evals/samples/NOTICE.txt.
+The photos in evals/samples, docs/images, docs/design/images, frontend/public/cases and
+frontend/public/social.png are not covered by this licence. See evals/samples/NOTICE.txt.
+The typefaces in frontend/src/fonts have their own licence texts beside them.

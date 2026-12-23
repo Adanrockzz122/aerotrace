@@ -14,7 +14,8 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 - [x] 7 Reliability and security
 - [x] 8 Demo and deployment (container tested locally, nothing is online yet)
 - [x] 9 Portfolio package
-- [ ] Final check
+- [x] Interface redesign on the branch `design-polish`: audit, design system, homepage, demo, app pages, three review rounds,
+  static build. See docs/design/. Not merged, not deployed.
 
 ## Decisions
 - ADR 1: modular monolith, PostgreSQL for everything stateful, ONNX Runtime for serving.
@@ -31,6 +32,8 @@ Windows 11, i5-12450HX (8 cores), 16 GB RAM, RTX 3050 6 GB, Docker Desktop. No C
 - Container: browser tests pass in live and recorded mode. Problems found there and fixed: too much memory, recordings that were not found on Linux, sign-out that ended on an error page.
 
 ## Next step
-1. Decide on hosting and follow docs/DEPLOY.md.
-2. Review the agent cases (`evals/cases/agent_v1.jsonl`) by hand and set `human_reviewed`.
-3. Collect photos from a second source for calibration, then improve the screw detector.
+1. Look at `design-polish`, then merge it.
+2. Make the repository public (the homepage links to its files) and put the static site online: docs/DEPLOY.md, option S.
+3. Try the pages on a real phone, in Safari and Firefox, and with a screen reader.
+4. Review the agent cases (`evals/cases/agent_v1.jsonl`) by hand and set `human_reviewed`.
+5. Collect photos from a second source for calibration, then improve the screw detector.

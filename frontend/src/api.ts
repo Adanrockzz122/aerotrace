@@ -132,9 +132,10 @@ export interface Inspection extends Summary {
     part_number: string;
     name: string;
     material: string;
-    limits: { defect_type: string; rule: string }[];
+    limits: { defect_type: string; rule: string; max_area_percent: number | null }[];
     synthetic: boolean;
   };
+  photo: boolean;
   overlays: boolean;
   suggested_action: Action | null;
   run: Run | null;
@@ -146,6 +147,25 @@ export interface Inspection extends Summary {
     reviewer: string;
     created_at: string;
   } | null;
+}
+
+export interface Outline {
+  width: number;
+  height: number;
+  paths: string[];
+}
+
+export interface PassageData {
+  document: string;
+  title: string;
+  edition: string;
+  url: string;
+  section: string;
+  page_start: number;
+  page_end: number;
+  text: string;
+  previous: string | null;
+  next: string | null;
 }
 
 export class ApiError extends Error {
@@ -162,11 +182,16 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`/api${path}`, init);
   } catch {
-    throw new ApiError("The server did not answer. Check that AeroTrace is running.", 0);
+    throw new ApiError("AeroTrace did not answer. Check your connection, then try again.", 0);
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    const detail = typeof body?.detail === "string" ? body.detail : "The request was not valid.";
+    const detail =
+      typeof body?.detail === "string"
+        ? body.detail
+        : response.status >= 500
+          ? "The server had a problem. Nothing was changed. Try again in a moment."
+          : "The request was not valid.";
     throw new ApiError(detail, response.status);
   }
   return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
@@ -186,10 +211,11 @@ export const sentence = (value: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 export const percent = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
-export const when = (iso: string) =>
+export const when = (iso: string, full = false) =>
   new Date(iso).toLocaleString(undefined, {
     day: "numeric",
     month: "short",
+    year: full || new Date(iso).getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
     hour: "2-digit",
     minute: "2-digit",
   });

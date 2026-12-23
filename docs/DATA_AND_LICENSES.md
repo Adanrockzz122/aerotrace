@@ -24,6 +24,13 @@ Steger, "The MVTec Anomaly Detection Dataset", IJCV 129, 2021, and CVPR 2019.
 **Sample photos.** `evals/samples/` contains a few unmodified MVTec AD photos and altered copies
 (blurred, darkened). They stay under CC BY-NC-SA 4.0. See the notice in that folder.
 
+**Public pages.** `frontend/public/cases/` holds four MVTec AD photos, resized, with heatmaps made from them.
+The same photos appear in the social preview, `docs/images/` and `docs/design/images/`. All stay under CC BY-NC-SA 4.0,
+and the footer of every public page credits them.
+
+**Typefaces.** [Archivo](https://github.com/Omnibus-Type/Archivo) and [B612 Mono](https://github.com/polarsys/b612),
+cut to Latin characters. SIL Open Font License 1.1, texts in `frontend/src/fonts/`.
+
 **Synthetic data.** Parts, acceptance limits and past cases in `src/aerotrace/seed.py` were written
 for this demo. They are marked `synthetic: true` in the database and in the interface. The limits
 have no engineering meaning.

@@ -1,0 +1,8 @@
+These photos come from the MVTec Anomaly Detection dataset (metal_nut and screw).
+Copyright MVTec Software GmbH, licence CC BY-NC-SA 4.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Changes: resized. The -heat files are heatmaps computed from the photos. They are shared under
+the same licence, for non-commercial use.
+
+https://www.mvtec.com/company/research/datasets/mvtec-ad

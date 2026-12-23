@@ -3,7 +3,10 @@
 **An inspection assistant for metal parts. It marks unusual areas, asks a person when a case is not clear,
 and backs its claims with sources. A person makes every decision.**
 
-![The case page: marked defect, evidence and draft report](docs/images/case.png)
+![Dragging the line over a part photo, then watching a recorded inspection, opening a source and deciding](docs/images/demo.gif)
+
+The homepage and a demo without login are part of the project. They replay real recorded runs in the
+browser. Start them with `cd frontend && npm ci && npm run build:site && node scripts/serve-site.mjs`.
 
 Inspectors have to spot rare defects, look up what is allowed, and write down why they decided. A
 model that only says "defective, 97%" does not help with that. AeroTrace marks what looks unusual,
@@ -85,6 +88,8 @@ flowchart LR
   outcome more cautious.
 - **Evaluation gate.** Every change is scored on recorded model outputs in CI and blocked if results drop.
 
+![A case in the app: the marked photo, how unusual it is, the decision and the source of a claim](docs/images/case.png)
+
 ## Quick start
 
 Needs Docker, [uv](https://docs.astral.sh/uv/), Node 24, [Ollama](https://ollama.com) and about 15 GB
@@ -101,13 +106,15 @@ ollama pull qwen3.5:4b            # local language model, 3.3 GB
 docker compose up --build         # http://localhost:8000
 ```
 
-The times are from one run on a laptop with an RTX 3050. Sign in as `inspector`, `manager` or `engineer` with the password from `.env`.
+`/` is the public homepage, `/demo` the recorded demo and `/inspect` the app. The times are from one run on a laptop with an RTX 3050. Sign in as `inspector`, `manager` or `engineer` with the password from `.env`.
 
 | Task | Command |
 |---|---|
 | Tests | `uv run pytest` (needs the database: `docker compose up -d db`) |
 | Vision results | `uv run aerotrace eval-vision val` |
 | Agent results | `uv run aerotrace eval-agent` |
+| Public pages as a static site | `npm run build:site` in `frontend/` |
+| Browser tests | `npx playwright test` in `frontend/` (needs the running app) |
 | CI gate | `uv run aerotrace gate` |
 | Everything else | `uv run aerotrace --help` |
 
@@ -130,7 +137,7 @@ language model that takes a while on a laptop. The full list is in [docs/LIMITS.
 
 [Evaluation](docs/EVALUATION.md) · [Model card](docs/MODEL_CARD.md) · [Case study](docs/CASE_STUDY.md) ·
 [MCP server](docs/MCP.md) · [Threat model](docs/THREAT_MODEL.md) · [Data and licences](docs/DATA_AND_LICENSES.md) ·
-[Deployment](docs/DEPLOY.md)
+[Deployment](docs/DEPLOY.md) · [Design system](docs/design/DESIGN_SYSTEM.md) · [Design review](docs/design/REVIEW.md)
 
 Code: MIT. The photos are from [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad)
 (CC BY-NC-SA 4.0, non-commercial).

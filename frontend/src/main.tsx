@@ -1,20 +1,26 @@
 import { QueryCache, QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tanstack/react-query";
-import { StrictMode, useEffect, useState } from "react";
+import { lazy, StrictMode, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router";
+import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from "react-router";
 import { ApiError, api, post, type User } from "./api";
+import { type Command, Keys, Palette, Shortcuts } from "./app/Palette";
+import { Forbidden, NotFound, Offline } from "./app/States";
 import "./index.css";
-import { Audit } from "./pages/Audit";
 import { CasePage } from "./pages/Case";
 import { Cases } from "./pages/Cases";
 import { Inspect } from "./pages/Inspect";
 import { Login } from "./pages/Login";
-import { Overview } from "./pages/Overview";
-import { QualityLab } from "./pages/QualityLab";
-import { Loading, Problem } from "./ui";
+import { Icon, Mark } from "./ui/icons";
+import { Loading, Problem, SAFETY } from "./ui/status";
+import { setDark, ThemeSwitch, useDark } from "./ui/theme";
+import { Toasts } from "./ui/toast";
+
+const Overview = lazy(() => import("./pages/Overview").then((m) => ({ default: m.Overview })));
+const QualityLab = lazy(() => import("./pages/QualityLab").then((m) => ({ default: m.QualityLab })));
+const Audit = lazy(() => import("./pages/Audit").then((m) => ({ default: m.Audit })));
 
 const LINKS = [
-  { to: "/", label: "Inspect", key: "i", oversight: false },
+  { to: "/inspect", label: "Inspect", key: "i", oversight: false },
   { to: "/cases", label: "Cases", key: "c", oversight: false },
   { to: "/overview", label: "Overview", key: "o", oversight: true },
   { to: "/quality", label: "Quality lab", key: "q", oversight: true },
@@ -25,19 +31,56 @@ function Shell({ user }: { user: User }) {
   const client = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
-  const [open, setOpen] = useState(false);
-  const links = LINKS.filter((l) => !l.oversight || user.role !== "inspector");
+  const dark = useDark();
+  const [menu, setMenu] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [help, setHelp] = useState(false);
+  const oversight = user.role !== "inspector";
+  const links = LINKS.filter((l) => oversight || !l.oversight);
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  // A new page starts at its top, and screen readers continue there.
+  useEffect(() => {
+    setMenu(false);
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+  }, [location.pathname]);
 
-  // Press g, then the first letter of a page name.
+  const signOut = async () => {
+    await post("/logout", {});
+    client.setQueryData(["me"], null);
+    client.removeQueries({ predicate: (query) => query.queryKey[0] !== "me" });
+    navigate("/signin");
+  };
+  const commands = useMemo<Command[]>(
+    () => [
+      ...links.map((l) => ({ id: l.to.slice(1), label: `Go to ${l.label}`, icon: "arrow" as const, keys: `g ${l.key}`, run: () => navigate(l.to) })),
+      { id: "waiting", label: "Show cases waiting for a decision", icon: "person", run: () => navigate("/cases?status=awaiting_review") },
+      { id: "theme", label: dark ? "Use light mode" : "Use dark mode", icon: dark ? "sun" : "moon", run: () => setDark(!dark) },
+      { id: "shortcuts", label: "Show keyboard shortcuts", icon: "menu", run: () => setHelp(true) },
+      { id: "home", label: "Open the public homepage", icon: "out", run: () => window.location.assign("/") },
+      { id: "signout", label: "Sign out", icon: "cross", run: signOut },
+    ],
+    [dark, user.role],
+  );
+
   useEffect(() => {
     let armed = 0;
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement;
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPalette((open) => !open);
+        return;
+      }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (target.closest("input, textarea, select, [contenteditable]")) return;
-      if (event.key === "g") {
+      if ((event.target as HTMLElement).closest("input:not([type=radio],[type=range]), textarea, select, dialog")) return;
+      if (event.key === "?") setHelp(true);
+      else if (event.key === "g") {
         armed = Date.now();
         return;
       }
@@ -49,93 +92,88 @@ function Shell({ user }: { user: User }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const signOut = async () => {
-    await post("/logout", {});
-    client.setQueryData(["me"], null);
-    client.removeQueries({ predicate: (query) => query.queryKey[0] !== "me" });
-    navigate("/");
-  };
-
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        className="btn btn-main absolute top-2 left-2 z-20 -translate-y-20 focus:translate-y-0"
-      >
+    <div className="flex min-h-dvh flex-col print:block">
+      <a href="#main" className="btn btn-main absolute top-2 left-2 z-30 -translate-y-20 focus:translate-y-0">
         Skip to content
       </a>
-      <header className="border-b bg-sheet">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-stretch px-4 lg:px-6">
-          <NavLink to="/" className="flex items-center gap-2 py-3 pr-8 text-base font-semibold">
-            <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-              <path d="M10 1.5 17.4 5.7v8.6L10 18.5 2.6 14.3V5.7Z" />
-              <circle cx="10" cy="10" r="3.6" />
-              <path d="M10 .5v4M10 15.5v4M.5 10h4M15.5 10h4" className="text-flag" stroke="currentColor" />
-            </svg>
-            AeroTrace
-          </NavLink>
-          <button
-            className="btn my-2 ml-auto md:hidden"
-            aria-expanded={open}
-            aria-controls="nav"
-            onClick={() => setOpen(!open)}
-          >
-            Menu
-          </button>
+      <Offline />
+      <header className="border-b print:hidden" style={{ viewTransitionName: "header" }}>
+        <div className="wrap flex min-h-16 flex-wrap items-center gap-x-2">
+          <a href="/" className="mr-4 flex min-h-11 items-center gap-2 text-base font-semibold" title="Public homepage">
+            <Mark /> AeroTrace
+          </a>
           <nav
             id="nav"
             aria-label="Main"
-            className={`${open ? "flex" : "hidden"} w-full flex-col border-t py-1 md:flex md:w-auto md:flex-row md:border-t-0 md:py-0`}
+            className={`${menu ? "flex" : "hidden"} order-last w-full flex-col border-t py-2 lg:order-none lg:flex lg:w-auto lg:flex-row lg:border-0 lg:py-0`}
           >
-            {links.map((link) => (
+            {links.map((l) => (
               <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === "/"}
+                key={l.to}
+                to={l.to}
                 className={({ isActive }) =>
-                  `flex items-center border-b-2 px-3 py-2.5 md:pt-3 ${isActive ? "border-accent font-semibold" : "border-transparent text-ink-2 hover:text-ink"}`
+                  `flex min-h-11 items-center px-3 hover:text-ink ${isActive ? "font-medium text-ink underline decoration-accent decoration-2 underline-offset-8" : "text-ink-2"}`
                 }
               >
-                {link.label}
+                {l.label}
               </NavLink>
             ))}
+            <button type="button" className="flex min-h-11 items-center px-3 text-ink-2 lg:hidden" onClick={signOut}>
+              Sign out ({user.role})
+            </button>
           </nav>
-          <div className={`${open ? "flex" : "hidden"} items-center gap-3 py-2 md:ml-auto md:flex`}>
-            <span className="text-ink-2">
-              {user.username === user.role ? user.role : `${user.username}, ${user.role}`}
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <button type="button" className="btn btn-bare max-xl:btn-icon text-ink-2" aria-label="Search cases and commands" onClick={() => setPalette(true)}>
+              <Icon name="search" />
+              <span className="flex items-center gap-2 font-normal max-xl:hidden">
+                Search <Keys keys="Ctrl K" />
+              </span>
+            </button>
+            <ThemeSwitch />
+            <span className="ml-3 hidden items-center gap-3 lg:flex">
+              <span className="text-ink-2">{user.username === user.role ? user.role : `${user.username}, ${user.role}`}</span>
+              <button type="button" className="btn" onClick={signOut}>
+                Sign out
+              </button>
             </span>
-            <button className="btn" onClick={signOut}>
-              Sign out
+            <button type="button" className="btn btn-icon lg:hidden" aria-label="Menu" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>
+              <Icon name={menu ? "cross" : "menu"} />
             </button>
           </div>
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 lg:px-6">
-        <Routes>
-          <Route path="/" element={<Inspect />} />
-          <Route path="/cases" element={<Cases />} />
-          <Route path="/cases/:id" element={<CasePage user={user} />} />
-          {user.role !== "inspector" && (
-            <>
-              <Route path="/overview" element={<Overview />} />
-              <Route path="/quality" element={<QualityLab />} />
-              <Route path="/audit" element={<Audit />} />
-            </>
-          )}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+      <main id="main" ref={main} tabIndex={-1} className="wrap flex-1 pt-8 pb-20 outline-none print:max-w-none print:p-0">
+        <Suspense fallback={<Loading what="the page" />}>
+          <Routes>
+            <Route path="/signin" element={<Navigate to="/inspect" replace />} />
+            <Route path="/inspect" element={<Inspect />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage user={user} />} />
+            {LINKS.filter((l) => l.oversight).map(({ to }) => (
+              <Route
+                key={to}
+                path={to}
+                element={!oversight ? <Forbidden user={user} /> : to === "/overview" ? <Overview /> : to === "/quality" ? <QualityLab /> : <Audit />}
+              />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
-      <Footer />
+      <footer className="border-t print:hidden">
+        <p className="wrap py-5 text-xs text-ink-2">
+          {SAFETY} Photos: MVTec AD, CC BY-NC-SA 4.0. Part records, limits and past cases are synthetic.
+        </p>
+      </footer>
+      <Palette open={palette} onClose={() => setPalette(false)} commands={commands} />
+      <Shortcuts open={help} onClose={() => setHelp(false)} commands={commands} />
+      <Toasts />
     </div>
   );
 }
 
-const Footer = () => (
-  <footer className="border-t px-4 py-3 text-center text-[13px] text-ink-2">
-    Portfolio project on public data. Not a certified airworthiness tool: do not use it to accept or
-    reject real aircraft parts.
-  </footer>
-);
+let expired = false;
 
 function App() {
   const me = useQuery({
@@ -147,20 +185,17 @@ function App() {
       }),
     staleTime: Infinity,
   });
-  if (me.isPending) return <Loading what="AeroTrace" />;
+  if (me.isPending) return <div className="wrap py-10"><Loading what="AeroTrace" rows={3} /></div>;
   if (me.isError)
     return (
-      <div className="mx-auto max-w-xl p-6">
+      <div className="wrap py-10">
         <Problem error={me.error} retry={() => me.refetch()} />
+        <Link to="/demo" reloadDocument className="link mt-4 inline-flex min-h-11 items-center">
+          Watch a recorded inspection instead
+        </Link>
       </div>
     );
-  if (!me.data)
-    return (
-      <div className="flex min-h-dvh flex-col">
-        <Login />
-        <Footer />
-      </div>
-    );
+  if (!me.data) return <Login expired={expired} onDone={() => (expired = false)} />;
   return <Shell user={me.data} />;
 }
 
@@ -168,12 +203,15 @@ const client: QueryClient = new QueryClient({
   // An expired session leads to the sign-in page, whichever request notices it first.
   queryCache: new QueryCache({
     onError: (error) => {
-      if (error instanceof ApiError && error.status === 401) client.setQueryData(["me"], null);
+      if (error instanceof ApiError && error.status === 401 && client.getQueryData(["me"])) {
+        expired = true;
+        client.setQueryData(["me"], null);
+      }
     },
   }),
   defaultOptions: {
     queries: {
-      retry: (count, error) => count < 2 && !(error instanceof ApiError && error.status in { 401: 1, 403: 1, 404: 1 }),
+      retry: (count, error) => count < 2 && !(error instanceof ApiError && [401, 403, 404, 422].includes(error.status)),
       refetchOnWindowFocus: false,
     },
   },
@@ -182,7 +220,8 @@ const client: QueryClient = new QueryClient({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>
-      <BrowserRouter>
+      {/* Page changes happen at once, so the image can move from the list to the case. */}
+      <BrowserRouter useTransitions={false}>
         <App />
       </BrowserRouter>
     </QueryClientProvider>
