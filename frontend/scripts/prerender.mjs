@@ -1,4 +1,5 @@
 // Puts the finished HTML of the public pages into the built files.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
@@ -9,6 +10,10 @@ const { pages } = await import(pathToFileURL(resolve("node_modules/.prerender/se
 const isStatic = existsSync(resolve(out, "404.html"));
 const { homepage } = JSON.parse(readFileSync("package.json", "utf8"));
 const site = (process.env.SITE_URL ?? (isStatic ? (homepage ?? "") : "")).replace(/\/$/, "");
+// The static site carries the theme script inside each page, so the first paint waits for no request.
+// The security header then allows exactly this script, by its hash.
+const theme = readFileSync(resolve(out, "theme.js"), "utf8").replace(/\r\n/g, "\n").trim();
+const themeHash = `sha256-${createHash("sha256").update(theme).digest("base64")}`;
 const address = { "index.html": "/", "demo.html": "/demo" };
 for (const [file, render] of Object.entries(pages)) {
   const path = resolve(out, file);
@@ -18,6 +23,7 @@ for (const [file, render] of Object.entries(pages)) {
   // The page is readable before any script runs, so text, styles and the first photo come first.
   const lean = html
     .replace(/<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (_, file) => `<style>${readFileSync(resolve(out, file), "utf8")}</style>`)
+    .replace(/<script src="\/theme\.js"><\/script>/, (tag) => (isStatic ? `<script>${theme}</script>` : tag))
     .replace(/<link rel="modulepreload"/g, '<link rel="modulepreload" fetchpriority="low"')
     .replace('<script type="module"', '<script type="module" fetchpriority="low"')
     .replace("</head>", () => (address[file] && site ? `  <link rel="canonical" href="${site}${address[file]}" />\n    <meta property="og:url" content="${site}${address[file]}" />\n  </head>` : "</head>"));
@@ -29,7 +35,7 @@ if (existsSync(resolve(out, "app.html")))
 // Files that only a static host reads.
 if (isStatic) {
   const headers = `/*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' '${themeHash}'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

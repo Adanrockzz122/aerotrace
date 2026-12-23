@@ -8,6 +8,8 @@ export default defineConfig({
   workers: 1,
   outputDir: "../test-results",
   use: {
+    // PW_BROWSER=firefox or webkit runs the public tests in another engine.
+    browserName: (process.env.PW_BROWSER ?? "chromium") as "chromium" | "firefox" | "webkit",
     baseURL: process.env.AEROTRACE_URL ?? "http://127.0.0.1:8000",
     viewport: { width: 1360, height: 850 },
     screenshot: "only-on-failure",
