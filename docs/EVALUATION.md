@@ -177,6 +177,7 @@ with different seeds. A range in brackets is the lowest and highest run.
 
 | Command | Needs |
 |---|---|
+| `uv run aerotrace report` | everything below except the final test, then the tables |
 | `uv run aerotrace eval-vision val`, then `test` | data and models |
 | `uv run aerotrace eval-retrieval` | database |
 | `uv run aerotrace eval-verifier` | models |

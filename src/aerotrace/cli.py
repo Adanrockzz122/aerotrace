@@ -98,7 +98,14 @@ def _samples(args: argparse.Namespace) -> None:
 def _load_test(args: argparse.Namespace) -> None:
     from aerotrace.load_test import run
 
-    run(args.url)
+    run(args.url, args.container)
+
+
+def _report(args: argparse.Namespace) -> None:
+    """Everything except the final test photos and the load test, then the tables."""
+    args.split, args.runs = "val", 3
+    for step in (_eval_vision, _eval_retrieval, _eval_verifier, _eval_agent, _tables):
+        step(args)
 
 
 def _tables(args: argparse.Namespace) -> None:
@@ -149,6 +156,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], None], str]] = {
     "eval-verifier": (_eval_verifier, "compare the claim checker with labelled pairs"),
     "eval-prepare": (_eval_prepare, "freeze vision findings and write the agent cases"),
     "eval-agent": (_eval_agent, "compare the four agent systems live and record every output"),
+    "report": (_report, "run every evaluation except the final test, then write the tables"),
     "load-test": (_load_test, "measure a running server"),
     "tables": (_tables, "write the result tables in README.md and docs from the reports"),
     "gate": (_gate, "score the recorded agent outputs with today's code, for CI"),
@@ -192,6 +200,9 @@ def main() -> None:
             command.add_argument("--record", action="store_true")
         if name == "load-test":
             command.add_argument("--url", default="http://127.0.0.1:8000")
+            command.add_argument(
+                "--container", help="also report the peak memory of this container"
+            )
         if name == "tune":
             command.add_argument(
                 "what", choices=["detector", "types"], nargs="?", default="detector"
