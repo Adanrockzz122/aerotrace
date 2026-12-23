@@ -1,0 +1,42 @@
+{
+ "machine": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel, server and test on the same laptop",
+ "steps": [
+  {
+   "users": 1,
+   "requests_per_second": 143.9,
+   "p50_ms": 4.8,
+   "p95_ms": 10.0,
+   "errors": 0
+  },
+  {
+   "users": 5,
+   "requests_per_second": 148.5,
+   "p50_ms": 26.6,
+   "p95_ms": 84.3,
+   "errors": 0
+  },
+  {
+   "users": 20,
+   "requests_per_second": 119.6,
+   "p50_ms": 150.1,
+   "p95_ms": 323.5,
+   "errors": 0
+  },
+  {
+   "users": 50,
+   "requests_per_second": 131.4,
+   "p50_ms": 363.6,
+   "p95_ms": 595.0,
+   "errors": 0
+  }
+ ],
+ "uploads": {
+  "sent": 12,
+  "refused_by_rate_limit": 1,
+  "finished": 11,
+  "photos_per_minute": 4.0,
+  "wait_s_p50": 88.8,
+  "wait_s_max": 158.2
+ },
+ "container_peak_memory_gib": 1.16
+}

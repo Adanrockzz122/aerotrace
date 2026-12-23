@@ -70,6 +70,10 @@ Stored images also cost money above 0.5 GB in Artifact Registry. Delete old vers
 
 **Undo:** `gcloud run services delete aerotrace --region us-central1`, then delete the Neon project.
 
+**Expect it to be slow.** The same container limited to 1 CPU and 2 GiB on the laptop analysed
+4.0 photos per minute, with a peak of 1.16 GiB (`reports/load_test_1cpu.json`). A cloud CPU
+can be slower still. This was not tested on Cloud Run itself.
+
 **Known limit:** uploaded photos live on the instance's temporary disk and disappear when it stops.
 The case, measurements and audit log stay in the database.
 
