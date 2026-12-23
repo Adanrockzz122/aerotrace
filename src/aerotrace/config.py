@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     # Set only behind one proxy that adds the visitor's address, such as Cloud Run.
     behind_proxy: bool = False
 
+    # Use less memory and somewhat more time per photo. The container turns this on.
+    low_memory: bool = False
+
     max_upload_mb: int = 10
     agent_timeout_s: float = 180.0
     session_hours: int = 8

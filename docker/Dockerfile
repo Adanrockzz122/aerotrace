@@ -22,7 +22,8 @@ COPY models ./models
 COPY reports ./reports
 COPY evals/samples ./evals/samples
 RUN mkdir data && chown app data
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 AEROTRACE_HOME=/app
+# MALLOC_ARENA_MAX keeps freed memory from staying with every thread.
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 AEROTRACE_HOME=/app AEROTRACE_LOW_MEMORY=true MALLOC_ARENA_MAX=2
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=40s CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:'+__import__('os').environ.get('PORT','8000')+'/api/health/live', timeout=4)"]

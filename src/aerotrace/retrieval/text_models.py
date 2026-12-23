@@ -3,9 +3,9 @@
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
 from tokenizers import Padding, Tokenizer, Truncation
 
+from aerotrace.vision.backbone import cpu_session
 from aerotrace.vision.patchcore import l2_normalise
 from aerotrace.vision.types import FloatArray
 
@@ -17,9 +17,7 @@ class _TextModel:
     def __init__(self, folder: Path, max_tokens: int) -> None:
         self.tokenizer = Tokenizer.from_file(folder / "tokenizer.json").compile()
         self.truncation = Truncation(max_tokens)
-        self.session = ort.InferenceSession(
-            str(folder / "model.onnx"), providers=["CPUExecutionProvider"]
-        )
+        self.session = cpu_session(folder / "model.onnx")
         self.inputs = {i.name for i in self.session.get_inputs()}
 
     def run(self, texts: list[str] | list[tuple[str, str]]) -> FloatArray:

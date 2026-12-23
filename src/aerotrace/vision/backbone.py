@@ -6,18 +6,25 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 
+from aerotrace.config import get_settings
 from aerotrace.vision.patchcore import l2_normalise, neighbourhood_average
 from aerotrace.vision.preprocess import to_model_input
 from aerotrace.vision.types import PATCH, ByteArray, FloatArray
 
 
+def cpu_session(path: Path, threads: int = 0) -> ort.InferenceSession:
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = threads
+    if get_settings().low_memory:
+        # Give memory back after each run instead of keeping the peak. Results are the same.
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+    return ort.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
+
+
 class OnnxBackbone:
     def __init__(self, path: Path, threads: int = 0) -> None:
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = threads
-        self.session = ort.InferenceSession(
-            str(path), sess_options=options, providers=["CPUExecutionProvider"]
-        )
+        self.session = cpu_session(path, threads)
 
     def __call__(self, batch: FloatArray) -> list[FloatArray]:
         """Raw patch vectors and last-layer patch vectors (n, patches, d), image vectors (n, d)."""
