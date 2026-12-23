@@ -17,6 +17,6 @@ dist-site/
 frontend/test-results/
 frontend/playwright-report/
 *.log
-/test-results/
-/test-results-public/
+/test-results*/
+/test-results*/
 .wrangler/
