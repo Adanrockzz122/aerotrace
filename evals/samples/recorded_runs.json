@@ -1,0 +1,4924 @@
+[
+ {
+  "image_sha256": "ea5d22fda1c4a6b0e94eec3510e228eb09f5df4eddea4e5e7d8c9a4b4b2be28f",
+  "part_number": "MN-1042",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T05:59:34.632372+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.6053 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.4999). 3 marked region(s).",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The automated inspection marked 3 regions with an anomaly score of 0.6053 against a threshold of 0.40724.",
+     "citations": [
+      "F1"
+     ]
+    },
+    {
+     "text": "Scratches covering up to 8.0% of the image area are accepted for this part.",
+     "citations": [
+      "P1"
+     ]
+    },
+    {
+     "text": "Three marked regions cover 7.869% of the image area.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "The measured area of 7.869% is within the 8.0% limit, so the action is accept.",
+     "citations": [
+      "M1"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.6053 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.4999). 3 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Lobed lock nut. Material: carbon steel, zinc plated. Holds brackets on ground equipment. Rule: Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework. Rule: Discoloration covering up to 3.0% of the image area is accepted. Larger areas go to rework for cleaning and replating. Rule: Bent nuts are rejected at any size. Rule: Nuts found upside down go to rework to be turned over and inspected again.",
+     "title": "Part record MN-1042",
+     "source": {
+      "synthetic": true,
+      "part_number": "MN-1042"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "3 marked region(s) covering 7.869% of the image. Largest region 7.751%, longest side 232.8 px. No physical scale is available. Rule for this part: Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework. The measured 7.869% is within the 8.0% limit, so the action is accept.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "scratch",
+      "region_count": 3,
+      "limit_comparisons": [
+       {
+        "rule": "Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework.",
+        "result": "within",
+        "rule_action": "accept",
+        "limit_area_percent": 8.0
+       }
+      ],
+      "longest_region_px": 232.8,
+      "total_area_percent": 7.869,
+      "largest_region_percent": 7.751
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Several fine parallel scratches near the bore. Cause: A metal hand tool slipped during sorting. Marked area 9.83%. Final action: rework.",
+     "title": "Past case PC-005, closed 2025-06-10",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-005"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Curved scratch on one lobe. Cause: A metal hand tool slipped during sorting. Marked area 9.98%. Final action: rework.",
+     "title": "Past case PC-003, closed 2025-07-09",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-003"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Several fine parallel scratches near the bore. Cause: A worn feeder rail touched the face. Marked area 3.81%. Final action: accept.",
+     "title": "Past case PC-002, closed 2024-02-26",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-002"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "Hex Nut & Wing Nut Temporary Sheet Fasteners Hex nut and wing nut fasteners are used to temporarily fasten sheets of metal when higher clamp up pressure is required. [Figure 4-73] Hex nut fasteners provide up to 300 pounds of clamping force with the advantage of quick installation and removal with a hex nut runner. Wing nut sheet metal fasteners, characterized by wing shaped protrusions, not only provide Figure 4-73. Hex nut fastener. a consistent clamping force from 0 to 300 pounds, but the aircraft technician can turn and tighten these fasteners by hand. Cleco hex nut fasteners are identical to Cleco wing nut fasteners, but the Cleco hex nut can be used with pneumatic Cleco installers.",
+     "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+     "source": {
+      "score": 1.3551,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Sheet Metal Holding Devices > Reusable Sheet Metal Fasteners > Hex Nut & Wing Nut Temporary Sheet Fasteners",
+      "chunk_id": "faa-h-8083-31b:00510",
+      "document": "FAA-H-8083-31B",
+      "page_end": 191,
+      "page_start": 191
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "nuts. The lockbolt is generally used in wing splice fittings, landing gear fittings, fuel cell fittings, longerons, beams, skin splice plates, and other major structural attachment. Often called huckbolts, lockbolts are manufactured by companies such as Cherry® Aerospace (Cherry® Lockbolt), Alcoa Fastening Systems (Hucktite® Lockbolt System), and SPS Technologies. Used primarily for heavily stressed structures that require higher shear and clamp-up values than can be obtained with rivets, the lockbolt and Hi-lok® are often used for similar applications. Lockbolts are made in various head styles, alloys, and finishes. The lockbolt requires a pneumatic hammer or pull gun for installation. Lockbolts have their own grip gauge and an installation tool is required for their installation. [Figure 4-106] When installed, the lockbolt is rigidly and permanently locked in place. Three types of lockbolts are commonly used: pull-type, stump-type, and blind-type. The pull-type lockbolt is mainly used in aircraft and primary and secondary structure. It is installed very rapidly and has approximately one-half the weight of equivalent AN steel bolts and nuts. A special pneumatic pull gun is required for installation of this type lockbolt, which can be performed by one operator since buckling is not required. The stump-type lockbolt, although not having the extended stem with pull grooves, is a companion fastener to the pulltype lockbolt. It is used primarily where clearance does not permit effective installation of the pull-type lockbolt. It is driven with a standard pneumatic riveting hammer, with a hammer set attached for swaging the collar into the pin locking grooves, and a bucking bar.",
+     "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+     "source": {
+      "score": -0.3978,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners > Pin Fastening Systems (High-Shear Fasteners)",
+      "chunk_id": "faa-h-8083-31b:00577",
+      "document": "FAA-H-8083-31B",
+      "page_end": 213,
+      "page_start": 213
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY. Intergranular corrosion in aluminum alloys often originates at countersunk areas where steel fasteners are used. a. When corrosion is found around a fixed fastener head, the fastener must be removed to ensure corrosion removal. All corrosion must be removed to prevent further corrosion and loss of structural strength. To reduce the recurrence of corrosion, the panel should receive a chemical conversion coating, be primed, and have the fasteners installed wet with sealant. b. Each time removable steel fasteners are removed from access panels, they should be inspected for condition of the plating. If mechanical or plating damage is evident, replace the fastener. One of the following fastener installation methods should be used: (1) Brush a corrosion-preventive compound on the substructure around and in the fastener hole, start the fastener, apply a bead of sealant to the fastener countersink, and set and torque the fastener within the working time of the sealant (this is the preferred method). (2) Apply the corrosion-preventive compound to the substructure and fastener, and set and torque the fastener. (3) Apply a coating of primer to the fastener, and, while wet with primer, set and torque the fastener.",
+     "title": "AC 43.13-1B, 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY, PDF page 337",
+     "source": {
+      "score": -1.5934,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 6. CORROSION, INSPECTION, AND PROTECTION > SECTION 8. ALUMINUM AND ALUMINUM ALLOYS > 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY",
+      "chunk_id": "ac-43.13-1b:00502",
+      "document": "AC 43.13-1B",
+      "page_end": 337,
+      "page_start": 337
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01639,
+    "type_runner_up": "color",
+    "type_similarity": 0.4999,
+    "calibration_size": 60
+   },
+   "model_action": "accept",
+   "action_reason": {
+    "text": "Scratches covering up to 8.0% of the image area are accepted, and the measured 7.869% is within this limit.",
+    "citations": [
+     "P1",
+     "M1"
+    ]
+   },
+   "possible_causes": [
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "citations": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "text": "A worn feeder rail touched the face.",
+     "citations": [
+      "C3"
+     ]
+    }
+   ],
+   "escalation_reasons": [],
+   "recommended_action": "accept",
+   "suggested_defect_type": "scratch"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "Automated image inspection found a scratch on part MN-1042.",
+     "field": "finding",
+     "score": 0.399,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "F1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "The automated inspection marked 3 regions with an anomaly score of 0.6053 against a threshold of 0.40724.",
+     "field": "evidence.0",
+     "score": 0.533,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scratches covering up to 8.0% of the image area are accepted for this part.",
+     "field": "evidence.1",
+     "score": 0.966,
+     "problem": "",
+     "citations": [
+      "P1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Three marked regions cover 7.869% of the image area.",
+     "field": "evidence.2",
+     "score": 0.893,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The measured area of 7.869% is within the 8.0% limit, so the action is accept.",
+     "field": "evidence.3",
+     "score": 0.943,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "field": "possible_causes.0",
+     "score": 0.995,
+     "problem": "",
+     "citations": [
+      "C1",
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A worn feeder rail touched the face.",
+     "field": "possible_causes.1",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Scratches covering up to 8.0% of the image area are accepted, and the measured 7.869% is within this limit.",
+     "field": "action_reason",
+     "score": 0.993,
+     "problem": "",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": true
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": []
+  },
+  "usage": {
+   "llm_ms": 87199.9,
+   "llm_calls": 3,
+   "tokens_in": 4456,
+   "tokens_out": 937,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.6053 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.4999). 3 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a scratch but does not confirm it with measurements. The part record (P) and region measurements (M) are required to determine if the defect exceeds acceptance limits. Since the specific defect type is suggested but unverified by data, search_standards queries are needed for background on scratches in metal nuts. This matches the 'Any other defect type' protocol.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "scratches in metal nuts fasteners"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-1042",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-1042"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "fbfd63b9-6330-46a1-a5b1-4d79d0bc9155"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-005, closed 2025-06-10",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-003, closed 2025-07-09",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-002, closed 2024-02-26",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "scratch",
+      "area_percent": 7.869
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "AC 43.13-1B, 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY, PDF page 337",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "scratches in metal nuts fasteners"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: accept",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An automated image inspection found a scratch on part MN-1042.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The scratch covers 7.869% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Scratches covering up to 8.0% of the image area are accepted for this part.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "The measured area of 7.869% is within the 8.0% limit.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "A past case with similar scratches and a larger marked area resulted in rework.",
+        "citations": [
+         "C1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Scratches covering up to 8.0% of the image area are accepted, and the measured 7.869% is within this limit.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "A metal hand tool slipped during sorting.",
+        "citations": [
+         "C1",
+         "C2"
+        ]
+       },
+       {
+        "text": "A worn feeder rail touched the face.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "accept"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "6 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "An automated image inspection found a scratch on part MN-1042.",
+       "field": "finding",
+       "score": 0.384,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "F1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "A past case with similar scratches and a larger marked area resulted in rework.",
+       "field": "evidence.3",
+       "score": 0.339,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "resume",
+    "summary": "Continuing from the last saved step",
+    "detail": {}
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: accept",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "Automated image inspection found a scratch on part MN-1042.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The automated inspection marked 3 regions with an anomaly score of 0.6053 against a threshold of 0.40724.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "Scratches covering up to 8.0% of the image area are accepted for this part.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "Three marked regions cover 7.869% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The measured area of 7.869% is within the 8.0% limit, so the action is accept.",
+        "citations": [
+         "M1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Scratches covering up to 8.0% of the image area are accepted, and the measured 7.869% is within this limit.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "A metal hand tool slipped during sorting.",
+        "citations": [
+         "C1",
+         "C2"
+        ]
+       },
+       {
+        "text": "A worn feeder rail touched the face.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "accept"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "7 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Automated image inspection found a scratch on part MN-1042.",
+       "field": "finding",
+       "score": 0.399,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "F1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: accept",
+    "detail": {
+     "escalation_reasons": []
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "f5de36a170ab4d25e703df512351a71c958dfe1b741df2879d0d363d96cdd85f",
+  "part_number": "MN-1042",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:00:23.841488+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The suggested defect type is unknown with a similarity score of 0.32.",
+     "citations": [
+      "F1"
+     ]
+    },
+    {
+     "text": "A single marked region covers 1.215% of the image area.",
+     "citations": [
+      "M1"
+     ]
+    }
+   ],
+   "unknowns": [
+    "The specific defect type of the anomaly."
+   ],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.47724 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: unknown (similarity 0.32). 1 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Lobed lock nut. Material: carbon steel, zinc plated. Holds brackets on ground equipment. Rule: Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework. Rule: Discoloration covering up to 3.0% of the image area is accepted. Larger areas go to rework for cleaning and replating. Rule: Bent nuts are rejected at any size. Rule: Nuts found upside down go to rework to be turned over and inspected again.",
+     "title": "Part record MN-1042",
+     "source": {
+      "synthetic": true,
+      "part_number": "MN-1042"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "1 marked region(s) covering 1.215% of the image. Largest region 1.215%, longest side 146.9 px. No physical scale is available. No acceptance limit on file applies to unknown.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "unknown",
+      "region_count": 1,
+      "limit_comparisons": [],
+      "longest_region_px": 146.9,
+      "total_area_percent": 1.215,
+      "largest_region_percent": 1.215
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "fine sand. The eroded area is rough and may be lined in the direction in which the foreign material moved relative to the surface. • Chattering—breakdown or deterioration of metal surface by vibratory or chattering action. Although chattering may give the general appearance of metal loss or surface cracking, usually, neither has occurred. • Galling—breakdown (or build-up) of metal surfaces due to excessive friction between two parts having relative motion. Particles of the softer metal are torn loose and welded to the harder metal. • Gouge—groove in, or breakdown of, a metal surface from contact with foreign material under heavy pressure. Usually it indicates metal loss but may be largely the displacement of material. • Inclusion—presence of foreign or extraneous material wholly within a portion of metal. Such material is introduced during the manufacture of rod, bar or tubing by rolling or forging. • Nick—local break or notch on an edge. Usually it involves the displacement of metal rather than loss. • Pitting—sharp, localized breakdown (small, deep cavity) of metal surface, usually with defined edges. • Scratch—slight tear or break in metal surface from light, momentary contact by foreign material. • Score—deeper (than scratch) tear or break in metal surface from contact under pressure. May show discoloration from temperature produced by friction. • Stain—a change in color, locally causing a noticeably different appearance from the surrounding area.",
+     "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF pages 251-252",
+     "source": {
+      "score": -1.7524,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Basic Principles of Sheet Metal Repair > Types of Damage & Defects",
+      "chunk_id": "faa-h-8083-31b:00699",
+      "document": "FAA-H-8083-31B",
+      "page_end": 252,
+      "page_start": 251
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "depressions in a surface, usually produced by a part having a small radius in contact with the surface under high load. • Burnishing—polishing of one surface by sliding contact with a smooth, harder surface. Usually there is no displacement or removal of metal. • Burr—a small, thin section of metal extending beyond a regular surface, usually located at a corner or on the edge of a hole. • Corrosion—loss of metal from the surface by chemical or electrochemical action. The corrosion products generally are easily removed by mechanical means. Iron rust is an example of corrosion. • Crack—a physical separation of two adjacent portions of metal, evidenced by a fine or thin line across the surface caused by excessive stress at that point. It may extend inward from the surface from a few thousandths of an inch to completely through the section thickness. • Cut—loss of metal, usually to an appreciable depth over a relatively long and narrow area, by mechanical means, as would occur with the use of a saw blade, chisel, or sharp-edged stone striking a glancing blow. • Dent—indentation in a metal surface produced by an object striking with force. The surface surrounding the indentation is usually slightly upset. • Erosion—loss of metal from the surface by mechanical action of foreign objects, such as grit or fine sand. The eroded area is rough and may be lined in the direction in which the foreign material moved relative to the surface.",
+     "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+     "source": {
+      "score": -2.3127,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Basic Principles of Sheet Metal Repair > Types of Damage & Defects",
+      "chunk_id": "faa-h-8083-31b:00698",
+      "document": "FAA-H-8083-31B",
+      "page_end": 251,
+      "page_start": 251
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "indications of internal injury must be watched for and correctly interpreted. When found, an investigation of the substructure in the vicinity should be made and corrective action taken. Warped wings are usually indicated by the presence of parallel skin wrinkles running diagonally across the wings and extending over a major area. This condition may develop from unusually violent maneuvers, extremely rough air, or extra hard landings. While there may be no actual rupture of any part of the structure, it may be distorted and weakened. Similar failures may also occur in fuselages. Small cracks in the skin covering may be caused by vibration and they are frequently found leading away from rivets. Aluminum alloy surfaces having chipped protective coating, scratches, or worn spots that expose the surface of the metal should be recoated at once, as corrosion may develop rapidly. The same principle is applied to aluminum clad (Alclad™) surfaces. Scratches, which penetrate the pure aluminum surface layer, permit corrosion to take place in the alloy beneath. A simple visual inspection cannot accurately determine if suspected cracks in major structural members actually exist or the full extent of the visible cracks. Eddy current and ultrasonic inspection techniques are used to find hidden damage. • Brinelling—occurrence of shallow, spherical depressions in a surface, usually produced by a part having a small radius in contact with the surface under high load.",
+     "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+     "source": {
+      "score": -2.4825,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Basic Principles of Sheet Metal Repair > Types of Damage & Defects",
+      "chunk_id": "faa-h-8083-31b:00697",
+      "document": "FAA-H-8083-31B",
+      "page_end": 251,
+      "page_start": 251
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01639,
+    "type_runner_up": "color",
+    "type_similarity": 0.32,
+    "calibration_size": 60
+   },
+   "model_action": "escalate",
+   "action_reason": {
+    "text": "The drafted reason was not supported by the evidence, so it was removed.",
+    "citations": []
+   },
+   "possible_causes": [],
+   "escalation_reasons": [
+    "The defect type is unknown."
+   ],
+   "recommended_action": "escalate",
+   "suggested_defect_type": "unknown"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
+     "field": "finding",
+     "score": 0.886,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The suggested defect type is unknown with a similarity score of 0.32.",
+     "field": "evidence.0",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A single marked region covers 1.215% of the image area.",
+     "field": "evidence.1",
+     "score": 0.795,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "No physical scale is available for measurement comparison.",
+     "field": "evidence.2",
+     "score": 0.304,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "M1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Handbook passages describe damage types but do not provide specific acceptance limits for this part.",
+     "field": "evidence.3",
+     "score": 0.106,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "supported": false
+    },
+    {
+     "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+     "field": "action_reason",
+     "score": 0.289,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": false
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": [
+    "The defect type is unknown."
+   ]
+  },
+  "usage": {
+   "llm_ms": 33694.5,
+   "llm_calls": 3,
+   "tokens_in": 3938,
+   "tokens_out": 802,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.47724 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: unknown (similarity 0.32). 1 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "resume",
+    "summary": "Continuing from the last saved step",
+    "detail": {}
+   },
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.47724 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: unknown (similarity 0.32). 1 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) states the suggested defect type is 'unknown' with a similarity score of 0.32. Since the defect type is not identified, I must collect evidence to determine if it exists and what it is. The plan requires getting part info for rules, comparing regions against those rules, searching standards for background on unknown defects in metal nuts, and finding similar past cases.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "unknown damage type in metal nut"
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-1042",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-1042"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "f3e37406-5db4-46f5-8557-687160d47143"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF pages 251-252",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "unknown damage type in metal nut"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 0 new item(s)",
+    "detail": {
+     "evidence": [],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "unknown",
+      "area_percent": 1.215
+     }
+    }
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) states the suggested defect type is 'unknown' with a similarity score of 0.32. Since the defect type is not identified, I must collect evidence to determine if it exists and what it is. The plan requires getting part info for rules, comparing regions against those rules, searching standards for background on unknown defects in metal nuts, and finding similar past cases.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "unknown damage type in metal nut"
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-1042",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-1042"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "f3e37406-5db4-46f5-8557-687160d47143"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF pages 251-252",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "unknown damage type in metal nut"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 0 new item(s)",
+    "detail": {
+     "evidence": [],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "unknown",
+      "area_percent": 1.215
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is unknown with a similarity score of 0.32.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "A single marked region covers 1.215% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "No acceptance limit on file applies to unknown defect types.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
+        "citations": [
+         "S1",
+         "S2",
+         "S3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "The specific defect type of the anomaly.",
+       "Whether the anomaly requires rework or rejection based on its nature."
+      ],
+      "action_reason": {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "3 of 6 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "No acceptance limit on file applies to unknown defect types.",
+       "field": "evidence.2",
+       "score": 0.419,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "M1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
+       "field": "evidence.3",
+       "score": 0.103,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "S1",
+        "S2",
+        "S3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "field": "action_reason",
+       "score": 0.289,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1",
+        "M1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": [
+      "The defect type is unknown."
+     ]
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is unknown with a similarity score of 0.32.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "A single marked region covers 1.215% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "No acceptance limit on file applies to unknown defect types.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
+        "citations": [
+         "S1",
+         "S2",
+         "S3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "The specific defect type of the anomaly.",
+       "Whether the anomaly requires rework or rejection based on its nature."
+      ],
+      "action_reason": {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "3 of 6 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "No acceptance limit on file applies to unknown defect types.",
+       "field": "evidence.2",
+       "score": 0.419,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "M1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
+       "field": "evidence.3",
+       "score": 0.103,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "S1",
+        "S2",
+        "S3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "field": "action_reason",
+       "score": 0.289,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1",
+        "M1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": [
+      "The defect type is unknown."
+     ]
+    }
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is unknown with a similarity score of 0.32.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "A single marked region covers 1.215% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "No physical scale is available for measurement comparison.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Handbook passages describe damage types but do not provide specific acceptance limits for this part.",
+        "citations": [
+         "S1",
+         "S2",
+         "S3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "The specific defect type of the anomaly."
+      ],
+      "action_reason": {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "3 of 6 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "No physical scale is available for measurement comparison.",
+       "field": "evidence.2",
+       "score": 0.304,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "M1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Handbook passages describe damage types but do not provide specific acceptance limits for this part.",
+       "field": "evidence.3",
+       "score": 0.106,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "S1",
+        "S2",
+        "S3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
+       "field": "action_reason",
+       "score": 0.289,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1",
+        "M1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": [
+      "The defect type is unknown."
+     ]
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: escalate",
+    "detail": {
+     "escalation_reasons": [
+      "The defect type is unknown."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "3f43509008cbba0d8b1715f71c86be0e710b5c30e1f5a70423c60d287ea32555",
+  "part_number": "MN-2210",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:01:12.629639+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly score of 0.56389 was found against a threshold of 0.40724.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The suggested defect type is bent with a similarity of 0.5178.",
+     "citations": [
+      "F1"
+     ]
+    },
+    {
+     "text": "Three marked regions cover 4.367% of the image.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "The largest region has a longest side of 170.5 px.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "Bent nuts are rejected at any size.",
+     "citations": [
+      "P1"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part MN-2210 (metal nut). Route: needs investigation. Anomaly score 0.56389 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: bent (similarity 0.5178). 3 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Two lobes bent upward. Cause: The nut was clamped off centre in a fixture. Marked area 4.8%. Final action: reject.",
+     "title": "Past case PC-018, closed 2025-08-03",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-018"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. One lobe bent out of plane. Cause: A pallet edge struck the part. Marked area 2.35%. Final action: reject.",
+     "title": "Past case PC-016, closed 2025-03-12",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-016"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Rim deformed on one side. Cause: A pallet edge struck the part. Marked area 1.88%. Final action: reject.",
+     "title": "Past case PC-014, closed 2024-08-21",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-014"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Lobed lock nut, bearing housing. Material: alloy steel, cadmium plated. Holds a bearing housing cover. Rules cover shape only. Rule: Bent nuts are rejected at any size. Rule: Nuts found upside down go to rework to be turned over and inspected again.",
+     "title": "Part record MN-2210",
+     "source": {
+      "synthetic": true,
+      "part_number": "MN-2210"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "3 marked region(s) covering 4.367% of the image. Largest region 2.162%, longest side 170.5 px. No physical scale is available. Rule for this part: Bent nuts are rejected at any size. It applies at any size, so the action is reject.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "bent",
+      "region_count": 3,
+      "limit_comparisons": [
+       {
+        "rule": "Bent nuts are rejected at any size.",
+        "result": "within",
+        "rule_action": "reject",
+        "limit_area_percent": null
+       }
+      ],
+      "longest_region_px": 170.5,
+      "total_area_percent": 4.367,
+      "largest_region_percent": 2.162
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "Hex Nut & Wing Nut Temporary Sheet Fasteners Hex nut and wing nut fasteners are used to temporarily fasten sheets of metal when higher clamp up pressure is required. [Figure 4-73] Hex nut fasteners provide up to 300 pounds of clamping force with the advantage of quick installation and removal with a hex nut runner. Wing nut sheet metal fasteners, characterized by wing shaped protrusions, not only provide Figure 4-73. Hex nut fastener. a consistent clamping force from 0 to 300 pounds, but the aircraft technician can turn and tighten these fasteners by hand. Cleco hex nut fasteners are identical to Cleco wing nut fasteners, but the Cleco hex nut can be used with pneumatic Cleco installers.",
+     "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+     "source": {
+      "score": -0.0253,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Sheet Metal Holding Devices > Reusable Sheet Metal Fasteners > Hex Nut & Wing Nut Temporary Sheet Fasteners",
+      "chunk_id": "faa-h-8083-31b:00510",
+      "document": "FAA-H-8083-31B",
+      "page_end": 191,
+      "page_start": 191
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "used. The part number identifies the type of rivet nut and the maximum grip length. Recommended hole sizes are shown in Figure 4-114. Figure 4-113. Rivet nut installation. 5/32 #12 #2 .155–.157 .189–.193 .221–.226 No. 4 No. 6 No. 8 Rivnut® Size Drill Size Hole Tolerance Figure 4-114. Recommended hole sizes for rivet nut. Correct installation requires good hole preparation, removal of burrs, and holding the sheets in contact while heading. Like any sheet metal fastener, a rivet nut should fit snugly into its hole.",
+     "title": "FAA-H-8083-31B, Rivet Nut, PDF pages 217-218",
+     "source": {
+      "score": -1.4657,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners > Rivet Nut",
+      "chunk_id": "faa-h-8083-31b:00592",
+      "document": "FAA-H-8083-31B",
+      "page_end": 218,
+      "page_start": 217
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "titanium-columbium tail. Theses fasteners are functionally interchangeable with comparable 6AI-4V titanium alloy two-piece shear fasteners, but with a number of advantages. Their one piece design means no foreign object damage (FOD), it has a 600 °F allowable temperature, and a very low backside profile.",
+     "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+     "source": {
+      "score": -2.7136,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners > Pin Fastening Systems (High-Shear Fasteners)",
+      "chunk_id": "faa-h-8083-31b:00579",
+      "document": "FAA-H-8083-31B",
+      "page_end": 213,
+      "page_start": 213
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S4",
+     "kind": "standard",
+     "text": "the locking section. The locking action of the all-metal nut depends upon the resiliency of the metal when the locking section and load carrying section are engaged by screw threads. Metal locknuts are primarily used in high temperature areas. f. Fiber or nylon locknuts are constructed with an unthreaded fiber or nylon locking insert held securely in place. The fiber or nylon insert provides the locking action because it has a smaller diameter than the nut. Fiber or nylon self-locking nuts are not installed in areas where temperatures exceed 250 ºF. After the nut has been tightened, make sure the bolt or stud has at least one thread showing past the nut. DO NOT reuse a fiber or nylon locknut if the nut cannot meet the minimum prevailing torque values. (See Table 7-2.) TABLE 7-2. MINIMUM PREVAILING TORQUE VALUES FOR REUSED SELF-LOCKING NUTS",
+     "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF pages 367-368",
+     "source": {
+      "score": -4.0975,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 4. NUTS > 7-64. SELF-LOCKING NUTS",
+      "chunk_id": "ac-43.13-1b:00571",
+      "document": "AC 43.13-1B",
+      "page_end": 368,
+      "page_start": 367
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S5",
+     "kind": "standard",
+     "text": "i. Table 7-1 shows the recommended torque to be used when specific torque is not supplied by the manufacturer. The table includes standard nut and bolt combinations, currently used in aviation maintenance. For further identification of hardware, see Section 11. TABLE 7-1. RECOMMENDED TORQUE VALUES (INCH-POUNDS) CAUTION THE FOLLOWING TORQUE VALUES ARE DERIVED FROM OIL FREE CADMIUM-PLATED THREADS. TORQUE LIMITS RECOMMENDED FOR INSTALLATION (BOLTS LOADED PRIMARILY IN SHEAR) MAXIMUM ALLOWABLE TIGHTENING TORQUE LIMITS Thread Size Tension type nuts MS20365 and AN310 (40,000 psi in bolts) Shear type nuts MS20364 and AN320 (24,000 psi in bolts) Nuts MS20365 and AN310 (90,000 psi in bolts) Nuts MS20364 and AN320 (54,000 psi in bolts) FINE THREAD SERIES 1/4-28 5/16-24 3/8-24 7/16-20 1/2-20 9/16-18 5/8-18 3/4-16 7/8-14 1-1/8-12 1-1/4-12 9000-11,000 2200-3300* 3000-4200* 5400-6600* 1100 1600 2400 5000 7000 10,000 15,000 25,000 1400 3000 4200 6000 9000 15,000 COARSE THREAD SERIES 1/4-20 5/16-18 3/8-16 7/16-14 1/2-13 9/16-12 5/8-11 3/4-10 7/8-9 1100 1500 2500 4600 1500 2700 The above torque values may be used for all cadmium-plated steel nuts of the fine or coarse thread series which have approximately equal number of threads and equal face bearing areas. *Estimated corresponding values.",
+     "title": "AC 43.13-1B, 7-40. TORQUES, PDF page 364",
+     "source": {
+      "score": -4.1099,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 3. BOLTS > 7-40. TORQUES",
+      "chunk_id": "ac-43.13-1b:00557",
+      "document": "AC 43.13-1B",
+      "page_end": 364,
+      "page_start": 364
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S6",
+     "kind": "standard",
+     "text": "7-64. SELF-LOCKING NUTS. These nuts are acceptable for use on certificated aircraft subject to the aircraft manufacturer’s recommended practice sheets or specifications. Two types of self-locking nuts are currently in use: the all-metal type and the fiber or nylon type. a. DO NOT use self-locking nuts on parts subject to rotation. b. Self-locking castellated nuts with cotter pins or lock wire may be used in any system. c. Self-locking nuts should not be used with bolts or screws on turbine engine airplanes in locations where the loose nut, bolt, washer, or screw could fall or be drawn into the engine air intake scoop. d. Self-locking nuts should not be used with bolts, screws, or studs to attach access panels or doors, or to assemble any parts that are routinely disassembled before or after each flight. They may be used with anti-friction bearings and control pulleys, provided the inner race of the bearing is secured to the supporting structure by the nut and bolt. e. Metal locknuts are constructed with either the threads in the locking insert, out-of-round with the load-carrying section, or with a saw-cut insert with a pinched-in thread in the locking section. The locking action of the all-metal nut depends upon the resiliency of the metal when the locking section and load carrying section are engaged by screw threads. Metal locknuts are primarily used in high temperature areas.",
+     "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF page 367",
+     "source": {
+      "score": -5.5731,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 4. NUTS > 7-64. SELF-LOCKING NUTS",
+      "chunk_id": "ac-43.13-1b:00570",
+      "document": "AC 43.13-1B",
+      "page_end": 367,
+      "page_start": 367
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01639,
+    "type_runner_up": "scratch",
+    "type_similarity": 0.5178,
+    "calibration_size": 60
+   },
+   "model_action": "reject",
+   "action_reason": {
+    "text": "The drafted reason was not supported by the evidence, so it was removed. The rule check says: Bent nuts are rejected at any size.",
+    "citations": [
+     "M1"
+    ]
+   },
+   "possible_causes": [
+    {
+     "text": "The nut was clamped off centre in a fixture.",
+     "citations": [
+      "C1"
+     ]
+    },
+    {
+     "text": "A pallet edge struck the part.",
+     "citations": [
+      "C2"
+     ]
+    }
+   ],
+   "escalation_reasons": [],
+   "recommended_action": "reject",
+   "suggested_defect_type": "bent"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly score of 0.56389 was found against a threshold of 0.40724.",
+     "field": "finding",
+     "score": 0.898,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The suggested defect type is bent with a similarity of 0.5178.",
+     "field": "evidence.0",
+     "score": 0.997,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Three marked regions cover 4.367% of the image.",
+     "field": "evidence.1",
+     "score": 0.872,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The largest region has a longest side of 170.5 px.",
+     "field": "evidence.2",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bent nuts are rejected at any size.",
+     "field": "evidence.3",
+     "score": 0.99,
+     "problem": "",
+     "citations": [
+      "P1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The nut was clamped off centre in a fixture.",
+     "field": "possible_causes.0",
+     "score": 0.993,
+     "problem": "",
+     "citations": [
+      "C1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A pallet edge struck the part.",
+     "field": "possible_causes.1",
+     "score": 0.997,
+     "problem": "",
+     "citations": [
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Bent nuts are rejected at any size, and the marked area is 4.367%.",
+     "field": "action_reason",
+     "score": null,
+     "problem": "uses numbers that are not in the cited evidence (4.367)",
+     "citations": [
+      "P1"
+     ],
+     "supported": false
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": []
+  },
+  "usage": {
+   "llm_ms": 34219.9,
+   "llm_calls": 3,
+   "tokens_in": 5970,
+   "tokens_out": 855,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-2210 (metal nut). Route: needs investigation. Anomaly score 0.56389 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: bent (similarity 0.5178). 3 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a 'bent' defect with an anomaly score above the threshold. Since the specific part record rules for 'bent' defects are not yet confirmed by comparing the marked regions against them, and no similar past cases have been retrieved to establish a precedent, the defect type is effectively unknown in the context of this part's acceptance criteria. Therefore, I need to gather the part's specific rules (get_part_info), measure the actual deviations against those rules (compare_regions), and search for relevant FAA/NASA standards regarding bent metal fasteners (search_",
+    "detail": {
+     "requests": [
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "bent metal nut fastener damage standards"
+      },
+      {
+       "tool": "search_standards",
+       "query": "deformation limits for metal nuts FAA NASA"
+      }
+     ],
+     "added_by_policy": [
+      "find_similar_cases"
+     ]
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-018, closed 2025-08-03",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-016, closed 2025-03-12",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-014, closed 2024-08-21",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "bent",
+      "area_percent": 4.367
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-2210",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-2210"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "a92e7299-5866-4467-9564-7940351f609f"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-31B, Rivet Nut, PDF pages 217-218",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "bent metal nut fastener damage standards"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S4",
+       "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF pages 367-368",
+       "quarantined": false
+      },
+      {
+       "id": "S5",
+       "title": "AC 43.13-1B, 7-40. TORQUES, PDF page 364",
+       "quarantined": false
+      },
+      {
+       "id": "S6",
+       "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF page 367",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "deformation limits for metal nuts FAA NASA"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: reject",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.56389 was found against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is bent with a similarity of 0.5178.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "Three marked regions cover 4.367% of the image.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The largest region has a longest side of 170.5 px.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Bent nuts are rejected at any size.",
+        "citations": [
+         "P1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Bent nuts are rejected at any size, and the marked area is 4.367%.",
+       "citations": [
+        "P1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "The nut was clamped off centre in a fixture.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "A pallet edge struck the part.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "recommended_action": "reject"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "7 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Bent nuts are rejected at any size, and the marked area is 4.367%.",
+       "field": "action_reason",
+       "score": null,
+       "problem": "uses numbers that are not in the cited evidence (4.367)",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: reject",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.56389 was found against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is bent with a similarity of 0.5178.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "Three marked regions cover 4.367% of the image.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The largest region has a longest side of 170.5 px.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Bent nuts are rejected at any size.",
+        "citations": [
+         "P1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Bent nuts are rejected at any size, and the marked area is 4.367%.",
+       "citations": [
+        "P1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "The nut was clamped off centre in a fixture.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "A pallet edge struck the part.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "recommended_action": "reject"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "7 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Bent nuts are rejected at any size, and the marked area is 4.367%.",
+       "field": "action_reason",
+       "score": null,
+       "problem": "uses numbers that are not in the cited evidence (4.367)",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: reject",
+    "detail": {
+     "escalation_reasons": []
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "ab029a1c827ff705adad3b3107f659110c85148f39e5024004647c3dc3ff7951",
+  "part_number": "MN-3300",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:01:58.839515+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly score of 0.71545 was found against a threshold of 0.40724.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The part record states no acceptance limits are on file for this prototype.",
+     "citations": [
+      "P1"
+     ]
+    },
+    {
+     "text": "No physical scale is available and no acceptance limit applies to scratch.",
+     "citations": [
+      "M1"
+     ]
+    }
+   ],
+   "unknowns": [
+    "Whether the defect type is known or if the image is usable."
+   ],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part MN-3300 (metal nut). Route: needs investigation. Anomaly score 0.71545 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.6923). 2 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Lobed lock nut, prototype. Material: corrosion resistant steel. Prototype part. The drawing is not released yet. No acceptance limits are on file for this part.",
+     "title": "Part record MN-3300",
+     "source": {
+      "synthetic": true,
+      "part_number": "MN-3300"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "2 marked region(s) covering 7.679% of the image. Largest region 3.926%, longest side 209.7 px. No physical scale is available. No acceptance limit on file applies to scratch.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "scratch",
+      "region_count": 2,
+      "limit_comparisons": [],
+      "longest_region_px": 209.7,
+      "total_area_percent": 7.679,
+      "largest_region_percent": 3.926
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Several fine parallel scratches near the bore. Cause: A metal hand tool slipped during sorting. Marked area 9.83%. Final action: rework.",
+     "title": "Past case PC-005, closed 2025-06-10",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-005"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Curved scratch on one lobe. Cause: A metal hand tool slipped during sorting. Marked area 9.98%. Final action: rework.",
+     "title": "Past case PC-003, closed 2025-07-09",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-003"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Several fine parallel scratches near the bore. Cause: A worn feeder rail touched the face. Marked area 3.81%. Final action: accept.",
+     "title": "Past case PC-002, closed 2024-02-26",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-002"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "Hex Nut & Wing Nut Temporary Sheet Fasteners Hex nut and wing nut fasteners are used to temporarily fasten sheets of metal when higher clamp up pressure is required. [Figure 4-73] Hex nut fasteners provide up to 300 pounds of clamping force with the advantage of quick installation and removal with a hex nut runner. Wing nut sheet metal fasteners, characterized by wing shaped protrusions, not only provide Figure 4-73. Hex nut fastener. a consistent clamping force from 0 to 300 pounds, but the aircraft technician can turn and tighten these fasteners by hand. Cleco hex nut fasteners are identical to Cleco wing nut fasteners, but the Cleco hex nut can be used with pneumatic Cleco installers.",
+     "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+     "source": {
+      "score": 1.3551,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Sheet Metal Holding Devices > Reusable Sheet Metal Fasteners > Hex Nut & Wing Nut Temporary Sheet Fasteners",
+      "chunk_id": "faa-h-8083-31b:00510",
+      "document": "FAA-H-8083-31B",
+      "page_end": 191,
+      "page_start": 191
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "nuts. The lockbolt is generally used in wing splice fittings, landing gear fittings, fuel cell fittings, longerons, beams, skin splice plates, and other major structural attachment. Often called huckbolts, lockbolts are manufactured by companies such as Cherry® Aerospace (Cherry® Lockbolt), Alcoa Fastening Systems (Hucktite® Lockbolt System), and SPS Technologies. Used primarily for heavily stressed structures that require higher shear and clamp-up values than can be obtained with rivets, the lockbolt and Hi-lok® are often used for similar applications. Lockbolts are made in various head styles, alloys, and finishes. The lockbolt requires a pneumatic hammer or pull gun for installation. Lockbolts have their own grip gauge and an installation tool is required for their installation. [Figure 4-106] When installed, the lockbolt is rigidly and permanently locked in place. Three types of lockbolts are commonly used: pull-type, stump-type, and blind-type. The pull-type lockbolt is mainly used in aircraft and primary and secondary structure. It is installed very rapidly and has approximately one-half the weight of equivalent AN steel bolts and nuts. A special pneumatic pull gun is required for installation of this type lockbolt, which can be performed by one operator since buckling is not required. The stump-type lockbolt, although not having the extended stem with pull grooves, is a companion fastener to the pulltype lockbolt. It is used primarily where clearance does not permit effective installation of the pull-type lockbolt. It is driven with a standard pneumatic riveting hammer, with a hammer set attached for swaging the collar into the pin locking grooves, and a bucking bar.",
+     "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+     "source": {
+      "score": -0.3978,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners > Pin Fastening Systems (High-Shear Fasteners)",
+      "chunk_id": "faa-h-8083-31b:00577",
+      "document": "FAA-H-8083-31B",
+      "page_end": 213,
+      "page_start": 213
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY. Intergranular corrosion in aluminum alloys often originates at countersunk areas where steel fasteners are used. a. When corrosion is found around a fixed fastener head, the fastener must be removed to ensure corrosion removal. All corrosion must be removed to prevent further corrosion and loss of structural strength. To reduce the recurrence of corrosion, the panel should receive a chemical conversion coating, be primed, and have the fasteners installed wet with sealant. b. Each time removable steel fasteners are removed from access panels, they should be inspected for condition of the plating. If mechanical or plating damage is evident, replace the fastener. One of the following fastener installation methods should be used: (1) Brush a corrosion-preventive compound on the substructure around and in the fastener hole, start the fastener, apply a bead of sealant to the fastener countersink, and set and torque the fastener within the working time of the sealant (this is the preferred method). (2) Apply the corrosion-preventive compound to the substructure and fastener, and set and torque the fastener. (3) Apply a coating of primer to the fastener, and, while wet with primer, set and torque the fastener.",
+     "title": "AC 43.13-1B, 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY, PDF page 337",
+     "source": {
+      "score": -1.5934,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 6. CORROSION, INSPECTION, AND PROTECTION > SECTION 8. ALUMINUM AND ALUMINUM ALLOYS > 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY",
+      "chunk_id": "ac-43.13-1b:00502",
+      "document": "AC 43.13-1B",
+      "page_end": 337,
+      "page_start": 337
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01639,
+    "type_runner_up": "color",
+    "type_similarity": 0.6923,
+    "calibration_size": 60
+   },
+   "model_action": "escalate",
+   "action_reason": {
+    "text": "The drafted reason was not supported by the evidence, so it was removed.",
+    "citations": []
+   },
+   "possible_causes": [
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "citations": [
+      "C1"
+     ]
+    },
+    {
+     "text": "A worn feeder rail touched the face.",
+     "citations": [
+      "C3"
+     ]
+    }
+   ],
+   "escalation_reasons": [],
+   "recommended_action": "escalate",
+   "suggested_defect_type": "scratch"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly score of 0.71545 was found against a threshold of 0.40724.",
+     "field": "finding",
+     "score": 0.898,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The part record states no acceptance limits are on file for this prototype.",
+     "field": "evidence.0",
+     "score": 0.619,
+     "problem": "",
+     "citations": [
+      "P1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "No physical scale is available and no acceptance limit applies to scratch.",
+     "field": "evidence.1",
+     "score": 0.988,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "field": "possible_causes.0",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A worn feeder rail touched the face.",
+     "field": "possible_causes.1",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "No rule applies because no acceptance limits are on file for this part.",
+     "field": "action_reason",
+     "score": 0.261,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "P1"
+     ],
+     "supported": false
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": []
+  },
+  "usage": {
+   "llm_ms": 35011.9,
+   "llm_calls": 3,
+   "tokens_in": 4296,
+   "tokens_out": 779,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-3300 (metal nut). Route: needs investigation. Anomaly score 0.71545 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.6923). 2 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a scratch but does not confirm it with measurements. The part record (P) and region measurements (M) are required to determine if the defect exceeds acceptance limits. Since the specific defect type is suggested but unverified by data, search_standards queries are needed for background on scratches in metal nuts. This matches the 'Any other defect type' protocol.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "scratches in metal nuts fasteners"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-3300",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-3300"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "745c968e-e1f9-4107-a909-41453863cc38"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-005, closed 2025-06-10",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-003, closed 2025-07-09",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-002, closed 2024-02-26",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "scratch",
+      "area_percent": 7.679
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Hex Nut & Wing Nut Temporary Sheet Fasteners, PDF page 191",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "AC 43.13-1B, 6-135. CORROSION REMOVAL AROUND COUNTERSUNK FASTENERS IN ALUMINUM ALLOY, PDF page 337",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "scratches in metal nuts fasteners"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.71545 was found against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The part record states no acceptance limits are on file for this prototype.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "No physical scale is available and no acceptance limit applies to scratch.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Past case PC-005 involved fine parallel scratches near the bore with a marked area of 9.83% resulting in rework.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "Past case PC-002 involved several fine parallel scratches near the bore with a marked area of 3.81% resulting in accept.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "Whether the defect type is known or if the image is usable."
+      ],
+      "action_reason": {
+       "text": "No rule applies because no acceptance limits are on file for this part.",
+       "citations": [
+        "P1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "A metal hand tool slipped during sorting.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "A worn feeder rail touched the face.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "5 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Past case PC-005 involved fine parallel scratches near the bore with a marked area of 9.83% resulting in rework.",
+       "field": "evidence.2",
+       "score": 0.419,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past case PC-002 involved several fine parallel scratches near the bore with a marked area of 3.81% resulting in accept.",
+       "field": "evidence.3",
+       "score": 0.424,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies because no acceptance limits are on file for this part.",
+       "field": "action_reason",
+       "score": 0.261,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.71545 was found against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The part record states no acceptance limits are on file for this prototype.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "No physical scale is available and no acceptance limit applies to scratch.",
+        "citations": [
+         "M1"
+        ]
+       }
+      ],
+      "unknowns": [
+       "Whether the defect type is known or if the image is usable."
+      ],
+      "action_reason": {
+       "text": "No rule applies because no acceptance limits are on file for this part.",
+       "citations": [
+        "P1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "A metal hand tool slipped during sorting.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "A worn feeder rail touched the face.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "5 of 6 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "No rule applies because no acceptance limits are on file for this part.",
+       "field": "action_reason",
+       "score": 0.261,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: escalate",
+    "detail": {
+     "escalation_reasons": []
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "d1b7dd798734a81c0d4366af89efb498618551ca6c68d16e38feeab7e1b1e700",
+  "part_number": "MN-4105",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:02:31.558699+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly score of 0.73612 was found against a threshold of 0.40724.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "A suggested defect type of scratch is supported by a similarity score of 0.5022.",
+     "citations": [
+      "F1"
+     ]
+    },
+    {
+     "text": "Two marked regions cover 10.325% of the image area.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "Rule for this part states that scratches covering up to 8.0% are accepted, while larger scratches go to rework.",
+     "citations": [
+      "P1",
+      "M1"
+     ]
+    },
+    {
+     "text": "Inspection sheet B rule states that any visible scratch is rejected.",
+     "citations": [
+      "P1",
+      "M1"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part MN-4105 (metal nut). Route: needs investigation. Anomaly score 0.73612 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.5022). 2 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Lobed lock nut, dual source. Material: carbon steel, zinc plated. Made by two suppliers under two inspection sheets. Rule: Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework. Rule: Inspection sheet B: any visible scratch is rejected. Rule: Bent nuts are rejected at any size.",
+     "title": "Part record MN-4105",
+     "source": {
+      "synthetic": true,
+      "part_number": "MN-4105"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "2 marked region(s) covering 10.325% of the image. Largest region 5.284%, longest side 260.0 px. No physical scale is available. Rule for this part: Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework. The measured 10.325% is beyond the 8.0% limit, so the action is rework. Rule for this part: Inspection sheet B: any visible scratch is rejected. It applies at any size, so the action is reject.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "scratch",
+      "region_count": 2,
+      "limit_comparisons": [
+       {
+        "rule": "Scratches covering up to 8.0% of the image area are accepted. Larger scratches go to rework.",
+        "result": "beyond",
+        "rule_action": "rework",
+        "limit_area_percent": 8.0
+       },
+       {
+        "rule": "Inspection sheet B: any visible scratch is rejected.",
+        "result": "within",
+        "rule_action": "reject",
+        "limit_area_percent": null
+       }
+      ],
+      "longest_region_px": 260.0,
+      "total_area_percent": 10.325,
+      "largest_region_percent": 5.284
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Curved scratch on one lobe. Cause: A metal hand tool slipped during sorting. Marked area 9.98%. Final action: rework.",
+     "title": "Past case PC-003, closed 2025-07-09",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-003"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Several fine parallel scratches near the bore. Cause: A metal hand tool slipped during sorting. Marked area 9.83%. Final action: rework.",
+     "title": "Past case PC-005, closed 2025-06-10",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-005"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Long scratch across the bearing face. Cause: Parts rubbed together in a bulk container without separators. Marked area 12.7%. Final action: rework.",
+     "title": "Past case PC-001, closed 2024-06-10",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-001"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "the locking section. The locking action of the all-metal nut depends upon the resiliency of the metal when the locking section and load carrying section are engaged by screw threads. Metal locknuts are primarily used in high temperature areas. f. Fiber or nylon locknuts are constructed with an unthreaded fiber or nylon locking insert held securely in place. The fiber or nylon insert provides the locking action because it has a smaller diameter than the nut. Fiber or nylon self-locking nuts are not installed in areas where temperatures exceed 250 ºF. After the nut has been tightened, make sure the bolt or stud has at least one thread showing past the nut. DO NOT reuse a fiber or nylon locknut if the nut cannot meet the minimum prevailing torque values. (See Table 7-2.) TABLE 7-2. MINIMUM PREVAILING TORQUE VALUES FOR REUSED SELF-LOCKING NUTS",
+     "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF pages 367-368",
+     "source": {
+      "score": -2.2305,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 4. NUTS > 7-64. SELF-LOCKING NUTS",
+      "chunk_id": "ac-43.13-1b:00571",
+      "document": "AC 43.13-1B",
+      "page_end": 368,
+      "page_start": 367
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "7-64. SELF-LOCKING NUTS. These nuts are acceptable for use on certificated aircraft subject to the aircraft manufacturer’s recommended practice sheets or specifications. Two types of self-locking nuts are currently in use: the all-metal type and the fiber or nylon type. a. DO NOT use self-locking nuts on parts subject to rotation. b. Self-locking castellated nuts with cotter pins or lock wire may be used in any system. c. Self-locking nuts should not be used with bolts or screws on turbine engine airplanes in locations where the loose nut, bolt, washer, or screw could fall or be drawn into the engine air intake scoop. d. Self-locking nuts should not be used with bolts, screws, or studs to attach access panels or doors, or to assemble any parts that are routinely disassembled before or after each flight. They may be used with anti-friction bearings and control pulleys, provided the inner race of the bearing is secured to the supporting structure by the nut and bolt. e. Metal locknuts are constructed with either the threads in the locking insert, out-of-round with the load-carrying section, or with a saw-cut insert with a pinched-in thread in the locking section. The locking action of the all-metal nut depends upon the resiliency of the metal when the locking section and load carrying section are engaged by screw threads. Metal locknuts are primarily used in high temperature areas.",
+     "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF page 367",
+     "source": {
+      "score": -3.1119,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 4. NUTS > 7-64. SELF-LOCKING NUTS",
+      "chunk_id": "ac-43.13-1b:00570",
+      "document": "AC 43.13-1B",
+      "page_end": 367,
+      "page_start": 367
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "will diffuse into the base material causing it to become very brittle and subject to early failure. b. Silver plating. Silver plating is applied to locknuts for use at higher temperatures. Important advantages are its resistance to extreme heat (1,400 ºF) and its excellent lubricating characteristics. Silver resists galling and seizing of mating parts when subjected to heat or heavy pressure. c. Anodizing for Aluminum. An inorganic oxide coating is formed on the metal by connecting the metals and anodes in a suitable electrolyte. The coating offers excellent corrosion resistance and can be dyed in a number of colors. d. Solid Lubricant Coating. Locknuts are also furnished with molybdenum disulfide for lubrication purposes. It provides a clean, dry, permanently-bonded coating to prevent seizing and galling of threads. Molybdenum disulfide is applied to both cadmium and silver-plated parts. Other types of finishes are available, but the finishes described in this chapter are the most widely used.",
+     "title": "AC 43.13-1B, 7-65. NUT IDENTIFICATION FINISHES, PDF page 369",
+     "source": {
+      "score": -3.8478,
+      "title": "Acceptable Methods, Techniques, and Practices: Aircraft Inspection and Repair",
+      "section": "CHAPTER 7. AIRCRAFT HARDWARE, CONTROL CABLES, AND TURNBUCKLES > SECTION 4. NUTS > 7-65. NUT IDENTIFICATION FINISHES",
+      "chunk_id": "ac-43.13-1b:00575",
+      "document": "AC 43.13-1B",
+      "page_end": 369,
+      "page_start": 369
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S4",
+     "kind": "standard",
+     "text": "Repair of Damaged Holes with Acres Fastener Sleeves Acres fastener sleeves are thin-wall tubular elements with a flared end. The sleeves are installed in holes to accept standard bolts and rivet-type fasteners. The existing fastener holes are drilled 1⁄64 inch oversize for installation of the sleeves. The sleeves are manufactured in 1-inch increments. Along their length, grooves provide a place to break or cut off excess length to match fastener grip range. The grooves also provide a place to hold adhesive or sealing agents when bonding the sleeve into the hole. Advantages & Limitations The sleeves are used in holes that must be drilled 1⁄64 inch oversize to clean up corrosion or other damage. The oversize hole with the sleeve installed allows the use of the original diameter fastener in the repaired hole. The sleeves can be used in areas of high galvanic corrosion where the corrosion must be confined to a readily replaceable part. Oversizing of holes reduces the net cross-sectional area of a part and should not be done unless absolutely required. Consult the manufacturer of the aircraft, aircraft engine, or aircraft component prior to repair have damaged holes with Acres sleeves. Identification The sleeve is identified by a standard code number that represents the type and style of sleeve, a material code, the fastener shank diameter, and surface finish code letter, and grip tang for the sleeve. [Figure 7-66] The basic code number represents the type and material of the sleeve. The first dash number represents the diameter of the sleeve for the fastener installed, and the second dash represents the grip length of the sleeve. The required length of the sleeve is determined on installation and the excess is broken off the sleeve. A JK5512A-05N-10 is a 100° low profile head sleeve of aluminum alloy. The diameter is for a 5⁄32-inch fastener",
+     "title": "FAA-H-8083-30B, Repair of Damaged Holes with Acres Fastener Sleeves, PDF page 315",
+     "source": {
+      "score": 1.3037,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Holes with Acres Fastener Sleeves",
+      "chunk_id": "faa-h-8083-30b:01015",
+      "document": "FAA-H-8083-30B",
+      "page_end": 315,
+      "page_start": 315
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S5",
+     "kind": "standard",
+     "text": "titanium-columbium tail. Theses fasteners are functionally interchangeable with comparable 6AI-4V titanium alloy two-piece shear fasteners, but with a number of advantages. Their one piece design means no foreign object damage (FOD), it has a 600 °F allowable temperature, and a very low backside profile.",
+     "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+     "source": {
+      "score": 0.633,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners > Pin Fastening Systems (High-Shear Fasteners)",
+      "chunk_id": "faa-h-8083-31b:00579",
+      "document": "FAA-H-8083-31B",
+      "page_end": 213,
+      "page_start": 213
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S6",
+     "kind": "standard",
+     "text": "Flawed Fastener Holes Improper hole drilling, poor fastener installation, and missing fasteners may occur in manufacturing. Hole elongation can occur due to repeated load cycling in service.",
+     "title": "FAA-H-8083-31B, Flawed Fastener Holes, PDF page 350",
+     "source": {
+      "score": -0.601,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 7: Advanced Composite Materials > Manufacturing & In-Service Damage > Manufacturing Defects > Flawed Fastener Holes",
+      "chunk_id": "faa-h-8083-31b:00994",
+      "document": "FAA-H-8083-31B",
+      "page_end": 350,
+      "page_start": 350
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01639,
+    "type_runner_up": "color",
+    "type_similarity": 0.5022,
+    "calibration_size": 60
+   },
+   "model_action": "reject",
+   "action_reason": {
+    "text": "Rule for this part states that any visible scratch is rejected under Inspection sheet B.",
+    "citations": [
+     "P1"
+    ]
+   },
+   "possible_causes": [
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "citations": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "text": "Parts rubbed together in a bulk container without separators.",
+     "citations": [
+      "C3"
+     ]
+    }
+   ],
+   "escalation_reasons": [
+    "The rules on file for this part disagree with each other."
+   ],
+   "recommended_action": "escalate",
+   "suggested_defect_type": "scratch"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly score of 0.73612 was found against a threshold of 0.40724.",
+     "field": "finding",
+     "score": 0.898,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A suggested defect type of scratch is supported by a similarity score of 0.5022.",
+     "field": "evidence.0",
+     "score": 0.911,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Two marked regions cover 10.325% of the image area.",
+     "field": "evidence.1",
+     "score": 0.894,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Rule for this part states that scratches covering up to 8.0% are accepted, while larger scratches go to rework.",
+     "field": "evidence.2",
+     "score": 0.87,
+     "problem": "",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Inspection sheet B rule states that any visible scratch is rejected.",
+     "field": "evidence.3",
+     "score": 0.935,
+     "problem": "",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A metal hand tool slipped during sorting.",
+     "field": "possible_causes.0",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C1",
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Parts rubbed together in a bulk container without separators.",
+     "field": "possible_causes.1",
+     "score": 0.984,
+     "problem": "",
+     "citations": [
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Rule for this part states that any visible scratch is rejected under Inspection sheet B.",
+     "field": "action_reason",
+     "score": 0.934,
+     "problem": "",
+     "citations": [
+      "P1"
+     ],
+     "supported": true
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": [
+    "The rules on file for this part disagree with each other."
+   ]
+  },
+  "usage": {
+   "llm_ms": 19731.6,
+   "llm_calls": 2,
+   "tokens_in": 2784,
+   "tokens_out": 556,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part MN-4105 (metal nut). Route: needs investigation. Anomaly score 0.73612 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: scratch (similarity 0.5022). 2 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a 'scratch' defect with an anomaly score above the threshold and a conformal p-value indicating statistical significance. Since a specific defect type ('scratch') is suggested by the system, this does not fall under the 'defect type unknown' category. The plan requires gathering part rules via get_part_info to establish acceptance limits, measuring the marked regions via compare_regions to check against those limits, finding similar past cases via find_similar_cases for precedent, and searching standards via search_standards with two different queries (e.g., on",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "scratches in metal nuts"
+      },
+      {
+       "tool": "search_standards",
+       "query": "surface damage fasteners"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record MN-4105",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "MN-4105"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "c1bfc8f1-9445-4db5-9641-a4b0bae1c746"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-003, closed 2025-07-09",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-005, closed 2025-06-10",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-001, closed 2024-06-10",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "metal_nut",
+      "defect_type": "scratch",
+      "area_percent": 10.325
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF pages 367-368",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "AC 43.13-1B, 7-64. SELF-LOCKING NUTS, PDF page 367",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "AC 43.13-1B, 7-65. NUT IDENTIFICATION FINISHES, PDF page 369",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "scratches in metal nuts"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S4",
+       "title": "FAA-H-8083-30B, Repair of Damaged Holes with Acres Fastener Sleeves, PDF page 315",
+       "quarantined": false
+      },
+      {
+       "id": "S5",
+       "title": "FAA-H-8083-31B, Pin Fastening Systems (High-Shear Fasteners), PDF page 213",
+       "quarantined": false
+      },
+      {
+       "id": "S6",
+       "title": "FAA-H-8083-31B, Flawed Fastener Holes, PDF page 350",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "surface damage fasteners"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: reject",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.73612 was found against a threshold of 0.40724.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "A suggested defect type of scratch is supported by a similarity score of 0.5022.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "Two marked regions cover 10.325% of the image area.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Rule for this part states that scratches covering up to 8.0% are accepted, while larger scratches go to rework.",
+        "citations": [
+         "P1",
+         "M1"
+        ]
+       },
+       {
+        "text": "Inspection sheet B rule states that any visible scratch is rejected.",
+        "citations": [
+         "P1",
+         "M1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Rule for this part states that any visible scratch is rejected under Inspection sheet B.",
+       "citations": [
+        "P1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "A metal hand tool slipped during sorting.",
+        "citations": [
+         "C1",
+         "C2"
+        ]
+       },
+       {
+        "text": "Parts rubbed together in a bulk container without separators.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "reject"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "8 of 8 claims supported",
+    "detail": {
+     "problems": [],
+     "escalation_reasons": [
+      "The rules on file for this part disagree with each other."
+     ]
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: escalate",
+    "detail": {
+     "escalation_reasons": [
+      "The rules on file for this part disagree with each other."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "7bb239a5be380d9667ff41b8ff32895d70ad600087279388c0707edad6466a89",
+  "part_number": "SC-0417",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:03:35.165425+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly was detected on the screw part SC-0417 with an anomaly score of 0.37433 against a threshold of 0.31447.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "A marked region covering 0.785% of the image was identified on the crest of the thread.",
+     "citations": [
+      "M1"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part SC-0417 (screw). Route: needs investigation. Anomaly score 0.37433 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: thread top (similarity 0.5526). 1 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Countersunk screw. Material: carbon steel, zinc plated. General fastening of covers. Rule: Scratches on the screw head covering up to 0.6% of the image area are accepted. Larger scratches go to rework. Rule: Scratches on the screw neck covering up to 0.7% of the image area are accepted. Larger scratches are rejected. Rule: Damage on the side of the thread is rejected at any size. Rule: Damage on the crest of the thread is rejected at any size. Rule: Screws with a damaged or altered tip are rejected at any size.",
+     "title": "Part record SC-0417",
+     "source": {
+      "synthetic": true,
+      "part_number": "SC-0417"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "1 marked region(s) covering 0.785% of the image. Largest region 0.785%, longest side 85.2 px. No physical scale is available. Rule for this part: Damage on the crest of the thread is rejected at any size. It applies at any size, so the action is reject.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "thread_top",
+      "region_count": 1,
+      "limit_comparisons": [
+       {
+        "rule": "Damage on the crest of the thread is rejected at any size.",
+        "result": "within",
+        "rule_action": "reject",
+        "limit_area_percent": null
+       }
+      ],
+      "longest_region_px": 85.2,
+      "total_area_percent": 0.785,
+      "largest_region_percent": 0.785
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Chipped crest near the middle. Cause: The thread hit a hard edge during transport. Marked area 0.61%. Final action: reject.",
+     "title": "Past case PC-044, closed 2024-03-18",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-044"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Crest missing over a short length. Cause: The blank was slightly undersized for the die. Marked area 0.57%. Final action: reject.",
+     "title": "Past case PC-048, closed 2024-11-20",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-048"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Flattened crest over two threads. Cause: The thread hit a hard edge during transport. Marked area 0.31%. Final action: reject.",
+     "title": "Past case PC-046, closed 2025-12-21",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-046"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "be up to 0.040 oversize (in increments of 0.005). Original installation and overhaul shop replacements are shrunk fit: a heated cylinder head and a frozen bushing. Helicoils Helicoils are precision-formed screw thread coils of 18-8 stainless steel wire having a diamond-shaped cross section. [Figure 7-31] They form unified coarse or unified fine thread classes 2-band 3B when assembled into (helicoil) threaded holes. The assembled insert accommodates UNJ (controlled radius root) male threaded members. Each insert has a driving tang with a notch to facilitate removal of the tang after the insert is screwed into a helicoil tapped hole. They are used as screw thread bushings. In addition to being used to restore damaged threads, they are used in the original design of missiles, aircraft engines, and all types of mechanical equipment and accessories to protect and strengthen tapped threads in light materials, metals, and plastics, particularly in locations that require frequent assembly and disassembly and/ or where a screw locking action is desired. Helicoil installation is a 5 or 6 step operation, depending upon how the last step is classed. [Figure 7-32] Step 1: Determine what threads are damaged. Step 2: (a) New installation of helicoil—drill out damaged threads to minimum depth specified. (b) Previously installed helicoil—using proper size extracting tool, place edge of blade in 90° from the edge of the insert. Tap with hammer to seat tool. Turn to left, applying pressure, until insert backs out. Threads are not damaged if insert is properly removed.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+     "source": {
+      "score": -1.7293,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00949",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 293
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "Repair of Damaged Internal Threads Installation or replacement of bolts is simple when compared to the installation or replacement of studs. Bolt heads and nuts are cut in the open, whereas studs are installed into internal threads in a casting or built-up assembly. Damaged threads on bolts or nuts can be seen and only require replacement of the defective part. If internal threads are damaged, two alternatives are apparent: the part may be replaced or the threads repaired or replaced. Correction of the thread problem is usually cheaper and more convenient. Two methods of repairing are by replacement bushings or helicoils. Replacement Bushings Bushings are usually special material (steel or brass spark plug bushings into aluminum cylinder heads). A material that resists wear is used where removal and replacement is frequent. The external threads on the bushing are usually coarse. The bushing is installed, a thread lock compound may or may not be used, and staked to prevent loosening. Many bushings have left-hand threads external and righthand threads internal. With this installation, removal of the bolt or stud (right-hand threads) tends to tighten the bushing. Bushings for common installations, such as spark plugs, may be up to 0.040 oversize (in increments of 0.005). Original installation and overhaul shop replacements are shrunk fit: a heated cylinder head and a frozen bushing.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF pages 292-293",
+     "source": {
+      "score": -2.8734,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00948",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 292
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "hammer to seat tool. Turn to left, applying pressure, until insert backs out. Threads are not damaged if insert is properly removed. Step 3: Tap—use the tap of required nominal thread size. The tapping procedure is the same as standard thread tapping. Tap length must be equal to or exceed the requirement. Step 4: Gauge—threads may be checked with a helicoil thread gauge. Step 5: Insert assembly—using proper tool, install insert to a depth that puts end of top coil 1⁄4 to 1⁄2 turn below the top surface of the tapped hole. Step 6: Tang breakoff—select proper breakoff tool. Tangs should be removed from all drilled through holes. In blind holes, the tangs may be removed when necessary if enough hole-depth is provided below the tang of the installed insert. These are not to be considered specific instructions on helicoil installation. The manufacturer’s instruction must be followed when making an installation. Helicoils are available for the following threads: unified coarse, unified fine, metric, spark plug, and national taper pipe threads.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+     "source": {
+      "score": -3.5038,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00950",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 293
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01235,
+    "type_runner_up": "scratch_neck",
+    "type_similarity": 0.5526,
+    "calibration_size": 80
+   },
+   "model_action": "reject",
+   "action_reason": {
+    "text": "Damage on the crest of the thread is rejected at any size, and the measured area of 0.785% exceeds zero.",
+    "citations": [
+     "P1",
+     "M1"
+    ]
+   },
+   "possible_causes": [
+    {
+     "text": "The thread hit a hard edge during transport.",
+     "citations": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "text": "The blank was slightly undersized for the die.",
+     "citations": [
+      "C2"
+     ]
+    }
+   ],
+   "escalation_reasons": [],
+   "recommended_action": "reject",
+   "suggested_defect_type": "thread_top"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly was detected on the screw part SC-0417 with an anomaly score of 0.37433 against a threshold of 0.31447.",
+     "field": "finding",
+     "score": 0.55,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "A marked region covering 0.785% of the image was identified on the crest of the thread.",
+     "field": "evidence.0",
+     "score": 0.875,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The part record states that damage on the crest of the thread is rejected at any size.",
+     "field": "evidence.1",
+     "score": 0.478,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "P1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Past case PC-044 involved a chipped crest near the middle and resulted in a reject action.",
+     "field": "evidence.2",
+     "score": 0.402,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "C1"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Past case PC-048 involved a missing crest over a short length and resulted in a reject action.",
+     "field": "evidence.3",
+     "score": 0.41,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "C2"
+     ],
+     "supported": false
+    },
+    {
+     "text": "The thread hit a hard edge during transport.",
+     "field": "possible_causes.0",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C1",
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The blank was slightly undersized for the die.",
+     "field": "possible_causes.1",
+     "score": 0.994,
+     "problem": "",
+     "citations": [
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Damage on the crest of the thread is rejected at any size, and the measured area of 0.785% exceeds zero.",
+     "field": "action_reason",
+     "score": 0.605,
+     "problem": "",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": true
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": []
+  },
+  "usage": {
+   "llm_ms": 37112.7,
+   "llm_calls": 3,
+   "tokens_in": 4562,
+   "tokens_out": 936,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part SC-0417 (screw). Route: needs investigation. Anomaly score 0.37433 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: thread top (similarity 0.5526). 1 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a 'thread top' defect with an anomaly score above the threshold. The part is identified as SC-0417 (screw). Since the suggested defect type exists, the image appears usable, and specific rules for this defect on this part are needed, I will collect evidence to check the part's material and acceptance rules, measure the marked region against those rules, find similar past cases, and search standards for thread top damage in screws.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "thread top damage in metal screws FAA NASA"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record SC-0417",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "SC-0417"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "5369026b-6ad3-4a1f-966d-c41a141fcb9a"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-044, closed 2024-03-18",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-048, closed 2024-11-20",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-046, closed 2025-12-21",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "screw",
+      "defect_type": "thread_top",
+      "area_percent": 0.785
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF pages 292-293",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "thread top damage in metal screws FAA NASA"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: reject",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly was detected on the screw part SC-0417 with an anomaly score of 0.37433 against a threshold of 0.31447.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "A marked region covering 0.785% of the image was identified on the crest of the thread.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The part record states that damage on the crest of the thread is rejected at any size.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "Past case PC-044 involved a chipped crest near the middle and resulted in a reject action.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "Past case PC-048 involved a missing crest over a short length and resulted in a reject action.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Damage on the crest of the thread is rejected at any size, and the measured area of 0.785% exceeds zero.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "The thread hit a hard edge during transport.",
+        "citations": [
+         "C1",
+         "C3"
+        ]
+       },
+       {
+        "text": "The blank was slightly undersized for the die.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "recommended_action": "reject"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "5 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "The part record states that damage on the crest of the thread is rejected at any size.",
+       "field": "evidence.1",
+       "score": 0.478,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past case PC-044 involved a chipped crest near the middle and resulted in a reject action.",
+       "field": "evidence.2",
+       "score": 0.402,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past case PC-048 involved a missing crest over a short length and resulted in a reject action.",
+       "field": "evidence.3",
+       "score": 0.41,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C2"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "resume",
+    "summary": "Continuing from the last saved step",
+    "detail": {}
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: reject",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly was detected on the screw part SC-0417 with an anomaly score of 0.37433 against a threshold of 0.31447.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "A marked region covering 0.785% of the image was identified on the crest of the thread.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The part record states that damage on the crest of the thread is rejected at any size.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "Past case PC-044 involved a chipped crest near the middle and resulted in a reject action.",
+        "citations": [
+         "C1"
+        ]
+       },
+       {
+        "text": "Past case PC-048 involved a missing crest over a short length and resulted in a reject action.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Damage on the crest of the thread is rejected at any size, and the measured area of 0.785% exceeds zero.",
+       "citations": [
+        "P1",
+        "M1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "The thread hit a hard edge during transport.",
+        "citations": [
+         "C1",
+         "C3"
+        ]
+       },
+       {
+        "text": "The blank was slightly undersized for the die.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "recommended_action": "reject"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "5 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "The part record states that damage on the crest of the thread is rejected at any size.",
+       "field": "evidence.1",
+       "score": 0.478,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past case PC-044 involved a chipped crest near the middle and resulted in a reject action.",
+       "field": "evidence.2",
+       "score": 0.402,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past case PC-048 involved a missing crest over a short length and resulted in a reject action.",
+       "field": "evidence.3",
+       "score": 0.41,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C2"
+       ],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: reject",
+    "detail": {
+     "escalation_reasons": []
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "2910405d279f033b622a67eb2a413380a35acd4a4b5995990a39b097152de4be",
+  "part_number": "SC-0718",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:04:09.282252+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly score of 0.36542 was found against a threshold of 0.31447.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The rule for damage on the crest of the thread is accepted on this part at any size.",
+     "citations": [
+      "P1",
+      "M1"
+     ]
+    },
+    {
+     "text": "Two marked regions cover 0.785% of the image with a longest side of 62.3 px.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "The suggested defect type is thread top based on similarity 0.5858.",
+     "citations": [
+      "F1"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part SC-0718 (screw). Route: needs investigation. Anomaly score 0.36542 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: thread top (similarity 0.5858). 2 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Countersunk screw, spacer. Material: carbon steel, zinc plated. Holds a spacer in place. The rule for thread marks was relaxed recently. Rule: Damage on the side of the thread is accepted on this part at any size. Rule: Damage on the crest of the thread is accepted on this part at any size.",
+     "title": "Part record SC-0718",
+     "source": {
+      "synthetic": true,
+      "part_number": "SC-0718"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "2 marked region(s) covering 0.785% of the image. Largest region 0.55%, longest side 62.3 px. No physical scale is available. Rule for this part: Damage on the crest of the thread is accepted on this part at any size. It applies at any size, so the action is accept.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "thread_top",
+      "region_count": 2,
+      "limit_comparisons": [
+       {
+        "rule": "Damage on the crest of the thread is accepted on this part at any size.",
+        "result": "within",
+        "rule_action": "accept",
+        "limit_area_percent": null
+       }
+      ],
+      "longest_region_px": 62.3,
+      "total_area_percent": 0.785,
+      "largest_region_percent": 0.55
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Chipped crest near the middle. Cause: The thread hit a hard edge during transport. Marked area 0.61%. Final action: reject.",
+     "title": "Past case PC-044, closed 2024-03-18",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-044"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Crest missing over a short length. Cause: The blank was slightly undersized for the die. Marked area 0.57%. Final action: reject.",
+     "title": "Past case PC-048, closed 2024-11-20",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-048"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Flattened crest over two threads. Cause: The thread hit a hard edge during transport. Marked area 0.31%. Final action: reject.",
+     "title": "Past case PC-046, closed 2025-12-21",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-046"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "be up to 0.040 oversize (in increments of 0.005). Original installation and overhaul shop replacements are shrunk fit: a heated cylinder head and a frozen bushing. Helicoils Helicoils are precision-formed screw thread coils of 18-8 stainless steel wire having a diamond-shaped cross section. [Figure 7-31] They form unified coarse or unified fine thread classes 2-band 3B when assembled into (helicoil) threaded holes. The assembled insert accommodates UNJ (controlled radius root) male threaded members. Each insert has a driving tang with a notch to facilitate removal of the tang after the insert is screwed into a helicoil tapped hole. They are used as screw thread bushings. In addition to being used to restore damaged threads, they are used in the original design of missiles, aircraft engines, and all types of mechanical equipment and accessories to protect and strengthen tapped threads in light materials, metals, and plastics, particularly in locations that require frequent assembly and disassembly and/ or where a screw locking action is desired. Helicoil installation is a 5 or 6 step operation, depending upon how the last step is classed. [Figure 7-32] Step 1: Determine what threads are damaged. Step 2: (a) New installation of helicoil—drill out damaged threads to minimum depth specified. (b) Previously installed helicoil—using proper size extracting tool, place edge of blade in 90° from the edge of the insert. Tap with hammer to seat tool. Turn to left, applying pressure, until insert backs out. Threads are not damaged if insert is properly removed.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+     "source": {
+      "score": 0.1932,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00949",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 293
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "Repair of Damaged Internal Threads Installation or replacement of bolts is simple when compared to the installation or replacement of studs. Bolt heads and nuts are cut in the open, whereas studs are installed into internal threads in a casting or built-up assembly. Damaged threads on bolts or nuts can be seen and only require replacement of the defective part. If internal threads are damaged, two alternatives are apparent: the part may be replaced or the threads repaired or replaced. Correction of the thread problem is usually cheaper and more convenient. Two methods of repairing are by replacement bushings or helicoils. Replacement Bushings Bushings are usually special material (steel or brass spark plug bushings into aluminum cylinder heads). A material that resists wear is used where removal and replacement is frequent. The external threads on the bushing are usually coarse. The bushing is installed, a thread lock compound may or may not be used, and staked to prevent loosening. Many bushings have left-hand threads external and righthand threads internal. With this installation, removal of the bolt or stud (right-hand threads) tends to tighten the bushing. Bushings for common installations, such as spark plugs, may be up to 0.040 oversize (in increments of 0.005). Original installation and overhaul shop replacements are shrunk fit: a heated cylinder head and a frozen bushing.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF pages 292-293",
+     "source": {
+      "score": -0.6882,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00948",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 292
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "hammer to seat tool. Turn to left, applying pressure, until insert backs out. Threads are not damaged if insert is properly removed. Step 3: Tap—use the tap of required nominal thread size. The tapping procedure is the same as standard thread tapping. Tap length must be equal to or exceed the requirement. Step 4: Gauge—threads may be checked with a helicoil thread gauge. Step 5: Insert assembly—using proper tool, install insert to a depth that puts end of top coil 1⁄4 to 1⁄2 turn below the top surface of the tapped hole. Step 6: Tang breakoff—select proper breakoff tool. Tangs should be removed from all drilled through holes. In blind holes, the tangs may be removed when necessary if enough hole-depth is provided below the tang of the installed insert. These are not to be considered specific instructions on helicoil installation. The manufacturer’s instruction must be followed when making an installation. Helicoils are available for the following threads: unified coarse, unified fine, metric, spark plug, and national taper pipe threads.",
+     "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+     "source": {
+      "score": -0.7064,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Repair of Damaged Internal Threads",
+      "chunk_id": "faa-h-8083-30b:00950",
+      "document": "FAA-H-8083-30B",
+      "page_end": 293,
+      "page_start": 293
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S4",
+     "kind": "standard",
+     "text": "Recipient’s Catalog No. NASA RP-1228 4. Title and Subtitle 5. Report Date Fastener Design Manual March 1990 6. Performing Organization Code 7, Author(s) 8. Performing Organization Report No. Richard T. Barrett E-49 11 10. Work Unit No. 9, Performing Organization Name and Address 11. Contract or Grant No. National Aeronautics and Space Administration Lewis Research Center Cleveland, Ohio 13. Type of Report and Period Covered 2. Sponsoring Agency Name and Address Reference Publication National Aeronautics and Space Administration 14, Sponsoring Agency Code Washington, D. C. 5. Supplementary Notes 6. Abstract This manual was written for design engineers to enable them to choose appropriate fasteners for their designs. Subject matter includes fastener material selection, platings, lubricants, corrosion, locking methods, washers, inserts, thread types and classes, fatigue loading, and fastener torque. A section on design criteria covers the derivation of torque formulas, loads on a fastener group, combining simultaneous shear and tension loads, pullout load for tapped holes, grip length, head styles, and fastener strengths. The second half of this manual presents general guidelines and selection criteria for rivets and lockbolts. 17. Key Words (Suggested by Author(s)) 18. Distribution Statement Fastener design; Washers; Inserts; Torque table; Unclassified-Unlimited Rivets; Lockbolts Subject Category 19. Security Classif, (of this report) 20. Security Classif. (of this page) 21. No of pages 22. Price’ Unclassified Unclassified A05 ...- . ----- ..”. --- ..",
+     "title": "NASA RP-1228, Appendix C - Blind Rivet Requirements, PDF page 100",
+     "source": {
+      "score": 1.0954,
+      "title": "Fastener Design Manual",
+      "section": "Appendix C - Blind Rivet Requirements",
+      "chunk_id": "nasa-rp-1228:00075",
+      "document": "NASA RP-1228",
+      "page_end": 100,
+      "page_start": 100
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S5",
+     "kind": "standard",
+     "text": "the root radius and the minor diameter are not checked or tolerance. There is no internal UNRthread. UNK threads. —The UNKexternal threads are similar to UNR threads, except that tie root radius and the minor diameter are tolerance and inspected. There is no internal UNKthread. According to a survey of manufacturers conducted by the Industrial Fasteners Institute, nearly all manufacturers of externally threaded fasteners make UNRrolled threads rather than plain UN. The only exception is for ground or cut threads. Constant-pitch threads. —These threads offer a selection of pitches that can be matched with various diameters to fit a particular design. This is a common practice for bolts of l-in. diameter and above, with the pitches of 8, 12, or 16 threads per inch being the most common. A graphical and tabular explanation of UN, UNR, UNK, and UNJ threads is given on page M–6 of reference 8. A copy (fig. 25) is enclosed here for reference. Classes of Threads Thread classes are distinguished from each other by the amounts of tolerance and allowance. The designations run from 1A to 3A and lB to 3B for external and internal threads, respectively. A class 1 is a looser fitting, general-purpose thread; a class 3 is the closer-toleranced aerospace standard thread. (The individual tolerances and sizes for the various classes are given in the SAE Handbook (ref 4).) Forming of Threads Threads may be cut, hot rolled, or cold rolled.",
+     "title": "NASA RP-1228, Threads, PDF page 17",
+     "source": {
+      "score": -0.8123,
+      "title": "Fastener Design Manual",
+      "section": "General Design Information > Threads",
+      "chunk_id": "nasa-rp-1228:00030",
+      "document": "NASA RP-1228",
+      "page_end": 17,
+      "page_start": 17
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S6",
+     "kind": "standard",
+     "text": "generally tightens a bolt assembly; the head of the bolt may or may not be designed for turning. Turning its head always tightens a screw. When it becomes necessary to replace aircraft fasteners, a duplicate of the original fastener should be used if possible. If duplicate fasteners are not available, extreme care and caution must be used in selecting substitutes.",
+     "title": "FAA-H-8083-30B, Threaded Fasteners, PDF page 281",
+     "source": {
+      "score": -1.0279,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Threaded Fasteners",
+      "chunk_id": "faa-h-8083-30b:00910",
+      "document": "FAA-H-8083-30B",
+      "page_end": 281,
+      "page_start": 281
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01235,
+    "type_runner_up": "thread_side",
+    "type_similarity": 0.5858,
+    "calibration_size": 80
+   },
+   "model_action": "accept",
+   "action_reason": {
+    "text": "Damage on the crest of the thread is accepted on this part at any size.",
+    "citations": [
+     "M1"
+    ]
+   },
+   "possible_causes": [
+    {
+     "text": "The thread hit a hard edge during transport.",
+     "citations": [
+      "C1",
+      "C3"
+     ]
+    },
+    {
+     "text": "The blank was slightly undersized for the die.",
+     "citations": [
+      "C2"
+     ]
+    }
+   ],
+   "escalation_reasons": [
+    "Every similar past case ended differently from the rule on file."
+   ],
+   "recommended_action": "escalate",
+   "suggested_defect_type": "thread_top"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly score of 0.36542 was found against a threshold of 0.31447.",
+     "field": "finding",
+     "score": 0.898,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The rule for damage on the crest of the thread is accepted on this part at any size.",
+     "field": "evidence.0",
+     "score": 0.995,
+     "problem": "",
+     "citations": [
+      "P1",
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Two marked regions cover 0.785% of the image with a longest side of 62.3 px.",
+     "field": "evidence.1",
+     "score": 0.914,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The suggested defect type is thread top based on similarity 0.5858.",
+     "field": "evidence.2",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The thread hit a hard edge during transport.",
+     "field": "possible_causes.0",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C1",
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The blank was slightly undersized for the die.",
+     "field": "possible_causes.1",
+     "score": 0.994,
+     "problem": "",
+     "citations": [
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Damage on the crest of the thread is accepted on this part at any size.",
+     "field": "action_reason",
+     "score": 0.99,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": [
+    "Every similar past case ended differently from the rule on file."
+   ]
+  },
+  "usage": {
+   "llm_ms": 20903.3,
+   "llm_calls": 2,
+   "tokens_in": 2946,
+   "tokens_out": 640,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part SC-0718 (screw). Route: needs investigation. Anomaly score 0.36542 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: thread top (similarity 0.5858). 2 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a 'thread top' defect with an anomaly score above the threshold. The part is identified as SC-0718 (screw). To determine if this defect meets acceptance limits, I need to check the part's specific rules via get_part_info. I must measure the marked regions against those rules using compare_regions. Since 'thread top' is a suggested but not confirmed defect type for this specific screw, I should search FAA and NASA standards regarding thread damage using search_standards. Finally, finding similar past cases will help contextualize the severity.",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "damage to screw threads FAA standards"
+      },
+      {
+       "tool": "search_standards",
+       "query": "thread top defects in fasteners NASA guidelines"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record SC-0718",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "SC-0718"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "23c32c6a-db01-4378-a7ad-2e7e6355187e"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-044, closed 2024-03-18",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-048, closed 2024-11-20",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-046, closed 2025-12-21",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "screw",
+      "defect_type": "thread_top",
+      "area_percent": 0.785
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF pages 292-293",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-30B, Repair of Damaged Internal Threads, PDF page 293",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "damage to screw threads FAA standards"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S4",
+       "title": "NASA RP-1228, Appendix C - Blind Rivet Requirements, PDF page 100",
+       "quarantined": false
+      },
+      {
+       "id": "S5",
+       "title": "NASA RP-1228, Threads, PDF page 17",
+       "quarantined": false
+      },
+      {
+       "id": "S6",
+       "title": "FAA-H-8083-30B, Threaded Fasteners, PDF page 281",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "thread top defects in fasteners NASA guidelines"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: accept",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.36542 was found against a threshold of 0.31447.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The rule for damage on the crest of the thread is accepted on this part at any size.",
+        "citations": [
+         "P1",
+         "M1"
+        ]
+       },
+       {
+        "text": "Two marked regions cover 0.785% of the image with a longest side of 62.3 px.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "The suggested defect type is thread top based on similarity 0.5858.",
+        "citations": [
+         "F1"
+        ]
+       }
+      ],
+      "unknowns": [],
+      "action_reason": {
+       "text": "Damage on the crest of the thread is accepted on this part at any size.",
+       "citations": [
+        "M1"
+       ]
+      },
+      "possible_causes": [
+       {
+        "text": "The thread hit a hard edge during transport.",
+        "citations": [
+         "C1",
+         "C3"
+        ]
+       },
+       {
+        "text": "The blank was slightly undersized for the die.",
+        "citations": [
+         "C2"
+        ]
+       }
+      ],
+      "recommended_action": "accept"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "7 of 7 claims supported",
+    "detail": {
+     "problems": [],
+     "escalation_reasons": [
+      "Every similar past case ended differently from the rule on file."
+     ]
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: escalate",
+    "detail": {
+     "escalation_reasons": [
+      "Every similar past case ended differently from the rule on file."
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "image_sha256": "b82123d5a210a22caa2eaeedbe0e547a6dab4473a45fc0bd63a19e8ffc5f92db",
+  "part_number": "SC-0522",
+  "vision_model_version": "bdda8141fe0d",
+  "recorded_at": "2026-12-23T06:05:06.495887+00:00",
+  "model": "qwen3.5:4b",
+  "prompt_version": "1581258f71",
+  "report": {
+   "finding": {
+    "text": "An anomaly score of 0.34927 was found against a threshold of 0.31447.",
+    "citations": [
+     "F1"
+    ]
+   },
+   "evidence": [
+    {
+     "text": "The suggested defect type is scratch head with a similarity of 0.5651.",
+     "citations": [
+      "F1"
+     ]
+    },
+    {
+     "text": "No acceptance limit on file applies to scratch head.",
+     "citations": [
+      "M1"
+     ]
+    },
+    {
+     "text": "Rules cover the thread and tip only.",
+     "citations": [
+      "P1"
+     ]
+    }
+   ],
+   "unknowns": [
+    "The exact location of the defect relative to the thread and tip.",
+    "Whether the defect is a scratch or scuff."
+   ],
+   "citations": [
+    {
+     "id": "F1",
+     "kind": "finding",
+     "text": "Automated image inspection of part SC-0522 (screw). Route: needs investigation. Anomaly score 0.34927 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: scratch head (similarity 0.5651). 2 marked region(s).",
+     "title": "Vision finding",
+     "source": {},
+     "quarantined": false
+    },
+    {
+     "id": "P1",
+     "kind": "part",
+     "text": "Countersunk screw, panel. Material: corrosion resistant steel. Holds access panels. Rules cover the thread and tip only. Rule: Damage on the side of the thread is rejected at any size. Rule: Damage on the crest of the thread is rejected at any size. Rule: Screws with a damaged or altered tip are rejected at any size.",
+     "title": "Part record SC-0522",
+     "source": {
+      "synthetic": true,
+      "part_number": "SC-0522"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "M1",
+     "kind": "measurement",
+     "text": "2 marked region(s) covering 0.311% of the image. Largest region 0.275%, longest side 64.8 px. No physical scale is available. No acceptance limit on file applies to scratch head.",
+     "title": "Region measurements",
+     "source": {
+      "units": "percent of image area and pixels; no physical scale is available",
+      "defect_type": "scratch_head",
+      "region_count": 2,
+      "limit_comparisons": [],
+      "longest_region_px": 64.8,
+      "total_area_percent": 0.311,
+      "largest_region_percent": 0.275
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C1",
+     "kind": "case",
+     "text": "Synthetic past case. Scratch across the flat of the head. Cause: Heads rubbed together during tumbling. Marked area 0.27%. Final action: accept.",
+     "title": "Past case PC-028, closed 2024-09-18",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-028"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C2",
+     "kind": "case",
+     "text": "Synthetic past case. Two short scratches at the edge of the recess. Cause: Heads rubbed together during tumbling. Marked area 0.45%. Final action: accept.",
+     "title": "Past case PC-026, closed 2025-04-28",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-026"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "C3",
+     "kind": "case",
+     "text": "Synthetic past case. Scuffed area on the head. Cause: The driver bit slipped out of the recess. Marked area 0.45%. Final action: accept.",
+     "title": "Past case PC-030, closed 2024-03-31",
+     "source": {
+      "synthetic": true,
+      "case_number": "PC-030"
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S1",
+     "kind": "standard",
+     "text": "4. Insert a drift punch into the hole drilled in the rivet and tilt the punch to break off the rivet head. 5. Using a drift punch and hammer, drive out the rivet shank. Support the opposite side of the structure to prevent structural damage. 1. File a flat area on manufactured head 2. Center punch flat 5. Punch out rivet with machine punch 3. Drill through head using drill one 4. Remove weakened head with size smaller than rivet shank machine punch Figure 4-98. Rivet removal. Shop head formed in countersink Rivet factory head Figure 4-99. NACA riveting method. Figure 4-100. Assorted fasteners. hulls below the water level, or other heavily stressed locations on the aircraft. Note: For metal repairs to the airframe, the use of blind rivets must be specifically authorized by the airframe manufacturer or approved by a representative of the Federal Aviation Administration (FAA).",
+     "title": "FAA-H-8083-31B, Special Purpose Fasteners, PDF pages 208-209",
+     "source": {
+      "score": -1.3479,
+      "title": "Aviation Maintenance Technician Handbook: Airframe",
+      "section": "Chapter 4: Aircraft Metal Structural Repair > Structural Fasteners > Special Purpose Fasteners",
+      "chunk_id": "faa-h-8083-31b:00564",
+      "document": "FAA-H-8083-31B",
+      "page_end": 209,
+      "page_start": 208
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S2",
+     "kind": "standard",
+     "text": "generally tightens a bolt assembly; the head of the bolt may or may not be designed for turning. Turning its head always tightens a screw. When it becomes necessary to replace aircraft fasteners, a duplicate of the original fastener should be used if possible. If duplicate fasteners are not available, extreme care and caution must be used in selecting substitutes.",
+     "title": "FAA-H-8083-30B, Threaded Fasteners, PDF page 281",
+     "source": {
+      "score": -1.6357,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Threaded Fasteners",
+      "chunk_id": "faa-h-8083-30b:00910",
+      "document": "FAA-H-8083-30B",
+      "page_end": 281,
+      "page_start": 281
+     },
+     "quarantined": false
+    },
+    {
+     "id": "S3",
+     "kind": "standard",
+     "text": "Screws Screws are the most commonly used threaded fastening devices on aircraft. They differ from bolts because as they are generally made of lower strength materials. They can be installed with a loose-fitting thread, and the head shapes are made to engage a screwdriver or wrench. Some screws have a clearly defined grip or unthreaded portion, while others are threaded along their entire length. Several types of structural screws differ from the standard structural bolts only in head style. The material in them is the same, and a definite grip length is provided. The AN525 washer head screw and the NAS220 through NAS227 series are such screws. Commonly used screws are classified in four groups: 1.",
+     "title": "FAA-H-8083-30B, Screws, PDF page 310",
+     "source": {
+      "score": -1.7931,
+      "title": "Aviation Maintenance Technician Handbook: General",
+      "section": "Chapter 7: Aircraft Materials, Hardware, & Processes > Screws",
+      "chunk_id": "faa-h-8083-30b:00999",
+      "document": "FAA-H-8083-30B",
+      "page_end": 310,
+      "page_start": 310
+     },
+     "quarantined": false
+    }
+   ],
+   "confidence": {
+    "alpha": 0.05,
+    "p_value": 0.01235,
+    "type_runner_up": "thread_side",
+    "type_similarity": 0.5651,
+    "calibration_size": 80
+   },
+   "model_action": "escalate",
+   "action_reason": {
+    "text": "The drafted reason was not supported by the evidence, so it was removed.",
+    "citations": []
+   },
+   "possible_causes": [
+    {
+     "text": "Heads rubbed together during tumbling.",
+     "citations": [
+      "C1",
+      "C2"
+     ]
+    },
+    {
+     "text": "The driver bit slipped out of the recess.",
+     "citations": [
+      "C3"
+     ]
+    }
+   ],
+   "escalation_reasons": [],
+   "recommended_action": "escalate",
+   "suggested_defect_type": "scratch_head"
+  },
+  "verification": {
+   "claims": [
+    {
+     "text": "An anomaly score of 0.34927 was found against a threshold of 0.31447.",
+     "field": "finding",
+     "score": 0.898,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The suggested defect type is scratch head with a similarity of 0.5651.",
+     "field": "evidence.0",
+     "score": 0.997,
+     "problem": "",
+     "citations": [
+      "F1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "No acceptance limit on file applies to scratch head.",
+     "field": "evidence.1",
+     "score": 0.975,
+     "problem": "",
+     "citations": [
+      "M1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Rules cover the thread and tip only.",
+     "field": "evidence.2",
+     "score": 0.995,
+     "problem": "",
+     "citations": [
+      "P1"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Past cases show similar defects on heads were accepted.",
+     "field": "evidence.3",
+     "score": 0.387,
+     "problem": "is not clearly supported by the cited evidence",
+     "citations": [
+      "C1",
+      "C2",
+      "C3"
+     ],
+     "supported": false
+    },
+    {
+     "text": "Heads rubbed together during tumbling.",
+     "field": "possible_causes.0",
+     "score": 0.986,
+     "problem": "",
+     "citations": [
+      "C1",
+      "C2"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The driver bit slipped out of the recess.",
+     "field": "possible_causes.1",
+     "score": 0.996,
+     "problem": "",
+     "citations": [
+      "C3"
+     ],
+     "supported": true
+    },
+    {
+     "text": "No rule applies to scratch head defects on this part.",
+     "field": "action_reason",
+     "score": null,
+     "problem": "has no usable citation",
+     "citations": [],
+     "supported": false
+    }
+   ],
+   "removed": [],
+   "escalation_reasons": []
+  },
+  "usage": {
+   "llm_ms": 44963.3,
+   "llm_calls": 3,
+   "tokens_in": 3820,
+   "tokens_out": 972,
+   "stop_reason": ""
+  },
+  "events": [
+   {
+    "step": "finding",
+    "summary": "Automated image inspection of part SC-0522 (screw). Route: needs investigation. Anomaly score 0.34927 against threshold 0.31447. Conformal p-value 0.01235 at a target false-alarm rate of 0.05. Suggested defect type: scratch head (similarity 0.5651). 2 marked region(s).",
+    "detail": {}
+   },
+   {
+    "step": "plan",
+    "summary": "The vision finding (F1) suggests a 'scratch head' defect with an anomaly score above the threshold. The part is identified as SC-0522 (screw). To determine if this defect requires rework, rejection, or escalation, I need to verify the specific acceptance rules for screws in the part record (get_part_info), measure the marked regions against those rules (compare_regions), and look at past cases for similar screw scratches (find_similar_cases). Additionally, checking FAA and NASA standards regarding head scratches on fasteners will provide necessary background context (search_standards).",
+    "detail": {
+     "requests": [
+      {
+       "tool": "get_part_info",
+       "query": ""
+      },
+      {
+       "tool": "compare_regions",
+       "query": ""
+      },
+      {
+       "tool": "find_similar_cases",
+       "query": ""
+      },
+      {
+       "tool": "search_standards",
+       "query": "head scratches on screw fasteners FAA NASA"
+      }
+     ],
+     "added_by_policy": []
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "get_part_info: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "P1",
+       "title": "Part record SC-0522",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "part_number": "SC-0522"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "compare_regions: 1 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "M1",
+       "title": "Region measurements",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "inspection_id": "d3463444-a876-4d7d-a02c-0b3c4e039e25"
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "find_similar_cases: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "C1",
+       "title": "Past case PC-028, closed 2024-09-18",
+       "quarantined": false
+      },
+      {
+       "id": "C2",
+       "title": "Past case PC-026, closed 2025-04-28",
+       "quarantined": false
+      },
+      {
+       "id": "C3",
+       "title": "Past case PC-030, closed 2024-03-31",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "category": "screw",
+      "defect_type": "scratch_head",
+      "area_percent": 0.311
+     }
+    }
+   },
+   {
+    "step": "tool",
+    "summary": "search_standards: 3 new item(s)",
+    "detail": {
+     "evidence": [
+      {
+       "id": "S1",
+       "title": "FAA-H-8083-31B, Special Purpose Fasteners, PDF pages 208-209",
+       "quarantined": false
+      },
+      {
+       "id": "S2",
+       "title": "FAA-H-8083-30B, Threaded Fasteners, PDF page 281",
+       "quarantined": false
+      },
+      {
+       "id": "S3",
+       "title": "FAA-H-8083-30B, Screws, PDF page 310",
+       "quarantined": false
+      }
+     ],
+     "arguments": {
+      "limit": 3,
+      "query": "head scratches on screw fasteners FAA NASA"
+     }
+    }
+   },
+   {
+    "step": "draft",
+    "summary": "Draft written: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.34927 was found against a threshold of 0.31447.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is scratch head with a similarity of 0.5651.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "No acceptance limit on file applies to scratch head.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Rules cover the thread and tip only, not the head.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "Past cases show similar defects on heads were accepted.",
+        "citations": [
+         "C1",
+         "C2",
+         "C3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "The exact location of the defect relative to the thread and tip.",
+       "Whether the defect is a scratch or scuff."
+      ],
+      "action_reason": {
+       "text": "No rule applies to scratch head defects on this part.",
+       "citations": []
+      },
+      "possible_causes": [
+       {
+        "text": "Heads rubbed together during tumbling.",
+        "citations": [
+         "C1",
+         "C2"
+        ]
+       },
+       {
+        "text": "The driver bit slipped out of the recess.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "5 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Rules cover the thread and tip only, not the head.",
+       "field": "evidence.2",
+       "score": 0.425,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "P1"
+       ],
+       "supported": false
+      },
+      {
+       "text": "Past cases show similar defects on heads were accepted.",
+       "field": "evidence.3",
+       "score": 0.387,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1",
+        "C2",
+        "C3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies to scratch head defects on this part.",
+       "field": "action_reason",
+       "score": null,
+       "problem": "has no usable citation",
+       "citations": [],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "resume",
+    "summary": "Continuing from the last saved step",
+    "detail": {}
+   },
+   {
+    "step": "revise",
+    "summary": "Draft revised: escalate",
+    "detail": {
+     "draft": {
+      "finding": {
+       "text": "An anomaly score of 0.34927 was found against a threshold of 0.31447.",
+       "citations": [
+        "F1"
+       ]
+      },
+      "evidence": [
+       {
+        "text": "The suggested defect type is scratch head with a similarity of 0.5651.",
+        "citations": [
+         "F1"
+        ]
+       },
+       {
+        "text": "No acceptance limit on file applies to scratch head.",
+        "citations": [
+         "M1"
+        ]
+       },
+       {
+        "text": "Rules cover the thread and tip only.",
+        "citations": [
+         "P1"
+        ]
+       },
+       {
+        "text": "Past cases show similar defects on heads were accepted.",
+        "citations": [
+         "C1",
+         "C2",
+         "C3"
+        ]
+       }
+      ],
+      "unknowns": [
+       "The exact location of the defect relative to the thread and tip.",
+       "Whether the defect is a scratch or scuff."
+      ],
+      "action_reason": {
+       "text": "No rule applies to scratch head defects on this part.",
+       "citations": []
+      },
+      "possible_causes": [
+       {
+        "text": "Heads rubbed together during tumbling.",
+        "citations": [
+         "C1",
+         "C2"
+        ]
+       },
+       {
+        "text": "The driver bit slipped out of the recess.",
+        "citations": [
+         "C3"
+        ]
+       }
+      ],
+      "recommended_action": "escalate"
+     }
+    }
+   },
+   {
+    "step": "verify",
+    "summary": "6 of 8 claims supported",
+    "detail": {
+     "problems": [
+      {
+       "text": "Past cases show similar defects on heads were accepted.",
+       "field": "evidence.3",
+       "score": 0.387,
+       "problem": "is not clearly supported by the cited evidence",
+       "citations": [
+        "C1",
+        "C2",
+        "C3"
+       ],
+       "supported": false
+      },
+      {
+       "text": "No rule applies to scratch head defects on this part.",
+       "field": "action_reason",
+       "score": null,
+       "problem": "has no usable citation",
+       "citations": [],
+       "supported": false
+      }
+     ],
+     "escalation_reasons": []
+    }
+   },
+   {
+    "step": "finish",
+    "summary": "Draft ready for review: escalate",
+    "detail": {
+     "escalation_reasons": []
+    }
+   }
+  ]
+ }
+]

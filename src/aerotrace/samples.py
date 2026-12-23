@@ -16,18 +16,19 @@ from aerotrace.db import AgentEvent, AgentRun, Inspection, now, session
 FOLDER = ROOT / "evals" / "samples"
 RECORDED = FOLDER / "recorded_runs.json"
 
+# Chosen so that every situation appears, not as a measure of accuracy.
 # (file, category, defect type, position in the validation list, part, label, note)
 WANTED = [
     ("nut-scratch.png", "metal_nut", "scratch", 0, "MN-1042", "Scratched nut", "Rules on file"),
-    ("nut-stain.png", "metal_nut", "color", 0, "MN-1042", "Stained nut", "Rules on file"),
+    ("nut-stain.png", "metal_nut", "color", 0, "MN-1042", "Stained nut", "Type not recognised"),
     ("nut-bent.png", "metal_nut", "bent", 0, "MN-2210", "Bent nut", "Rules on file"),
-    ("nut-scratch-2.png", "metal_nut", "scratch", 1, "MN-3300", "Scratched prototype nut", "No rules on file"),
-    ("nut-scratch-3.png", "metal_nut", "scratch", 2, "MN-4105", "Scratched nut, two suppliers", "Rules disagree"),
+    ("nut-scratch-2.png", "metal_nut", "scratch", 3, "MN-3300", "Scratched prototype nut", "No rules on file"),
+    ("nut-scratch-3.png", "metal_nut", "scratch", 4, "MN-4105", "Scratched nut, two suppliers", "Rules disagree"),
     ("nut-good.png", "metal_nut", "good", 0, "MN-1042", "Good nut", "No known defect"),
     ("nut-blurred.png", "metal_nut", "good", 1, "MN-1042", "Blurred photo", "Altered copy"),
-    ("screw-thread.png", "screw", "thread_side", 0, "SC-0417", "Damaged thread", "Rules on file"),
+    ("screw-thread.png", "screw", "thread_top", 1, "SC-0417", "Damaged thread", "Rules on file"),
     ("screw-thread-2.png", "screw", "thread_top", 0, "SC-0718", "Damaged thread, spacer screw", "Past cases disagree"),
-    ("screw-head.png", "screw", "scratch_head", 0, "SC-0522", "Scratched screw head", "No rule for this defect"),
+    ("screw-head.png", "screw", "scratch_head", 3, "SC-0522", "Scratched screw head", "No rule for this defect"),
     ("screw-tip.png", "screw", "manipulated_front", 0, "SC-0417", "Altered screw tip", "Rules on file"),
     ("screw-good.png", "screw", "good", 0, "SC-0417", "Good screw", "No known defect"),
 ]  # fmt: skip
