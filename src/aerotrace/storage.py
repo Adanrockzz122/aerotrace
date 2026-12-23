@@ -89,3 +89,18 @@ def save_overlays(sha256: str, heatmap: FloatArray, mask: BoolArray, threshold: 
     width = max(2, round(max(mask.shape) / 300))
     cv2.drawContours(outline, contours, -1, (224, 62, 32, 255), width)
     Image.fromarray(outline).save(_path(sha256, "mask"))
+
+
+def outline(sha256: str) -> dict[str, object] | None:
+    """The outline layer as line paths, so the interface can draw it sharply at any size."""
+    path = file_for(sha256, "mask")
+    if path is None:
+        return None
+    layer = np.asarray(Image.open(path))
+    marked = (layer[:, :, 3] > 0).astype(np.uint8)
+    contours, _ = cv2.findContours(marked, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    paths = []
+    for contour in sorted(contours, key=cv2.contourArea, reverse=True):
+        points = cv2.approxPolyDP(contour, 1.0, True)[:, 0, :]
+        paths.append("M" + "L".join(f"{x} {y}" for x, y in points) + "Z")
+    return {"width": int(layer.shape[1]), "height": int(layer.shape[0]), "paths": paths}

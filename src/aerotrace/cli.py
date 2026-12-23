@@ -95,6 +95,12 @@ def _samples(args: argparse.Namespace) -> None:
         samples.make_samples()
 
 
+def _site_data(args: argparse.Namespace) -> None:
+    from aerotrace.site_data import export
+
+    export()
+
+
 def _load_test(args: argparse.Namespace) -> None:
     from aerotrace.load_test import run
 
@@ -151,6 +157,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], None], str]] = {
     "build": (_build, "build the vision release from evals/configs/vision.json"),
     "corpus": (_corpus, "parse and embed the engineering documents"),
     "samples": (_samples, "copy the sample photos, or record live agent runs for them"),
+    "site-data": (_site_data, "write the recorded cases for the public homepage and demo"),
     "eval-vision": (_eval_vision, "vision and uncertainty results for one split"),
     "eval-retrieval": (_eval_retrieval, "compare the search modes"),
     "eval-verifier": (_eval_verifier, "compare the claim checker with labelled pairs"),
