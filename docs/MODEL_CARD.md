@@ -1,6 +1,8 @@
 # Model card: AeroTrace detector
 
-Release `bdda8141fe0d`. The release number is a hash of the settings and the model files.
+Release `1a871c75e1c3`. The release number is a hash of the settings and the model files, and a rebuild from the
+same data gives the same number. The reports name it `bdda8141fe0d`: that was the same network, memory and
+settings before file paths were removed from the exported file. The outputs of the two are identical.
 
 ## What it is
 

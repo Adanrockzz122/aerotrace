@@ -1,8 +1,10 @@
 """Export the backbone to ONNX, check it against PyTorch, and make smaller variants."""
 
 from pathlib import Path
+from typing import Any
 
 import numpy as np
+import onnx
 import torch
 
 from aerotrace.training.features import PatchFeatures, load_batch
@@ -11,6 +13,18 @@ from aerotrace.vision.backbone import OnnxBackbone
 
 # Largest allowed difference in any output value between PyTorch and full-precision ONNX.
 TOLERANCE = 1e-2
+
+
+def remove_build_traces(path: Path) -> None:
+    """The exporter stores source lines with full file paths. Without them, every build gives the
+    same file, so the same release number, and the file says nothing about the computer."""
+    model = onnx.load(path)
+    functions = [node for function in model.functions for node in function.node]
+    graph = model.graph
+    items: list[Any] = [model, graph, *graph.node, *functions]
+    for item in [*items, *graph.value_info, *graph.initializer]:
+        item.ClearField("metadata_props")
+    path.write_bytes(model.SerializeToString(deterministic=True))
 
 
 def export_backbone(size: int, layers: list[int], target: Path) -> dict[str, float]:
@@ -27,6 +41,7 @@ def export_backbone(size: int, layers: list[int], target: Path) -> dict[str, flo
         dynamo=True,
         external_data=False,
     )
+    remove_build_traces(target)
     with torch.inference_mode():
         expected = [t.numpy() for t in model(torch.from_numpy(batch))]
     actual = OnnxBackbone(target)(batch)

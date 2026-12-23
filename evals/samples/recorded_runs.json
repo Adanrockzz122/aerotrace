@@ -2,8 +2,8 @@
  {
   "image_sha256": "7abb857f6b3be2211206ba2111aa9d1d25bd0b420f508afc7c0bf7d1a925e5ce",
   "part_number": "MN-1042",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T05:59:34.632372+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:39:22.426859+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -288,7 +288,7 @@
    "escalation_reasons": []
   },
   "usage": {
-   "llm_ms": 87199.9,
+   "llm_ms": 73773.1,
    "llm_calls": 3,
    "tokens_in": 4456,
    "tokens_out": 937,
@@ -353,7 +353,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "fbfd63b9-6330-46a1-a5b1-4d79d0bc9155"
+      "inspection_id": "76d58f7e-8fa7-492e-8c22-83349eea41f8"
      }
     }
    },
@@ -506,11 +506,6 @@
     }
    },
    {
-    "step": "resume",
-    "summary": "Continuing from the last saved step",
-    "detail": {}
-   },
-   {
     "step": "revise",
     "summary": "Draft revised: accept",
     "detail": {
@@ -605,8 +600,8 @@
  {
   "image_sha256": "f259e309012505350952b11deb35250e6a2614ea2fcd12740abc200a0d5aae87",
   "part_number": "MN-1042",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:00:23.841488+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:39:54.512904+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -809,7 +804,7 @@
    ]
   },
   "usage": {
-   "llm_ms": 33694.5,
+   "llm_ms": 21906.2,
    "llm_calls": 3,
    "tokens_in": 3938,
    "tokens_out": 802,
@@ -822,16 +817,6 @@
     "detail": {}
    },
    {
-    "step": "resume",
-    "summary": "Continuing from the last saved step",
-    "detail": {}
-   },
-   {
-    "step": "finding",
-    "summary": "Automated image inspection of part MN-1042 (metal nut). Route: needs investigation. Anomaly score 0.47724 against threshold 0.40724. Conformal p-value 0.01639 at a target false-alarm rate of 0.05. Suggested defect type: unknown (similarity 0.32). 1 marked region(s).",
-    "detail": {}
-   },
-   {
     "step": "plan",
     "summary": "The vision finding (F1) states the suggested defect type is 'unknown' with a similarity score of 0.32. Since the defect type is not identified, I must collect evidence to determine if it exists and what it is. The plan requires getting part info for rules, comparing regions against those rules, searching standards for background on unknown defects in metal nuts, and finding similar past cases.",
     "detail": {
@@ -884,7 +869,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "f3e37406-5db4-46f5-8557-687160d47143"
+      "inspection_id": "2f3250f2-bdbc-43b9-b03e-9bab1e06b429"
      }
     }
    },
@@ -925,201 +910,6 @@
       "defect_type": "unknown",
       "area_percent": 1.215
      }
-    }
-   },
-   {
-    "step": "plan",
-    "summary": "The vision finding (F1) states the suggested defect type is 'unknown' with a similarity score of 0.32. Since the defect type is not identified, I must collect evidence to determine if it exists and what it is. The plan requires getting part info for rules, comparing regions against those rules, searching standards for background on unknown defects in metal nuts, and finding similar past cases.",
-    "detail": {
-     "requests": [
-      {
-       "tool": "get_part_info",
-       "query": ""
-      },
-      {
-       "tool": "compare_regions",
-       "query": ""
-      },
-      {
-       "tool": "search_standards",
-       "query": "unknown damage type in metal nut"
-      },
-      {
-       "tool": "find_similar_cases",
-       "query": ""
-      }
-     ],
-     "added_by_policy": []
-    }
-   },
-   {
-    "step": "tool",
-    "summary": "get_part_info: 1 new item(s)",
-    "detail": {
-     "evidence": [
-      {
-       "id": "P1",
-       "title": "Part record MN-1042",
-       "quarantined": false
-      }
-     ],
-     "arguments": {
-      "part_number": "MN-1042"
-     }
-    }
-   },
-   {
-    "step": "tool",
-    "summary": "compare_regions: 1 new item(s)",
-    "detail": {
-     "evidence": [
-      {
-       "id": "M1",
-       "title": "Region measurements",
-       "quarantined": false
-      }
-     ],
-     "arguments": {
-      "inspection_id": "f3e37406-5db4-46f5-8557-687160d47143"
-     }
-    }
-   },
-   {
-    "step": "tool",
-    "summary": "search_standards: 3 new item(s)",
-    "detail": {
-     "evidence": [
-      {
-       "id": "S1",
-       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF pages 251-252",
-       "quarantined": false
-      },
-      {
-       "id": "S2",
-       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
-       "quarantined": false
-      },
-      {
-       "id": "S3",
-       "title": "FAA-H-8083-31B, Types of Damage & Defects, PDF page 251",
-       "quarantined": false
-      }
-     ],
-     "arguments": {
-      "limit": 3,
-      "query": "unknown damage type in metal nut"
-     }
-    }
-   },
-   {
-    "step": "tool",
-    "summary": "find_similar_cases: 0 new item(s)",
-    "detail": {
-     "evidence": [],
-     "arguments": {
-      "category": "metal_nut",
-      "defect_type": "unknown",
-      "area_percent": 1.215
-     }
-    }
-   },
-   {
-    "step": "draft",
-    "summary": "Draft written: escalate",
-    "detail": {
-     "draft": {
-      "finding": {
-       "text": "An anomaly was found in part MN-1042 with an anomaly score of 0.47724 against a threshold of 0.40724.",
-       "citations": [
-        "F1"
-       ]
-      },
-      "evidence": [
-       {
-        "text": "The suggested defect type is unknown with a similarity score of 0.32.",
-        "citations": [
-         "F1"
-        ]
-       },
-       {
-        "text": "A single marked region covers 1.215% of the image area.",
-        "citations": [
-         "M1"
-        ]
-       },
-       {
-        "text": "No acceptance limit on file applies to unknown defect types.",
-        "citations": [
-         "M1"
-        ]
-       },
-       {
-        "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
-        "citations": [
-         "S1",
-         "S2",
-         "S3"
-        ]
-       }
-      ],
-      "unknowns": [
-       "The specific defect type of the anomaly.",
-       "Whether the anomaly requires rework or rejection based on its nature."
-      ],
-      "action_reason": {
-       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
-       "citations": [
-        "P1",
-        "M1"
-       ]
-      },
-      "possible_causes": [],
-      "recommended_action": "escalate"
-     }
-    }
-   },
-   {
-    "step": "verify",
-    "summary": "3 of 6 claims supported",
-    "detail": {
-     "problems": [
-      {
-       "text": "No acceptance limit on file applies to unknown defect types.",
-       "field": "evidence.2",
-       "score": 0.419,
-       "problem": "is not clearly supported by the cited evidence",
-       "citations": [
-        "M1"
-       ],
-       "supported": false
-      },
-      {
-       "text": "Handbook passages describe various damage types but do not provide specific limits for this part.",
-       "field": "evidence.3",
-       "score": 0.103,
-       "problem": "is not clearly supported by the cited evidence",
-       "citations": [
-        "S1",
-        "S2",
-        "S3"
-       ],
-       "supported": false
-      },
-      {
-       "text": "No rule applies because the defect type is unknown and no acceptance limit exists for it in the part record.",
-       "field": "action_reason",
-       "score": 0.289,
-       "problem": "is not clearly supported by the cited evidence",
-       "citations": [
-        "P1",
-        "M1"
-       ],
-       "supported": false
-      }
-     ],
-     "escalation_reasons": [
-      "The defect type is unknown."
-     ]
     }
    },
    {
@@ -1333,8 +1123,8 @@
  {
   "image_sha256": "ae0b10b9b512f4cadee813d235c18e842b47ecb74f8382ed4460f7b82e55aacd",
   "part_number": "MN-2210",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:01:12.629639+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:40:36.087061+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -1663,7 +1453,7 @@
    "escalation_reasons": []
   },
   "usage": {
-   "llm_ms": 34219.9,
+   "llm_ms": 29951.5,
    "llm_calls": 3,
    "tokens_in": 5970,
    "tokens_out": 855,
@@ -1762,7 +1552,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "a92e7299-5866-4467-9564-7940351f609f"
+      "inspection_id": "7a446704-b400-4e6a-b255-71ae0e986c0f"
      }
     }
    },
@@ -1994,8 +1784,8 @@
  {
   "image_sha256": "b8059573883ed83765e47a1b4a97dfcfde6abf52edb63ab53b822498e5907070",
   "part_number": "MN-3300",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:01:58.839515+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:41:03.784868+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -2237,7 +2027,7 @@
    "escalation_reasons": []
   },
   "usage": {
-   "llm_ms": 35011.9,
+   "llm_ms": 21188.2,
    "llm_calls": 3,
    "tokens_in": 4296,
    "tokens_out": 779,
@@ -2302,7 +2092,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "745c968e-e1f9-4107-a909-41453863cc38"
+      "inspection_id": "c2226069-7487-4026-911f-b01ae7a00562"
      }
     }
    },
@@ -2547,8 +2337,8 @@
  {
   "image_sha256": "e9adb1ad3dcdc0f26f24bfb961cd60b2a3de1fbb9c3098e911eb0f417ed19d22",
   "part_number": "MN-4105",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:02:31.558699+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:41:28.451470+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -2893,7 +2683,7 @@
    ]
   },
   "usage": {
-   "llm_ms": 19731.6,
+   "llm_ms": 16718.3,
    "llm_calls": 2,
    "tokens_in": 2784,
    "tokens_out": 556,
@@ -2962,7 +2752,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "c1bfc8f1-9445-4db5-9641-a4b0bae1c746"
+      "inspection_id": "0a3c0404-c014-4b07-83ee-c56787bca4de"
      }
     }
    },
@@ -3137,8 +2927,8 @@
  {
   "image_sha256": "4a5b84ae6c5ff40d98af012ffbdf148c51c7bab8a582eac017827ee70fc175b7",
   "part_number": "SC-0417",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:03:35.165425+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:42:05.880680+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -3405,7 +3195,7 @@
    "escalation_reasons": []
   },
   "usage": {
-   "llm_ms": 37112.7,
+   "llm_ms": 24942.1,
    "llm_calls": 3,
    "tokens_in": 4562,
    "tokens_out": 936,
@@ -3470,7 +3260,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "5369026b-6ad3-4a1f-966d-c41a141fcb9a"
+      "inspection_id": "468c6704-a702-4c40-a7b0-4be6a79533af"
      }
     }
    },
@@ -3633,11 +3423,6 @@
     }
    },
    {
-    "step": "resume",
-    "summary": "Continuing from the last saved step",
-    "detail": {}
-   },
-   {
     "step": "revise",
     "summary": "Draft revised: reject",
     "detail": {
@@ -3752,8 +3537,8 @@
  {
   "image_sha256": "aed0a93881d67e280ec8392ff46a35cacf956260779bd3335806b7a2f41a4347",
   "part_number": "SC-0718",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:04:09.282252+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:42:33.420958+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -4074,7 +3859,7 @@
    ]
   },
   "usage": {
-   "llm_ms": 20903.3,
+   "llm_ms": 18602.1,
    "llm_calls": 2,
    "tokens_in": 2946,
    "tokens_out": 640,
@@ -4143,7 +3928,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "23c32c6a-db01-4378-a7ad-2e7e6355187e"
+      "inspection_id": "a54e6f08-b88a-4515-b8e9-6f3bf0afc553"
      }
     }
    },
@@ -4311,8 +4096,8 @@
  {
   "image_sha256": "34cdc41b4960ba654b47a81a5a2896d4742ed71bb5a030f653e06b6bfbda6282",
   "part_number": "SC-0522",
-  "vision_model_version": "bdda8141fe0d",
-  "recorded_at": "2026-12-23T06:05:06.495887+00:00",
+  "vision_model_version": "1a871c75e1c3",
+  "recorded_at": "2026-12-23T07:43:06.985479+00:00",
   "model": "qwen3.5:4b",
   "prompt_version": "1581258f71",
   "report": {
@@ -4583,7 +4368,7 @@
    "escalation_reasons": []
   },
   "usage": {
-   "llm_ms": 44963.3,
+   "llm_ms": 25505.3,
    "llm_calls": 3,
    "tokens_in": 3820,
    "tokens_out": 972,
@@ -4648,7 +4433,7 @@
       }
      ],
      "arguments": {
-      "inspection_id": "d3463444-a876-4d7d-a02c-0b3c4e039e25"
+      "inspection_id": "cd599af9-835e-457e-8dce-2dfbc03f301a"
      }
     }
    },
@@ -4811,11 +4596,6 @@
      ],
      "escalation_reasons": []
     }
-   },
-   {
-    "step": "resume",
-    "summary": "Continuing from the last saved step",
-    "detail": {}
    },
    {
     "step": "revise",
