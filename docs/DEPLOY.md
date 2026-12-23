@@ -72,7 +72,7 @@ git switch --detach OLD_COMMIT && npm ci && npm run deploy
 git switch main && npm ci
 ```
 
-This works for commits from 23 December 2026 on, when `npm run deploy` was added.
+Only use a commit from that list. Older ones do not have this deploy command.
 
 **Take it offline:** `npx wrangler@4.177.0 pages project delete aerotrace-inspect`.
 
