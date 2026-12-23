@@ -219,7 +219,7 @@ function Viewer({ item, outline }: { item: Inspection; outline?: Outline }) {
         className={outline ? "" : "[&_img]:object-contain"}
         eager
       >
-        {lines && outline && <Pins regions={regions} size={[outline.width, outline.height]} />}
+        {lines && outline && <Pins regions={regions} outline={outline} />}
       </PartPhoto>
       {item.overlays ? (
         <div className="mt-2 flex flex-wrap items-center gap-x-8">
@@ -307,7 +307,7 @@ function Log({ item, user, events, refresh }: { item: Inspection; user: User; ev
       {run ? (
         <>
           <p className="text-ink-2">
-            {events.length} steps with <span className="code">{run.model}</span>
+            {events.length} steps with <span className="whitespace-nowrap">{run.model}</span>
             {run.usage && `, ${Math.round(run.usage.llm_ms / 1000)} s in the model`}. Prompt <span className="code">{run.prompt_version}</span>.
           </p>
           <More title="Show every step">
@@ -466,7 +466,7 @@ function Review({ item, user }: { item: Inspection; user: User }) {
         />
         <label className="block">
           <span className="mb-1.5 block font-medium">
-            Reason <span className="font-normal text-ink-2">{needsReason && action ? "(required, 10 characters or more)" : "(optional)"}</span>
+            Reason <span className="font-normal text-ink-2">{needsReason ? "(required, 10 characters or more)" : "(optional)"}</span>
           </span>
           <textarea
             className="field"

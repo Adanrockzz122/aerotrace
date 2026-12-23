@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Claim, Evidence, PassageData, Report, Run } from "../api";
-import { calm, More, useMedia } from "../ui/controls";
+import { calm, More, useMedia, useSwap } from "../ui/controls";
 import { Icon } from "../ui/icons";
 import { Synthetic } from "../ui/status";
 
@@ -137,6 +137,7 @@ export function ClaimSources({
   const byId = new Map(sources.map((s) => [s.id, s]));
   const first = groups.flatMap((g) => g.lines).find((l) => l.claim.citations.some((id) => byId.has(id)));
   const [picked, setPicked] = useState(start ?? (first ? { key: first.key, id: first.claim.citations[0] } : null));
+  const swap = useSwap(picked);
   const line = groups.flatMap((g) => g.lines).find((l) => l.key === picked?.key);
   const source = picked ? byId.get(picked.id) : undefined;
 
@@ -148,7 +149,7 @@ export function ClaimSources({
       role="region"
       aria-live="polite"
       aria-label={`Source ${source.id}`}
-      className="appear border-l-2 border-accent bg-sheet p-4 sm:p-5"
+      className={`${swap} border-l-2 border-accent bg-sheet p-4 sm:p-5`}
     >
       <p className="mb-1 flex flex-wrap items-center gap-2 text-ink-2">
         <span className="cite border-accent bg-accent text-accent-ink!">{source.id}</span>

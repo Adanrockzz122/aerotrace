@@ -2,7 +2,7 @@ import { type ReactNode, useState } from "react";
 import { type Evidence, sentence } from "../api";
 import { OutlineLayer, PartPhoto, Pins } from "../case/Photo";
 import { ScoreScale } from "../case/ScoreScale";
-import { Tabs } from "../ui/controls";
+import { Tabs, useSwap } from "../ui/controls";
 import { Icon } from "../ui/icons";
 import { ACTIONS, ActionTag, INK, RouteTag, Synthetic } from "../ui/status";
 import { type HomeCase, photo } from "./data";
@@ -26,6 +26,7 @@ const KINDS: [Evidence["kind"], string, string][] = [
 /** One recorded case from photo to decision. One photo stays in place and gains a layer with each step. */
 export function Walk({ item, calibration }: { item: HomeCase; calibration: number[] }) {
   const [step, setStep] = useState("photo");
+  const swap = useSwap(step);
   const at = STEPS.findIndex((s) => s.id === step);
   const { finding, part, run } = item;
   const image = photo(item.slug);
@@ -177,7 +178,7 @@ export function Walk({ item, calibration }: { item: HomeCase; calibration: numbe
             style={{ opacity: at === 0 ? 0 : at < 3 ? 0.8 : 0 }}
           />
           {at > 0 && <OutlineLayer outline={item.outline!} draw={at === 1} />}
-          {at > 0 && <Pins regions={finding.regions} size={[item.outline!.width, item.outline!.height]} />}
+          {at > 0 && <Pins regions={finding.regions} outline={item.outline!} />}
           {at >= 3 && (
             <p className="appear absolute inset-x-0 bottom-0 bg-[#15191a] px-4 py-3 text-white">
               Marked: <span className="num">{total(item).toFixed(2)}%</span>
@@ -196,7 +197,7 @@ export function Walk({ item, calibration }: { item: HomeCase; calibration: numbe
           tabIndex={0}
           className="flex flex-col text-base"
         >
-          <div key={step} className="appear">
+          <div key={step} className={swap}>
             <h3 className="mb-3 text-xl font-semibold [font-stretch:108%]">{content[step].title}</h3>
             {content[step].body}
           </div>

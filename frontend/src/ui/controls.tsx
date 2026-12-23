@@ -109,6 +109,14 @@ export interface TabItem {
 }
 
 /** Tabs with one indicator that slides between them. Arrow keys move, as in any tab list. */
+/** The class for content that replaced other content. The first content is simply there. */
+export function useSwap(value: unknown) {
+  const first = useRef(value);
+  const moved = useRef(false);
+  if (value !== first.current) moved.current = true;
+  return moved.current ? "appear" : "";
+}
+
 export function Tabs({
   items,
   value,

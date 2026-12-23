@@ -67,7 +67,7 @@ export function Demo() {
                   }}
                   className="flex h-full items-center gap-3 border bg-sheet pr-2 transition-colors duration-100 hover:border-ink aria-[current=true]:border-accent aria-[current=true]:shadow-[inset_0_0_0_1px_var(--accent)]"
                 >
-                  <img src={`/cases/${c.slug}-small.webp`} alt="" width={72} height={72} className="size-14 shrink-0 sm:size-18" />
+                  <img src={`/cases/${c.slug}-small.webp`} fetchPriority="low" alt="" width={72} height={72} className="size-14 shrink-0 sm:size-18" />
                   <span className="min-w-0 py-1.5">
                     <span className="block font-semibold">{ABOUT[c.slug].name}</span>
                     <span className="block text-xs text-ink-2">{ABOUT[c.slug].note}</span>
@@ -148,7 +148,7 @@ function Replay({ item, decision, onDecide, onNext }: CaseProps) {
             eager
           >
             {outline && item.outline && <OutlineLayer outline={item.outline} draw />}
-            {outline && item.outline && <Pins regions={finding.regions} size={[item.outline.width, item.outline.height]} />}
+            {outline && item.outline && <Pins regions={finding.regions} outline={item.outline} />}
           </PartPhoto>
           <div className="mt-2 flex flex-wrap items-center gap-x-8">
             <Range label="Heatmap" value={heat} onChange={setHeat} />
@@ -203,7 +203,7 @@ function Replay({ item, decision, onDecide, onNext }: CaseProps) {
               {decision && (
                 <p className="mt-4 text-xs text-ink-2">
                   Recorded on {new Date(run.finished_at).toISOString().slice(0, 10)}. Vision model{" "}
-                  <span className="code">{finding.model_version}</span>, language model <span className="code">{run.model}</span>, prompt{" "}
+                  <span className="code">{finding.model_version}</span>, language model <span className="whitespace-nowrap">{run.model}</span>, prompt{" "}
                   <span className="code">{run.prompt_version}</span>.
                 </p>
               )}
@@ -221,7 +221,7 @@ function Player({ play, real }: { play: ReturnType<typeof useReplay>; real: numb
   const clock = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
   return (
     <div className="my-3 border-y py-2">
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <button
           type="button"
           className="btn btn-main w-[104px]"
@@ -235,7 +235,7 @@ function Player({ play, real }: { play: ReturnType<typeof useReplay>; real: numb
         <button type="button" className={`btn btn-bare ${done ? "hidden" : ""}`} onClick={() => (setPlaying(false), setCount(total))}>
           <Icon name="skip" /> <span>Skip<span className="max-sm:sr-only"> to the result</span></span>
         </button>
-        <button type="button" className={`btn btn-bare ${done ? "hidden" : ""}`} disabled={count === 0} onClick={() => (setCount(0), setPlaying(true))}>
+        <button type="button" className={`btn btn-bare max-[360px]:px-2 ${done ? "hidden" : ""}`} disabled={count === 0} onClick={() => (setCount(0), setPlaying(true))}>
           <Icon name="restart" /> Restart
         </button>
         <span className="num ml-auto text-xs whitespace-nowrap text-ink-2">

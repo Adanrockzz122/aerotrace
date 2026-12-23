@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMedia } from "../ui/controls";
+import { useMedia, useSwap } from "../ui/controls";
 import { Icon } from "../ui/icons";
 import { REPO } from "./data";
 
@@ -101,11 +101,12 @@ const cell =
 export function Architecture() {
   const [id, setId] = useState("rules");
   const part = PARTS.find((p) => p.id === id)!;
+  const swap = useSwap(id);
   const flow = PARTS.slice(0, 8);
   const wide = useMedia("(min-width: 1024px)");
   const detail = (
     <div id="part" aria-live="polite" className="max-lg:mt-4">
-      <div key={id} className="appear border-l-2 border-accent pl-5 text-base">
+      <div key={id} className={`${swap} border-l-2 border-accent pl-5 text-base`}>
         <h3 className="title">{part.name}</h3>
         <p className="mt-3">{part.what}</p>
         <h4 className="mt-4 text-ink-2">Why this way</h4>

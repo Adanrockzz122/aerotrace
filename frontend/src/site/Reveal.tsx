@@ -42,7 +42,7 @@ export function Reveal({ item }: { item: HomeCase }) {
             eager
           >
             <div className="reveal-top absolute inset-0">
-              <img src={image.heat} alt="" width={350} height={350} className="absolute inset-0 size-full" style={{ opacity: 0.8 }} draggable={false} />
+              <img src={image.heat} fetchPriority="low" alt="" width={350} height={350} className="absolute inset-0 size-full" style={{ opacity: 0.8 }} draggable={false} />
               <OutlineLayer outline={item.outline!} />
             </div>
           </PartPhoto>
