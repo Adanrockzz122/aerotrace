@@ -428,7 +428,7 @@ function AgentTab({ r }: { r: Reports }) {
   return (
     <>
       <Wide>
-        <Panel title="Four systems on the same cases">
+        <Panel title="Four systems and two baselines on the same cases">
           <DataTable
             open
             head={["Measure", ...names]}
@@ -438,6 +438,10 @@ function AgentTab({ r }: { r: Reports }) {
             {info.cases} cases, {info.runs_per_case} runs each, {info.model} running locally. Small numbers show the lowest and
             highest run. Labels were drafted by a program that applies the written rubric; {info.human_reviewed_cases} have been
             reviewed by a person.
+          </Note>
+          <Note>
+            Rules in code reach the same actions without a language model, because the expected answers follow the same
+            logic. The model adds the searches and the written, cited draft.
           </Note>
           <Note>
             Unsupported claims are counted by a language model judge. It agrees with {percent(judge.accuracy, 0)} of{" "}

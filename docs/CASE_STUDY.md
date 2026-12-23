@@ -50,6 +50,12 @@ should not have the last word on the action.
 reply took 26 seconds instead of under 2, runs hit their time limit, and the system escalated as designed.
 Timing results only mean something when the machine runs at full speed.
 
+**8. "It works here" was not enough.** Running the container and a clean copy of the repository showed
+problems that every test on my laptop had missed. Recorded runs were looked up by the hash of a PNG file,
+and Linux compresses PNG differently, so the hosted demo would have shown none. The container needed 3 GiB,
+more than the 2 GiB I had planned. A rebuilt model got another release number, because the export had stored
+file paths. Signing out ended on an error page. All four are fixed.
+
 ## How I know what works
 
 - The test photos were scored once. A ledger file records it.
