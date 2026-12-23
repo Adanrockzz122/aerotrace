@@ -33,11 +33,33 @@ calibration, support, validation and test photos is fixed by file hash in
 The test was scored once, after every setting was fixed (`reports/test_ledger.json`).
 
 <!-- table:vision -->
+| Part | Method | Image AUROC (95% CI) | Pixel AUROC | AUPRO | Recall at 5% false alarms (95% CI) |
+|---|---|---|---|---|---|
+| metal nut | mean image difference | 0.621 (0.510 to 0.734) | 0.620 | 0.250 | 31.1% (18% to 47%) |
+| metal nut | whole-image nearest neighbour | 0.919 (0.851 to 0.974) | n/a | n/a | 82.2% (56% to 93%) |
+| metal nut | **AeroTrace PatchCore (DINOv2-S)** | 1.000 (1.000 to 1.000) | 0.991 | 0.978 | 100.0% (100% to 100%) |
+| metal nut | anomalib PatchCore (WideResNet-50) | 1.000 (1.000 to 1.000) | 0.989 | 0.949 | 100.0% (100% to 100%) |
+| screw | mean image difference | 0.481 (0.383 to 0.574) | 0.767 | 0.510 | 5.1% (0% to 15%) |
+| screw | whole-image nearest neighbour | 0.837 (0.768 to 0.898) | n/a | n/a | 37.3% (22% to 53%) |
+| screw | **AeroTrace PatchCore (DINOv2-S)** | 0.823 (0.750 to 0.889) | 0.981 | 0.902 | 37.3% (10% to 66%) |
+| screw | anomalib PatchCore (WideResNet-50) | 0.962 (0.929 to 0.986) | 0.982 | 0.944 | 79.7% (64% to 95%) |
 <!-- /table:vision -->
 
 False alarms against the target:
 
 <!-- table:conformal -->
+| Part | Target false-alarm rate | Measured | 95% interval | Missed defects |
+|---|---|---|---|---|
+| metal nut | 2% | 2.1% (1/47) | 0.4% to 11.1% | 0.0% (0/45) |
+| metal nut | 5% | 4.3% (2/47) | 1.2% to 14.2% | 0.0% (0/45) |
+| metal nut | 10% | 4.3% (2/47) | 1.2% to 14.2% | 0.0% (0/45) |
+| metal nut | 15% | 19.1% (9/47) | 10.4% to 32.5% | 0.0% (0/45) |
+| metal nut | 20% | 23.4% (11/47) | 13.6% to 37.2% | 0.0% (0/45) |
+| screw | 2% | 4.9% (4/81) | 1.9% to 12.0% | 64.4% (38/59) |
+| screw | 5% | 19.8% (16/81) | 12.5% to 29.7% | 28.8% (17/59) |
+| screw | 10% | 34.6% (28/81) | 25.1% to 45.4% | 17.0% (10/59) |
+| screw | 15% | 40.7% (33/81) | 30.7% to 51.6% | 11.9% (7/59) |
+| screw | 20% | 45.7% (37/81) | 35.3% to 56.5% | 8.5% (5/59) |
 <!-- /table:conformal -->
 
 **Nuts work well on this dataset. Screws do not:** the detector is worse than the public library there
@@ -47,6 +69,10 @@ with a changed tip.
 ## Speed
 
 <!-- table:onnx -->
+| Precision | File | Median time | 95th percentile | Peak memory | AUROC, nut / screw* |
+|---|---|---|---|---|---|
+| fp32 | 90.4 MB | 1264 ms | 1549 ms | 946 MB | 1.000 / 0.957 |
+| int8 | 26.9 MB | 916 ms | 1150 ms | 603 MB | 1.000 / 0.958 |
 <!-- /table:onnx -->
 
 \* Validation photos plus the defect-type examples. The released system uses the fp32 file.

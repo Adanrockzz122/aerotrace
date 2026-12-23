@@ -7,7 +7,7 @@ AeroTrace is a portfolio project. It is **not** a certified inspection or airwor
 - **Two part types, few photos.** 335 metal nut and 480 screw photos from one public dataset with constant light and position. Nothing here says how it works on a real production line.
 - **Invented rules.** Acceptance limits, parts and past cases were written for the demo. The area limits were placed inside the range seen on validation photos so that both outcomes occur.
 - **Machine-drafted labels.** The search questions, claim pairs and agent cases were drafted by a program and have not been reviewed by a qualified person. `human_reviewed` is false until someone does.
-- **The rules in the test cases look like the rules in the code.** The rubric was written separately from the agent's safety checks, but both follow the same idea of a good decision. High scores show that the system follows the rubric, not that an inspector would agree.
+- **The rules in the test cases look like the rules in the code.** The rubric was written separately from the agent's safety checks, but both follow the same idea of a good decision. Code with no language model also scores 100% on the action. High scores show that the system follows the rubric, not that an inspector would agree.
 - **Choices on small sets.** Detector settings, search mode and prompts were chosen on validation or development data with a few dozen examples. Differences of a few points there mean little.
 
 ## Vision
@@ -28,6 +28,12 @@ AeroTrace is a portfolio project. It is **not** a certified inspection or airwor
 ## Operation
 
 <!-- table:load -->
+| People at once | Requests per second | Median | 95th percentile | Errors |
+|---|---|---|---|---|
+| 1 | 124.9 | 6 ms | 12 ms | 0 |
+| 5 | 171.2 | 20 ms | 57 ms | 0 |
+| 20 | 135.8 | 82 ms | 255 ms | 0 |
+| 50 | 144.6 | 294 ms | 464 ms | 0 |
 <!-- /table:load -->
 
 - One process, one laptop. Login and upload limits are kept in memory per process.

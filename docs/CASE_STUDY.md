@@ -40,7 +40,13 @@ network layer gave 80%.
 On the final test the suggestion was right for about half of the flagged screws, so the person still
 checks it.
 
-**6. The laptop was part of the system.** Windows slows down programs that run in the background. A model
+**6. A perfect score was a warning.** The full agent chose the right action in all 86 cases, three times.
+So I added one more comparison: the same rules in code, without any language model. It also scored 100%.
+The test measures whether the system follows my rubric, and the rules do that alone. The language model
+on its own was right in 83% of the cases. It earns its place with the searches and the cited draft, and it
+should not have the last word on the action.
+
+**7. The laptop was part of the system.** Windows slows down programs that run in the background. A model
 reply took 26 seconds instead of under 2, runs hit their time limit, and the system escalated as designed.
 Timing results only mean something when the machine runs at full speed.
 

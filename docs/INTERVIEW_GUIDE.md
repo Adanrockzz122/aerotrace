@@ -148,9 +148,10 @@ part of the data that was not used to choose the threshold.
 Expected answers follow a written rubric (`evals/RUBRIC.md`) that code applies. They were not reviewed
 by an outside expert, and the report says so.
 
-**35. If a rule gives the label, why not use only the rule?** For the final action, simple cases could be. The
-agent's work is the search, the explanation and the citations. The table shows what the model adds and
-what it costs, and an "always escalate" row shows what a trivial system scores.
+**35. If a rule gives the label, why not use only the rule?** For the final action, you could. I measured it:
+"Rules in code, no model" scores the same 100% as the full agent. Say this before you are asked. The
+model's work is the search, the explanation and the citations. Without the verifier its action was
+right in 83% of the cases, which is why the code has the last word.
 
 **36. Can you trust a model as judge?** Only as far as it agrees with labelled examples. That agreement is
 measured and printed beside the result. `evaluation/judge.py`.
